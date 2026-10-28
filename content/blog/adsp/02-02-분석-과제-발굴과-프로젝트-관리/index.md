@@ -16,7 +16,7 @@ series:
 series_order: 5
 ---
 
-2과목 두 번째. 분석 과제를 어떻게 찾는지(하향식, 상향식)와 분석 프로젝트를 어떻게 관리하는지를 다룬다.
+분석 과제를 어떻게 찾는지(하향식, 상향식)와 분석 프로젝트를 어떻게 관리하는지 정리했다.
 
 ## 요약
 
@@ -29,11 +29,11 @@ series_order: 5
 {{< mermaid >}}
 flowchart LR
   subgraph TD["하향식 접근: 수렴"]
-    direction LR
+    direction TB
     T1["문제 탐색"] --> T2["문제 정의"] --> T3["해결 방안 탐색"] --> T4["타당성 검토"]
   end
   subgraph BU["상향식 접근: 발산"]
-    direction LR
+    direction TB
     B1["데이터 관찰"] --> B2["비지도 학습<br>프로토타이핑"] --> B3["새로운 문제 발견"]
   end
   BU -->|"아이디어 공급"| TD

@@ -18,7 +18,7 @@ series:
 series_order: 10
 ---
 
-11월 11일 공식 블로그에 Ingress NGINX 은퇴 발표가 올라왔다. 작년 12월 기초 공부 때 kind에 ingress-nginx를 깔고 /foo, /bar를 나눠 본 게 내 첫 인그레스 실습이었고, 3주 전에 정리한 '흔한 실수 7가지' 글에서도 처음엔 Ingress-NGINX 같은 기본 컨트롤러로 시작하라고 했다. 그래서 더 놀랐다. 닷새 전에는 Gateway API 1.4 소개 글도 나와서, 옮겨 갈 곳으로 꼽히는 Gateway API까지 같이 정리했다.
+11월 11일 공식 블로그에 Ingress NGINX 은퇴 발표가 올라왔다. 작년 12월 기초 공부 때 kind에 ingress-nginx를 깔고 /foo, /bar를 나눠 본 게 내 첫 인그레스 실습이었고, 지난달에 정리한 '흔한 실수 7가지' 글에서도 처음엔 Ingress-NGINX 같은 기본 컨트롤러로 시작하라고 했다. 그래서 더 놀랐다. 닷새 전에는 Gateway API 1.4 소개 글도 나와서, 옮겨 갈 곳으로 꼽히는 Gateway API까지 같이 정리했다.
 
 ## 요약
 
@@ -133,7 +133,7 @@ spec:
     hostname: dev.example.com
 ```
 
-지금까지는 인그레스든 게이트웨이든 TLS는 클러스터 입구에서 풀고, 안쪽은 평문으로 가는 게 보통이었다. 이걸 표준 API로 막을 수 있게 된 셈이다.
+지금까지는 인그레스든 게이트웨이든 TLS는 클러스터 입구에서 풀고, 안쪽은 평문으로 가는 게 보통이었다. 이걸 표준 API로 막을 수 있게 됐다.
 
 호환이 깨지는 변경도 두 가지 있었다. Standard GRPCRoute는 이제 spec 필드가 꼭 있어야 하고, Experimental CORS의 allowCredentials는 불리언 값만 받는다. 글을 쓸 당시 v1.4.0 적합성을 통과한 구현체는 Agent Gateway(kgateway와 함께), Airlock Microgateway, Envoy Gateway, GKE Gateway, Istio, kgateway, Traefik Proxy 일곱 개였다.
 
