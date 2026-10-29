@@ -1,22 +1,47 @@
 {{ define "main" }}
+  {{/* 카테고리 목록과 카테고리별 상자. 최근에 글이 올라온 카테고리부터 보여 주고, 강조색은 data/category_colors.yaml */}}
+  {{ $terms := .Data.Terms }}
+  {{ $colors := hugo.Data.category_colors }}
+  {{ $cats := slice }}
+  {{ $total := 0 }}
+  {{ range $key, $t := $terms }}
+    {{ $pages := $t.Pages.ByDate }}
+    {{ $total = add $total (len $pages) }}
+    {{ $accent := "rgb(var(--color-primary-500))" }}
+    {{ with $colors }}{{ with index . $key }}{{ $accent = . }}{{ end }}{{ end }}
+    {{ $cats = $cats | append (dict "key" $key "term" $t "pages" $pages "accent" $accent "last" (index $pages (sub (len $pages) 1)).Date.Unix) }}
+  {{ end }}
+  {{ $cats = sort $cats "last" "desc" }}
+
   <header class="mt-5">
     <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+    <p class="cat-summary">카테고리 {{ len $cats }}개 · 글 {{ $total }}편</p>
   </header>
-  {{/* 카테고리마다 최근 글 3편을 카드로 미리 보여 준다 (테마 기본은 이름 버튼만 나열) */}}
-  {{ range .Data.Terms.ByCount }}
-    <section class="mt-12">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral">
-          <a class="hover:underline" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
-          <span class="text-base font-normal text-neutral-500 dark:text-neutral-400">{{ .Count }}</span>
-        </h2>
-        <a class="text-sm font-semibold text-primary-600 hover:underline dark:text-primary-400" href="{{ .Page.RelPermalink }}">전체 글 보기 →</a>
-      </div>
-      <div class="category-preview mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {{ range first 3 .Pages.ByDate.Reverse }}
-          {{ partial "article-link/card.html" . }}
-        {{ end }}
-      </div>
-    </section>
-  {{ end }}
+
+  <nav class="cat-index" aria-label="카테고리 목록">
+    <ul>
+      {{ range $cats }}
+        <li><a href="#cat-{{ anchorize .key }}" style="--accent: {{ .accent | safeCSS }}"><i aria-hidden="true"></i>{{ .term.Page.Title }}<span>{{ len .pages }}</span></a></li>
+      {{ end }}
+    </ul>
+  </nav>
+
+  <div class="cat-grid">
+    {{ range $cats }}
+      {{ $t := .term }}
+      {{ $pages := .pages }}
+      <article class="cat-box" id="cat-{{ anchorize .key }}" style="--accent: {{ .accent | safeCSS }}">
+        <header class="cat-box__head">
+          <h2><a href="{{ $t.Page.RelPermalink }}"><i aria-hidden="true"></i>{{ $t.Page.Title }}</a></h2>
+        </header>
+        <ol class="cat-box__recent" aria-label="최근 글">
+          {{ range first 3 $pages.Reverse }}
+            {{ $title := replaceRE "^\\[[^\\]]*\\]\\s*" "" .Title }}
+            <li><a href="{{ .RelPermalink }}" title="{{ $title }}"><span>{{ $title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></a></li>
+          {{ end }}
+        </ol>
+        <footer class="cat-box__foot"><a href="{{ $t.Page.RelPermalink }}">전체 {{ len $pages }}편 보기<span aria-hidden="true">→</span></a></footer>
+      </article>
+    {{ end }}
+  </div>
 {{ end }}
