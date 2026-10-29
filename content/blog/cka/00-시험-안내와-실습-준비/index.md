@@ -144,15 +144,6 @@ echo 'set expandtab tabstop=2 shiftwidth=2' >> ~/.vimrc
 >
 > CKA는 운전면허 필기가 아니라 도로 주행이다. 교통 법규(개념)를 다 알아도 핸들을 빨리 못 돌리면 시간 안에 코스를 못 끝낸다. 명령형 명령은 자동 주차 보조 같은 거라서, 큰 틀은 기계한테 맡기고 나는 마지막 미세 조정(YAML 수정)만 한다. 시험장(시험 환경)에 대해서는 미리 알아 둬야 할 게 있다. 코스마다 다른 차(호스트)로 갈아타야 하고, 내리고 나서 다음 차로 타야 한다(exit 후 ssh).
 
-## 5. 연습 계획
-
-| 단계 | 할 일 |
-|---|---|
-| 1 | kind나 minikube로 v1.32 클러스터를 띄워 놓고 명령형 명령을 손에 익힌다 |
-| 2 | kubeadm 설치·업그레이드는 VM 두세 대로 직접 해 본다(kind로는 kubeadm 과정을 연습하기 어렵다) |
-| 3 | 도메인별로 정리하면서 복습 문제를 직접 친다 |
-| 4 | 시험 1~2주 전에 killer.sh 1회차, 직전에 2회차. 실제 시험보다 어렵다는 평이 많다 |
-
 ## 헷갈렸던 것들
 
 - 2월 18일 이후 응시면 새 범위다. 구매일이나 재시험 여부는 상관없다.
@@ -171,48 +162,6 @@ echo 'set expandtab tabstop=2 shiftwidth=2' >> ~/.vimrc
 | 선언형 | YAML에 원하는 상태를 적고 apply로 맞추는 방식 |
 | --dry-run=client | 서버에 보내지 않고 클라이언트에서만 결과를 만들어 보는 옵션 |
 | k explain | 리소스 필드의 구조와 설명을 보여 주는 명령 |
-
-## 복습 문제
-
-직접 쳐 보는 문제다. 명령형 명령으로 뼈대를 만들고, 필요한 곳만 YAML로 고친다.
-
-**1.** In the namespace `batch`, create a Job named `report` that uses the image `busybox:1.36` and prints the output of `date`. If it fails, the Job must retry at most 2 times.
-
-**2.** Create a CronJob named `cleanup` that runs every day at 03:00. Use the image `busybox:1.36` and the command `echo cleanup`.
-
-**3.** Create an Ingress named `web` that sends all paths for `shop.example.com` to port 80 of the Service `web`.
-
-**4.** Create a Secret named `api-key` from the literal value `API_KEY=abc123`, and check what value is actually stored in its `data`.
-
-## 답과 풀이
-
-1. 재시도 횟수는 명령형 옵션이 없어서 YAML에 backoffLimit을 넣는다.
-
-```bash
-k create ns batch
-k create job report -n batch --image=busybox:1.36 $do -- date > report.yaml
-# spec 아래에 backoffLimit: 2 추가
-k apply -f report.yaml
-```
-
-2. 크론 표현식은 분 시 일 월 요일 순서다.
-
-```bash
-k create cronjob cleanup --image=busybox:1.36 --schedule="0 3 * * *" -- echo cleanup
-```
-
-3. 경로를 /*로 써야 pathType이 Prefix가 되어 모든 하위 경로가 잡힌다.
-
-```bash
-k create ingress web --rule="shop.example.com/*=web:80"
-```
-
-4. data 값은 base64다. 디코딩하면 원래 값이 그대로 보인다.
-
-```bash
-k create secret generic api-key --from-literal=API_KEY=abc123
-k get secret api-key -o jsonpath='{.data.API_KEY}' | base64 -d
-```
 
 ## 참고 자료
 
