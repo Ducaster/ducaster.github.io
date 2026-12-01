@@ -23,14 +23,26 @@ series_order: 2
 ## 요약
 
 - 데이터센터 GPU는 PCIe 카드형과, 보드에 바로 얹는 SXM 모듈형으로 나뉜다. 8-GPU 보드는 GPU끼리 NVLink와 NVSwitch로 묶는다.
-- nvidia-smi topo -m은 GPU와 NIC 사이가 얼마나 가까운지 보여 준다. NV#이 가장 가깝고 PIX, PXB, PHB, NODE, SYS 순으로 멀어진다.
+- `nvidia-smi topo -m`은 GPU와 네트워크 카드(NIC) 사이에 어떤 장치가 놓였는지 보여 준다. 아래 그림에서 PIX는 PCIe 스위치 하나를, SYS는 CPU 소켓 사이 연결까지 지나는 경로다.
 - NVSwitch 시스템에서는 Fabric Manager(nvidia-fabricmanager)가 NVLink 패브릭을 맡는다. 이 서비스가 없거나 멈추면 새 CUDA 작업이 cudaErrorSystemNotReady로 실패한다. 드라이버 R620 전에는 Fabric Manager 버전이 드라이버 버전과 같아야 했다.
 - MIG 지원 GPU는 연산 장치와 메모리 경로를 인스턴스별로 나눈다. A100은 최대 7개로 나눌 수 있다.
 - MIG 구성은 재부팅하면 사라진다. 쿠버네티스에서는 GPU Operator의 MIG Manager가 노드 라벨을 보고 구성을 다시 만든다.
 
 ## 1. GPU 서버의 모양
 
-데이터 병렬 학습에서 GPU마다 서로 다른 미니배치를 처리하면 계산한 기울기도 서로 다르다. 다음 스텝을 시작하려면 그 값을 모아 같은 가중치 갱신에 써야 한다. GPU를 여러 장 꽂아도 기울기를 교환하는 시간까지 같은 비율로 줄지는 않는다.
+GPU가 계산하는 동안 왜 다른 GPU와 통신까지 해야 할까. 학습이 한 번 진행될 때 모델 안에서 바뀌는 숫자부터 보면 연결이 보인다.
+
+> **쉬운 설명**
+>
+> 귤 개수만 보고 전체 무게를 맞히는 모델을 생각했다. 계산식은 ‘귤 개수 × 한 개의 예상 무게’다. 모델이 처음에는 귤 한 개를 90g으로 잡는다. 이렇게 학습하면서 고칠 수 있는 숫자를 **가중치**라고 한다.
+>
+> 귤 두 개를 저울에 올렸더니 200g이었다. 모델의 예상은 180g이니 20g 차이다. 여기서는 이 차이의 크기를 **손실**로 쓴다. 예상 무게를 한 개당 91g으로 올려 보면 예측은 182g, 손실은 18g이 된다.
+>
+> 이 자리에서는 가중치를 1g 높일 때 손실이 2g 줄어든다. 이 변화율 **−2**가 지금 가중치에서의 **기울기(gradient)**다. 20g은 지금 얼마나 틀렸는지를, −2는 숫자를 조금 올렸을 때 손실이 어느 쪽으로 얼마나 변하는지를 알려 준다. 이 예에서는 가중치를 조금 올리면 된다.
+
+실제 모델에는 고칠 가중치가 많아서 가중치마다 기울기를 계산한다. 데이터 병렬 학습에서는 같은 모델을 여러 GPU에 복사하고, 학습 자료를 작은 묶음(**미니배치**)으로 나눠 맡긴다. GPU마다 다른 자료를 봤으니 같은 가중치에 대해서도 기울기가 다를 수 있다. 각자 자기 값만 써서 고치면 다음 계산부터는 서로 다른 모델이 된다.
+
+그래서 보통은 각 GPU가 같은 수의 샘플을 처리한 뒤 기울기를 모아 평균을 구하고, 모두 같은 값으로 가중치를 한 번 고친다. 이것이 학습 한 **스텝**이다. 계산을 일찍 마친 GPU도 다른 GPU의 결과가 도착해야 그 스텝을 마칠 수 있다. 여기서 GPU 사이의 연결 속도가 학습 시간에 영향을 준다. [기울기로 가중치를 고치는 원리](https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent?hl=ko) · [PyTorch 분산 학습의 동기화 과정](https://docs.pytorch.org/docs/stable/notes/ddp.html)
 
 2016년 DGX-1은 P100 GPU 8개를 SXM2 모듈로 얹고 GPU 사이에 NVLink를 놓았다. CPU와 GPU는 PCIe로 통신하고, NVLink로 직접 연결된 GPU 쌍은 기울기를 별도 링크로 주고받을 수 있었다. 2017년 NVIDIA와 Microsoft가 공개한 HGX-1은 서버 제조사와 클라우드 사업자가 이런 구성을 자기 시스템에 넣을 수 있게 한 참조 설계였다. SXM은 모듈, HGX는 그 모듈을 포함한 플랫폼, DGX는 완제품이라 사진에서 가리키는 범위가 각각 다르다. [DGX-1 아키텍처 백서](https://images.nvidia.com/content/pdf/dgx1-system-architecture-whitepaper1.pdf) · [HGX-1 발표](https://nvidianews.nvidia.com/news/nvidia-and-microsoft-boost-ai-cloud-computing-with-launch-of-industry-standard-hyperscale-gpu-accelerator)
 
@@ -122,7 +134,9 @@ _사진: [Pokiiri](https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg)
 
 ## 4. MIG: GPU 하나를 나눠 쓰기
 
-작은 추론 서비스에 GPU 한 장을 통째로 주면 연산 장치가 남는다. 서비스 둘을 같은 GPU에 올리면 이번에는 한쪽이 메모리 대역폭을 많이 쓸 때 다른 쪽 응답까지 늦어질 수 있다. 시분할은 GPU를 쓸 시간을 나누고, MPS는 여러 CUDA 프로세스가 연산 장치를 동시에 쓰게 하지만 둘 다 고객별 메모리 대역폭을 보장하기 어렵다.
+학습한 모델에 새 입력을 넣어 답을 구하는 일을 **추론**이라고 한다. 귤 무게 예에서 저울값을 보고 한 개당 예상 무게를 고치는 과정이 학습이었다. 이렇게 정한 값을 써서 새 귤 세 개의 무게를 예상하면 추론이다.
+
+작은 추론 서비스에 GPU 한 장을 통째로 주면 연산 장치가 남는다. 두 서비스를 같은 GPU에 올리면 한쪽이 메모리에서 데이터를 많이 읽을 때 다른 쪽의 응답도 늦어질 수 있다. 시분할은 작업들이 GPU를 번갈아 쓰게 하고, MPS는 여러 CUDA 프로세스가 연산 장치를 동시에 쓰게 한다. 두 방식 모두 고객별로 메모리 대역폭(초당 옮길 수 있는 데이터양)을 보장하기는 어렵다.
 
 2020년 A100에 도입된 MIG(Multi-Instance GPU)는 연산 장치와 메모리 경로를 하드웨어에서 나눈다. GPU 인스턴스마다 L2 캐시 일부와 메모리 컨트롤러, DRAM으로 가는 경로를 따로 배정하므로 옆 인스턴스의 메모리 접근량이 달라져도 처리량을 예측하기 쉽다. 지원 모델과 나눌 수 있는 크기는 아래 표처럼 다르다. [MIG 사용자 가이드](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/introduction.html)
 
