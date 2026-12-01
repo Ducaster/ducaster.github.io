@@ -45,7 +45,9 @@ CUDA는 두 군데에 나뉘어 있다. 커널 모듈과 libcuda, NVML 같은 �
 
 ## 2. NVIDIA Container Toolkit
 
-Docker는 원래 GPU를 모른다. Container Toolkit을 깔고 런타임 설정을 바꿔야 --gpus 옵션이 동작한다.
+호스트에서는 `nvidia-smi`가 잘 도는데 같은 명령을 컨테이너 안에서 실행하면 GPU가 보이지 않을 수 있다. 이미지에 CUDA 라이브러리를 넣어도 호스트의 장치 파일과 드라이버 라이브러리까지 자동으로 생기지는 않기 때문이다. 초기 nvidia-docker는 Docker 명령을 감싸 필요한 장치와 볼륨을 넘겼다. 다음 설계에서는 장치를 고르고 라이브러리를 연결하는 일을 공통 라이브러리와 OCI 런타임 훅으로 옮겼다. 같은 처리를 containerd 같은 다른 런타임에서도 쓸 수 있게 된 것이다. [NVIDIA의 컨테이너 런타임 설계](https://developer.nvidia.com/blog/?p=10503)
+
+CDI(Container Device Interface)는 장치를 넘길 때 필요한 파일과 마운트 등을 명세에 적어 둔다. 런타임이 CDI 장치 이름을 받으면 명세를 읽어 컨테이너 설정에 반영한다. NVIDIA Container Toolkit 1.12부터 이 명세를 생성할 수 있다. 아래 명령은 Docker와 containerd에 NVIDIA 런타임을 설정하는 예다. [CDI 지원 문서](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html)
 
 ```bash
 sudo nvidia-ctk runtime configure --runtime=docker     # /etc/docker/daemon.json을 고친다
@@ -68,6 +70,8 @@ Docker 쪽에서 자주 보는 문제를 정리했다.
 
 ## 3. NGC와 클라우드 VMI
 
+PyTorch 버전이 같아도 CUDA 런타임과 cuDNN 조합이 다르면 같은 모델이 다른 환경에서 실행되지 않을 수 있다. 함께 검증한 라이브러리를 이미지 태그 하나로 고정하면 다음 서버에서도 그 조합을 다시 받을 수 있다. NGC 이미지가 맡는 부분이다. 새 VM에서 호스트 드라이버까지 준비해야 하는 경우에는 VMI에서 시작한다.
+
 NGC는 NVIDIA의 카탈로그다. GPU에 맞춰 빌드한 PyTorch, TensorFlow 같은 컨테이너와 모델, Helm 차트를 올려 둔다. 컨테이너 레지스트리 주소는 nvcr.io다.
 
 ```bash
@@ -82,7 +86,9 @@ $oauthtoken은 변수가 아니라 'API 키로 인증한다'는 뜻의 정해진
 
 ## 4. GPU Operator
 
-쿠버네티스 노드마다 드라이버, Container Toolkit, 디바이스 플러그인을 손으로 맞추는 대신 GPU Operator가 맡는다.
+컨테이너 하나에 GPU를 연결하는 데 성공해도 스케줄러에는 아직 어느 노드에 GPU가 몇 장 있는지 알려 줄 방법이 필요하다. 디바이스 플러그인이 kubelet에 장치 목록과 상태를 알리면 노드의 할당 가능 자원에 `nvidia.com/gpu`가 나타난다. 스케줄러가 파드를 놓을 노드를 고른 뒤 kubelet은 플러그인에 장치 할당을 요청한다. [쿠버네티스 디바이스 플러그인](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)
+
+노드가 늘면 이 플러그인과 드라이버, 런타임을 새 노드마다 맞춰야 한다. GPU Operator는 클러스터에 선언한 정책을 보고 필요한 구성 요소를 해당 노드에 배포한다. 아래 표에서 드라이버는 장치를 움직이고, 플러그인은 할당할 수 있는 장치를 kubelet에 알린다.
 
 | 구성 요소 | 하는 일 |
 |---|---|
@@ -133,6 +139,8 @@ sudo dmesg | grep -i xid                                # 드라이버가 남긴
 Xid는 NVIDIA 드라이버가 커널 로그에 남기는 GPU 오류 번호다. GPU가 갑자기 사라지거나 작업이 죽으면 커널 로그의 Xid부터 찾는다.
 
 ### DCGM
+
+새벽에만 학습이 중단된다면 아침의 온도 한 번으로는 당시 GPU 상태를 알기 어렵다. DCGM과 Exporter로 노드별 온도와 오류 지표를 수집하고 Prometheus에 기록해 두면, 작업이 실패한 시각을 같은 시간대의 지표와 맞춰 볼 수 있다. 이상이 발견된 노드에서는 별도로 진단을 실행한다.
 
 DCGM(Data Center GPU Manager)은 nv-hostengine이라는 데몬(nvidia-dcgm 서비스)이 GPU를 계속 지켜보고, dcgmi CLI나 API로 그 정보를 꺼내 쓴다.
 

@@ -25,15 +25,19 @@ series_order: 2
 - 데이터센터 GPU는 PCIe 카드형과, 보드에 바로 얹는 SXM 모듈형으로 나뉜다. 8-GPU 보드는 GPU끼리 NVLink와 NVSwitch로 묶는다.
 - nvidia-smi topo -m은 GPU와 NIC 사이가 얼마나 가까운지 보여 준다. NV#이 가장 가깝고 PIX, PXB, PHB, NODE, SYS 순으로 멀어진다.
 - NVSwitch 시스템에서는 Fabric Manager(nvidia-fabricmanager)가 NVLink 패브릭을 맡는다. 이 서비스가 없거나 멈추면 새 CUDA 작업이 cudaErrorSystemNotReady로 실패한다. 드라이버 R620 전에는 Fabric Manager 버전이 드라이버 버전과 같아야 했다.
-- MIG는 Ampere 이후 GPU를 최대 7개의 GPU 인스턴스로 나눈다. 인스턴스마다 메모리 경로가 분리돼 서로 성능을 간섭하지 않는다.
+- MIG 지원 GPU는 연산 장치와 메모리 경로를 인스턴스별로 나눈다. A100은 최대 7개로 나눌 수 있다.
 - MIG 구성은 재부팅하면 사라진다. 쿠버네티스에서는 GPU Operator의 MIG Manager가 노드 라벨을 보고 구성을 다시 만든다.
 
 ## 1. GPU 서버의 모양
 
+데이터 병렬 학습에서 GPU마다 서로 다른 미니배치를 처리하면 계산한 기울기도 서로 다르다. 다음 스텝을 시작하려면 그 값을 모아 같은 가중치 갱신에 써야 한다. GPU를 여러 장 꽂아도 기울기를 교환하는 시간까지 같은 비율로 줄지는 않는다.
+
+2016년 DGX-1은 P100 GPU 8개를 SXM2 모듈로 얹고 GPU 사이에 NVLink를 놓았다. CPU와 GPU는 PCIe로 통신하고, NVLink로 직접 연결된 GPU 쌍은 기울기를 별도 링크로 주고받을 수 있었다. 2017년 NVIDIA와 Microsoft가 공개한 HGX-1은 서버 제조사와 클라우드 사업자가 이런 구성을 자기 시스템에 넣을 수 있게 한 참조 설계였다. SXM은 모듈, HGX는 그 모듈을 포함한 플랫폼, DGX는 완제품이라 사진에서 가리키는 범위가 각각 다르다. [DGX-1 아키텍처 백서](https://images.nvidia.com/content/pdf/dgx1-system-architecture-whitepaper1.pdf) · [HGX-1 발표](https://nvidianews.nvidia.com/news/nvidia-and-microsoft-boost-ai-cloud-computing-with-launch-of-industry-standard-hyperscale-gpu-accelerator)
+
 | 형태 | 설명 |
 |---|---|
 | PCIe 카드 | 일반 서버의 PCIe 슬롯에 꽂는다. GPU끼리는 기본적으로 PCIe로 통신한다 |
-| SXM 모듈 | GPU 보드에 바로 얹는 모듈. 8개를 한 보드에 올리고 NVSwitch로 모두 잇는다 |
+| SXM 모듈 | 전용 보드 위에 장착하는 GPU 모듈. 모듈 수와 연결 방식은 시스템마다 다르다 |
 | HGX | 서버 제조사가 자기 서버에 넣는 NVIDIA GPU 보드(예: HGX A100 8-GPU) |
 | DGX | NVIDIA가 직접 만든 완제품 서버. 안에 HGX와 같은 GPU 보드가 들어 있다 |
 
@@ -49,6 +53,8 @@ Fabric Manager 가이드에 나온 예를 보면, DGX A100과 HGX A100 8-GPU 보
 _GPU마다 NVLink 12개를 NVSwitch 6개에 2개씩 나눠 잇는다. GPU끼리 직접 잇는 선은 없고 모두 스위치를 거쳐서, 어느 두 GPU를 골라도 거리가 같다(topo -m에서 NV12)_
 
 ## 2. GPU끼리 얼마나 가까운가: nvidia-smi topo -m
+
+GPU와 NIC가 같은 서버에 있어도 같은 PCIe 스위치 아래에 있을 수도, 서로 다른 CPU 소켓에 붙어 있을 수도 있다. 두 번째 배치는 소켓 사이 연결까지 거친다. 어느 GPU에 어느 NIC를 짝지을지 정할 때 슬롯 번호만 봐서는 이 차이를 알기 어렵다. 아래 명령은 두 장치 사이에 실제로 무엇이 놓였는지 보여 준다.
 
 ```bash
 nvidia-smi topo -m      # GPU, NIC 사이 연결 행렬과 CPU, NUMA 친화도
@@ -72,7 +78,9 @@ GPU 사이만 보는 게 아니다. 표에 NIC도 같이 나와서, 노드 사�
 
 ## 3. NVSwitch와 Fabric Manager
 
-NVSwitch는 GPU 여러 개를 NVLink로 전부 잇는 스위치 칩이다. 이 스위치들로 이뤄진 패브릭을 설정하고 지켜보는 프로세스가 Fabric Manager(FM)다. 가이드에 적힌 FM의 일은 이렇다.
+DGX-1에서 P100 하나가 가진 NVLink는 4개였다. 나머지 GPU 일곱 개와 전부 직결할 수 없어 일부 쌍만 직접 연결하는 하이브리드 큐브 메시를 썼다. 2018년 DGX-2는 V100 16개 사이에 NVSwitch 12개를 두었다. 이제 GPU마다 다른 모든 GPU로 선을 뻗을 필요가 없다. 송신 GPU가 스위치로 보내면 스위치가 목적지 쪽 포트로 전달한다. [DGX-2의 NVSwitch 설계](https://developer.nvidia.com/blog/nvswitch-accelerates-nvidia-dgx2/)
+
+이 구조에서는 서버가 GPU 16개를 인식하는 것과 그 사이의 통신 경로가 준비되는 것이 별개다. Fabric Manager(FM)는 GPU 드라이버와 함께 패브릭을 초기화하고 링크 상태를 감시한다. 세대별로 맡는 일은 조금씩 다르다.
 
 - NVSwitch 포트 사이 라우팅을 설정한다(4세대 NVSwitch 이전).
 - GPU 쪽 라우팅과 포트 맵을 설정한다.
@@ -96,7 +104,7 @@ nvidia-smi -q -i 0 | grep -i -A 2 Fabric     # H100 이후: State가 Completed, 
 | NVSwitch나 트렁크 NVLink 고장 | 기본 설정이면 FM이 시스템을 초기화하지 않고 끝나서 모든 CUDA 실행이 cudaErrorSystemNotReady가 된다. FM_STAY_RESIDENT_ON_FAILURES=1이면 오류가 있어도 계속 떠 있다 |
 | 서비스를 중간에 멈춤 | 패브릭 상태를 잃는다. 다시 띄울 때는 가이드의 GPU 리셋 절차를 따라야 한다 |
 
-H100 세대부터는 NVLink 학습을 GPU와 NVSwitch 하드웨어가 직접 한다(ALI). 그래도 GPU가 패브릭에 등록돼야 NVLink 피어 통신이 되고, 등록 상태가 nvidia-smi -q의 Fabric 항목에 나온다. 등록 중이면 State가 In Progress다. B200, B300 세대부터는 InfiniBand에서 온 NVLink Subnet Manager(NVLSM)가 스위치 라우팅을 맡고, FM 서비스가 필요하면 NVLSM도 같이 띄운다.
+초기 NVSwitch 시스템에서는 FM이 드라이버와 함께 링크 양쪽의 신호를 맞췄다. H100 세대에서는 하드웨어가 이 초기화를 맡는다(ALI). 링크가 올라온 뒤 GPU가 패브릭에 등록되는 단계는 남아 있어 `nvidia-smi -q`의 Fabric 항목으로 진행 상태를 확인한다. 4세대 NVSwitch는 InfiniBand 스위치와 제어 설계 일부를 공유한다. 이때부터 NVLSM이 포트에 주소를 주고 스위치 경로를 계산하며 FM과 함께 동작한다. [Fabric Manager 가이드](https://docs.nvidia.com/datacenter/tesla/fabric-manager-user-guide/index.html)
 
 {{< mermaid >}}
 flowchart TB
@@ -107,14 +115,16 @@ flowchart TB
   C -->|예| E["nvidia-smi -q의 Fabric 상태,<br>NVLink, NVSwitch 오류 확인"]
 {{< /mermaid >}}
 
-Blackwell 세대에서는 NVSwitch가 서버 밖으로 나온다. GB200 NVL72는 NVLink 스위치를 별도 트레이로 만들어 랙에 넣고, 랙 하나의 GPU 72개를 하나의 NVLink 도메인으로 묶는다.
+HGX B200 8-GPU 보드에는 NVSwitch 칩 두 개가 올라간다. GB200 NVL72는 연결 범위를 랙으로 넓힌 구성이다. 별도의 NVLink 스위치 트레이를 거쳐 GPU 72개가 같은 NVLink 도메인에서 통신한다.
 
 ![GB200 NVL72 랙](./attachments/ncp-aio-gb200-nvl72.jpg)
 _사진: [Pokiiri](https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 크기를 줄이고 오른쪽에 설명을 덧붙였다_
 
 ## 4. MIG: GPU 하나를 나눠 쓰기
 
-MIG(Multi-Instance GPU)는 Ampere 세대부터(compute capability 8.0 이상) 들어간 기능이다. GPU 하나를 최대 7개의 GPU 인스턴스로 나누고, 인스턴스마다 온칩 크로스바 포트, L2 캐시, 메모리 컨트롤러, DRAM 주소 버스를 따로 준다. 그래서 한 인스턴스의 작업이 다른 인스턴스의 지연이나 처리량에 영향을 주지 않는다.
+작은 추론 서비스에 GPU 한 장을 통째로 주면 연산 장치가 남는다. 서비스 둘을 같은 GPU에 올리면 이번에는 한쪽이 메모리 대역폭을 많이 쓸 때 다른 쪽 응답까지 늦어질 수 있다. 시분할은 GPU를 쓸 시간을 나누고, MPS는 여러 CUDA 프로세스가 연산 장치를 동시에 쓰게 하지만 둘 다 고객별 메모리 대역폭을 보장하기 어렵다.
+
+2020년 A100에 도입된 MIG(Multi-Instance GPU)는 연산 장치와 메모리 경로를 하드웨어에서 나눈다. GPU 인스턴스마다 L2 캐시 일부와 메모리 컨트롤러, DRAM으로 가는 경로를 따로 배정하므로 옆 인스턴스의 메모리 접근량이 달라져도 처리량을 예측하기 쉽다. 지원 모델과 나눌 수 있는 크기는 아래 표처럼 다르다. [MIG 사용자 가이드](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/introduction.html)
 
 | 지원 GPU(일부) | 최대 인스턴스 수 |
 |---|---:|
@@ -182,7 +192,7 @@ MIG 말고 시분할(time-slicing)로 GPU를 나눠 쓰는 방법도 있다. 이
 
 ## 5. persistence mode
 
-드라이버는 GPU를 쓰는 프로그램이 없으면 내려갔다가 다음 프로그램이 올 때 다시 초기화된다. persistence mode를 켜면(sudo nvidia-smi -pm 1) 드라이버가 계속 올라가 있어서 작업이 시작할 때 초기화 지연이 없다. nvidia-smi 출력의 Persistence-M 칸이 이 값이다.
+화면 없는 리눅스 계산 서버에서는 마지막 CUDA 작업이 끝난 뒤 GPU를 열어 둔 프로세스가 하나도 없을 수 있다. 드라이버가 GPU 상태를 해제하면 다음 작업은 초기화가 끝나기를 기다려야 한다. 짧은 작업을 자주 돌릴수록 이 대기 시간이 눈에 띈다. `sudo nvidia-smi -pm 1`은 작업 사이에도 GPU를 초기화한 상태로 유지한다. 결과는 Persistence-M 열에서 확인하고, 재부팅하면 설정이 초기화된다.
 
 > **쉬운 설명**
 >

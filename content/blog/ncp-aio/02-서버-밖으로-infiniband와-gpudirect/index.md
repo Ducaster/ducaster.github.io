@@ -44,9 +44,15 @@ AWS SAA를 공부할 때 VPC 하나에 서브넷을 나눠 쓰는 그림에 익�
 ![GPU 클러스터의 네트워크 구성 예](./attachments/ncp-aio-cluster-networks.png)
 _DGX처럼 GPU가 8개 들어간 노드를 기준으로 단순화했다. 점이 찍힌 곳만 연결이다. BCM 기본 구성(Type 1 네트워크)에서는 헤드 노드가 internalnet으로 PXE 부팅을 내주고, 노드가 사내망으로 나가는 트래픽도 헤드 노드를 거친다_
 
-RDMA(Remote Direct Memory Access)는 한 서버의 NIC가 다른 서버의 메모리에 CPU와 커널을 거치지 않고 직접 읽고 쓰는 방식이다. 수천 개 GPU가 매 스텝 통신하는 all-reduce에서는 이 차이가 학습 시간에 그대로 나타난다.
+RDMA(Remote Direct Memory Access)는 네트워크 어댑터가 상대 노드에 등록된 메모리 영역과 직접 데이터를 주고받는 방식이다.
 
 ## 2. InfiniBand와 RoCE
+
+분산 학습에서는 한 노드의 GPU가 계산을 마쳐도 다른 노드의 결과가 도착해야 다음 단계로 넘어간다. 호스트가 메시지마다 버퍼를 복사하고 상대 CPU가 수신을 처리하면 이 일도 통신 시간에 들어간다. RDMA는 먼저 접근 가능한 메모리 영역을 등록하고, 전송할 때는 어댑터가 그 메모리를 읽거나 쓰게 한다. CPU는 여전히 연결과 버퍼를 준비한다.
+
+1999년 서버 입출력 규격을 만들던 두 진영이 합쳐 InfiniBand Trade Association을 세웠다. InfiniBand는 전용 스위치와 어댑터로 노드를 잇는다. 이미 이더넷을 쓰던 곳에서도 RDMA를 쓸 수 있도록 나온 규격이 RoCE다. 첫 버전은 같은 이더넷 링크 계층 안에서 동작했고, 2014년 발표된 RoCEv2는 UDP/IP로 감싸 라우터 너머로도 보낼 수 있게 했다. [IBTA의 설립 배경](https://infinibandta.org/celebrating-25-years-of-the-infiniband-trade-association/) · [RoCEv2 발표](https://infinibandta.org/ibta-announces-new-roce-specification/)
+
+오래된 어댑터 사진이나 드라이버 문서에는 Mellanox라는 이름이 보인다. NVIDIA가 이 회사를 인수한 것은 2020년 4월이다. [인수 완료 발표](https://nvidianews.nvidia.com/news/nvidia-completes-acquisition-of-mellanox-creating-major-force-driving-next-gen-data-centers)
 
 | | InfiniBand | RoCE |
 |---|---|---|
@@ -73,11 +79,13 @@ ibdev2netdev          # mlx5_0 같은 IB 장치와 네트워크 인터페이스 
 
 ## 3. Magnum IO
 
-Magnum IO는 하나의 제품이 아니고 GPU 입출력을 빠르게 하는 기술들의 묶음 이름이다.
+GPU에서 계산한 배열을 다른 서버로 보내던 초기 방식은 GPU에서 호스트 버퍼로 복사한 뒤 통신 드라이버용 버퍼로 한 번 더 옮겼다. 2010년 CUDA 3.1 시기의 GPUDirect는 두 드라이버가 고정된 호스트 메모리 버퍼를 공유하게 해 두 번째 복사를 줄였다. CUDA 4.0에서는 같은 서버의 GPU끼리 직접 전송할 수 있게 됐다. Kepler와 CUDA 5.0에서 도입된 GPUDirect RDMA는 NIC가 PCIe를 통해 GPU 메모리에 직접 접근한다. 두 노드 사이에서 학습 데이터를 보낼 때 호스트 버퍼를 경유하는 단계까지 빠진다. [CUDA-aware MPI의 데이터 경로](https://developer.nvidia.com/blog/introduction-cuda-aware-mpi/) · [GPUDirect RDMA 문서](https://docs.nvidia.com/cuda/gpudirect-rdma/index.html)
+
+2019년 NVIDIA는 네트워크와 스토리지의 데이터 이동 기술을 Magnum IO라는 이름으로 묶었다. 아래 표에서 NCCL은 어떤 데이터를 어떻게 모을지 다루는 라이브러리이고, GPUDirect RDMA는 그 데이터가 실제로 지나갈 수 있는 경로다. [Magnum IO 발표](https://nvidianews.nvidia.com/news/nvidia-launches-magnum-io-software-suite-to-help-eliminate-data-bottlenecks-for-data-scientists-and-ai-hpc-researchers)
 
 | 구성 요소 | 하는 일 |
 |---|---|
-| GPUDirect RDMA | NIC가 GPU 메모리를 직접 읽고 쓴다. 호스트 메모리를 거치지 않는다. 커널 모듈 nvidia-peermem이 필요하다 |
+| GPUDirect RDMA | NIC가 GPU 메모리에 직접 접근한다. GPU 메모리를 공유하는 방식으로 DMA-BUF 또는 nvidia-peermem을 쓴다 |
 | GPUDirect Storage(GDS) | 저장소와 GPU 메모리 사이 직접 경로 |
 | NCCL | 여러 GPU, 여러 노드 사이 집합 통신(all-reduce 등) 라이브러리. NVLink, InfiniBand를 알아서 골라 쓴다 |
 | NVSHMEM | GPU 메모리를 여러 GPU가 하나의 주소 공간처럼 쓰게 하는 라이브러리 |
@@ -104,12 +112,14 @@ flowchart TB
 ```bash
 ibstat | grep -E 'State|Rate'                  # 1. IB 포트가 Active이고 속도가 맞나
 nvidia-smi topo -m                             # 2. GPU와 NIC가 가까이(PIX 등) 붙어 있나
-lsmod | grep nvidia_peermem                    # 3. GPUDirect RDMA 모듈이 올라와 있나
+lsmod | grep nvidia_peermem                    # 3. 레거시 피어 메모리 경로를 쓰는 경우만 확인
 NCCL_DEBUG=INFO <학습 명령>                     # 4. 로그에 NET/IB가 나오나, NET/Socket으로 떨어졌나
 ./build/all_reduce_perf -b 8 -e 8G -f 2 -g 8   # 5. nccl-tests로 all-reduce 대역폭 측정
 ```
 
-NCCL 로그에 NET/Socket이 보이면 InfiniBand 장치를 못 찾았거나 쓰지 못해서 TCP 소켓으로 내려간 것이다. 학습은 돌아가지만 몇 배 느려진다. 컨테이너에서 돌릴 때는 IB 장치가 컨테이너 안에 보이는지도 같이 확인해야 한다.
+GPU 메모리를 NIC에 노출하는 방식도 바뀌었다. R470 계열부터 NVIDIA 드라이버에 포함된 `nvidia-peermem`이 기존 Mellanox의 `nv_peer_mem` 역할을 맡을 수 있다. DMA-BUF를 지원하는 구성은 커널의 버퍼 공유 인터페이스를 사용하므로 이 모듈이 없어도 된다. [GPU Operator의 RDMA 지원 조건](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-operator-rdma.html)
+
+노드 사이 데이터 전송에 `NET/Socket`이 선택됐다면 소켓 경로로 통신 중이다. IB를 기대했다면 IB를 끄는 설정이 있는지, 컨테이너에 IB 장치가 보이는지부터 본다. 반대로 `NET/IB`만으로는 NIC가 GPU 버퍼를 직접 사용했다는 것까지 확인할 수 없다.
 
 ## 4. AI 데이터센터의 스토리지
 
@@ -128,6 +138,8 @@ _TSUBAME 3.0 슈퍼컴퓨터(도쿄공업대학, 2018년 촬영)의 스토리지
 KCNA 스토리지 글에서 본 ReadWriteMany가 여기서 실제 요구 사항이 된다. 여러 노드가 같은 볼륨을 동시에 써야 해서 공유 파일 시스템이 필요하다.
 
 ### GPUDirect Storage
+
+체크포인트를 GPU로 다시 읽을 때도 비슷한 비용이 든다. CPU가 파일 내용을 가공하지 않아도 파일 읽기의 목적지가 호스트 버퍼이면 GPU로 복사가 한 번 더 필요하다. 2019년 Magnum IO와 함께 소개된 GDS는 지원되는 저장 경로에서 애플리케이션이 GPU 버퍼를 읽기 목적지로 지정하게 했다. 그래서 아래 그림은 같은 파일을 읽을 때 중간 버퍼가 어디에서 사라지는지를 보여 준다.
 
 보통 GPU가 파일을 읽으면 데이터가 저장소에서 CPU 메모리의 임시 버퍼(바운스 버퍼)로 왔다가 다시 GPU로 간다. GDS는 이 중간 단계를 빼고 DMA로 바로 옮긴다.
 
@@ -155,6 +167,8 @@ flowchart TB
 'GDS를 켰는데 빨라지지 않는다'면 호환 모드로 돌고 있는지부터 의심한다. gdscheck.py -p가 그 파일 시스템, 드라이버 조합에서 GDS를 지원하는지 보여 준다.
 
 ## 5. BlueField DPU와 DOCA
+
+가상 서버가 받은 패킷 하나에도 가상 스위칭, 정책 확인, 경우에 따라 암호화 작업이 붙는다. 이 일을 전부 호스트에서 처리하면 애플리케이션에 쓸 CPU 시간이 줄어든다. 2020년 10월 함께 발표된 BlueField-2와 DOCA는 이런 인프라 서비스를 네트워크 카드 쪽에서 실행할 하드웨어와 개발 도구였다. 그래서 뒤의 배포 예에서 서비스 YAML을 두는 곳도 호스트가 아니라 DPU 안의 리눅스다. [BlueField-2와 DOCA 발표](https://nvidianews.nvidia.com/news/nvidia-introduces-new-family-of-bluefield-dpus-to-bring-breakthrough-networking-storage-and-security-performance-to-every-data-center)
 
 DPU(Data Processing Unit)는 고속 NIC에 Arm 코어와 가속기를 붙인 장치다. 네트워크, 스토리지, 보안 처리를 호스트 CPU 대신 맡는다. DPU 안에서 리눅스가 따로 돈다. 시험 주제의 'DPU-Arm'이 이 Arm 쪽 운영 체제를 가리킨다. DOCA는 DPU용 SDK와 서비스 묶음이다. DOCA Firefly(시간 동기화), BlueMan(DPU 상태를 보는 웹 대시보드), DOCA Telemetry Service 같은 서비스가 컨테이너로 나온다.
 
