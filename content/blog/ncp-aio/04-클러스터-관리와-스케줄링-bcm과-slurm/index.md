@@ -31,6 +31,10 @@ series_order: 5
 
 ## 1. BCM
 
+노드 열 대에 드라이버를 한 대씩 설치하다 한 대만 다른 버전으로 남았다고 하자. 같은 학습 작업이 어느 노드를 받았는지에 따라 성공하거나 실패한다. BCM은 관리 노드에 공통 소프트웨어 이미지를 두고 계산 노드에 이를 배포한다. 같은 종류의 노드에 적용할 설정까지 카테고리로 묶으면 새 노드를 추가할 때 기준으로 삼은 구성을 다시 쓸 수 있다.
+
+이 방식은 HPC 클러스터를 관리하던 Bright Cluster Manager에서 이어졌다. Bright Computing은 2022년 1월 NVIDIA에 합류했고, 그 제품이 지금의 Base Command Manager로 이어졌다. [Bright Computing 합류 발표](https://blogs.nvidia.com/blog/bright-computing-hpc/)
+
 ### 기본 개념
 
 | 개념 | 설명 |
@@ -93,7 +97,9 @@ cmsh
 
 ## 2. Slurm
 
-Slurm은 HPC 클러스터에서 오래 쓰인 작업 스케줄러다. 사용자가 작업을 제출하면 큐에 넣었다가 자원이 나면 노드를 배정해 돌린다.
+노드가 같은 이미지로 부팅되고 나면 이번에는 누가 어느 노드를 언제까지 쓸지 정해야 한다. 네 노드가 함께 계산하는 분산 작업은 세 노드만 비어 있어서는 시작할 수 없다. Slurm은 작업이 요구한 자원을 큐에 기록하고 조건이 맞을 때 묶어서 할당한다. 그 안에서 `srun`으로 하나 이상의 작업 단계(step)를 실행할 수 있다.
+
+Slurm은 2002년 미국 로런스 리버모어 국립연구소에서 리눅스 클러스터의 자원 관리 도구로 개발을 시작했다. 이후 SchedMD가 개발과 지원을 맡았고, 2025년에는 NVIDIA가 SchedMD를 인수했다. Slurm은 오픈소스로 제공된다. [Slurm 개발 배경](https://slurm.schedmd.com/SC16/SlurmOverview.pdf) · [SchedMD 인수 발표](https://blogs.nvidia.com/blog/nvidia-acquires-schedmd/)
 
 | 구성 요소 | 위치 | 하는 일 |
 |---|---|---|
@@ -151,7 +157,7 @@ flowchart TB
 
 ## 3. Run:ai
 
-Run:ai는 NVIDIA가 인수한, 쿠버네티스 위의 AI 워크로드 관리 플랫폼이다. 여러 팀이 GPU 클러스터 하나를 나눠 쓸 때 쓴다.
+GPU 8장을 두 팀에 4장씩 고정 배정했다고 하자. 한 팀이 쉬는 동안 다른 팀의 다섯 번째 작업은 GPU가 남는데도 줄을 서게 된다. Run:ai에서는 프로젝트마다 보장할 몫을 정하고, 정책이 허용하면 중단 가능한 작업이 남는 몫을 빌려 쓴다. 원래 프로젝트가 자원을 요청하면 스케줄러가 초과 사용 중인 작업을 중단해 몫을 돌려줄 수 있다. 큰 학습 작업에 체크포인트가 필요한 상황이기도 하다. [Run:ai 스케줄러의 할당과 회수](https://run-ai-docs.nvidia.com/self-hosted/platform-management/runai-scheduler/scheduling/how-the-scheduler-works)
 
 | 개념 | 설명 |
 |---|---|
@@ -161,7 +167,7 @@ Run:ai는 NVIDIA가 인수한, 쿠버네티스 위의 AI 워크로드 관리 플
 | GPU 나눠 쓰기 | GPU 하나를 여러 워크로드가 조각으로 나눠 쓴다 |
 | UI와 CLI | 웹 UI와 runai CLI로 워크로드를 제출하고 본다 |
 
-Run:ai on DGX Cloud 문서의 책임 분담 표는 KCSA에서 정리한 공동 책임 모델과 같은 모양이었다. NVIDIA가 클러스터와 구성 요소를 관리하고, 고객은 사용자와 역할, 프로젝트 할당량, 자기 워크로드를 책임진다. 고객은 CRD나 오퍼레이터처럼 클러스터 범위 권한이 필요한 것을 설치할 수 없다. Agent Substrate 글에 나온 KAI Scheduler가 Run:ai의 스케줄러를 오픈소스로 공개한 것이다.
+Run:ai on DGX Cloud 문서의 책임 분담 표는 KCSA에서 정리한 공동 책임 모델과 같은 모양이었다. NVIDIA가 클러스터와 구성 요소를 관리하고, 고객은 사용자와 역할, 프로젝트 할당량, 자기 워크로드를 책임진다. 고객은 CRD나 오퍼레이터처럼 클러스터 범위 권한이 필요한 것을 설치할 수 없다. NVIDIA는 Run:ai 인수 후인 2025년 4월, 이 플랫폼에서 개발하던 스케줄러를 KAI Scheduler라는 이름으로 공개했다. [KAI Scheduler 공개 발표](https://developer.nvidia.com/blog/nvidia-open-sources-runai-scheduler-to-foster-community-collaboration/)
 
 ## 4. Fleet Command
 
