@@ -1,0 +1,81 @@
+/* Loaded only for blog posts. Blowfish supplies the GitHub syntax palettes. */
+.article-content {
+  --md-text: #1f2328;
+  --md-muted: #59636e;
+  --md-line: #d1d9e0;
+  --md-soft: #f6f8fa;
+  --md-blue: #0969da;
+  color: var(--md-text);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.dark .article-content {
+  --md-text: #f0f6fc;
+  --md-muted: #b1bac4;
+  --md-line: #3d444d;
+  --md-soft: #212830;
+  --md-blue: #79c0ff;
+}
+.article-content :is(h1, h2, h3, h4) {
+  color: var(--md-text);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.article-content :is(h1, h2) {
+  padding-bottom: .3em;
+  border-bottom: 1px solid var(--md-line);
+}
+.article-content a:not(.not-prose a) {
+  color: var(--md-blue);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.article-content a:focus-visible {
+  outline: 2px solid var(--md-blue);
+  outline-offset: 2px;
+}
+.article-content :not(pre) > code {
+  border-radius: 4px;
+  padding: .13em .32em;
+  background: var(--md-soft);
+  color: var(--md-text);
+  font-weight: 400;
+}
+.article-content :not(pre) > code::before,
+.article-content :not(pre) > code::after { content: none; }
+.article-content blockquote {
+  margin-inline: 0;
+  border-inline-start: .25em solid var(--md-line);
+  padding-inline-start: 1em;
+  color: var(--md-muted);
+  font-style: normal;
+  font-weight: 400;
+}
+.article-content blockquote p::before,
+.article-content blockquote p::after { content: none; }
+.article-content .highlight-wrapper {
+  border: 1px solid var(--md-line);
+  border-radius: 6px;
+  box-shadow: none;
+}
+.article-content .highlight pre { background-color: var(--md-soft); }
+.article-content table:not(.lntable) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.article-content table:not(.lntable) :is(th, td) {
+  padding: .45em .8em;
+  border: 1px solid var(--md-line);
+  vertical-align: top;
+}
+.article-content table:not(.lntable) :is(th, tbody tr:nth-child(even)) {
+  background-color: var(--md-soft);
+}
+#single_header h1 {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
