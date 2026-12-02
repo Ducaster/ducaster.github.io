@@ -16,7 +16,7 @@ series:
 series_order: 1
 ---
 
-쿠버네티스 쪽 자격증을 하나씩 쌓다 보니 그 아래에서 GPU를 실제로 돌리는 쪽이 궁금해졌다. Agent Substrate를 정리하면서도 결국 GPU 워커를 어떻게 다루느냐로 이야기가 내려갔다. NVIDIA 자격증 중에 AI 인프라 운영을 다루는 NCP-AIO가 있어서 시험 페이지부터 읽었다. 쿠버네티스는 범위의 일부일 뿐이고, BCM, Slurm, MIG, DCGM, InfiniBand, BlueField DPU처럼 처음 보는 이름이 대부분이었다.
+쿠버네티스 쪽 자격증을 하나씩 쌓다 보니 그 아래에서 GPU를 실제로 돌리는 쪽이 궁금해졌다. NVIDIA 자격증 중에 AI 인프라 운영을 다루는 NCP-AIO가 있어서 시험 페이지부터 읽었다. 쿠버네티스는 범위의 일부일 뿐이고, BCM, Slurm, MIG, DCGM, InfiniBand, BlueField DPU처럼 처음 보는 이름이 대부분이었다.
 
 ## 요약
 
@@ -50,7 +50,7 @@ NVIDIA 자격증 공통 규정도 같이 읽었다.
 | 재응시 | 떨어지면 다시 사서 14일 뒤부터 볼 수 있고, 같은 시험은 12개월에 다섯 번까지다 |
 | 언어 지원 | 모국어로 시험이 없으면 시험 전에 추가 시간을 요청할 수 있다. 건별로 승인한다 |
 
-CKA는 터미널로만 푸는 실기였고 KCNA, KCSA는 객관식만 있었는데, NCP-AIO는 둘을 섞었다. 30문항을 빨리 끝내야 실습에 시간이 남는다. 객관식이 한 문항에 2분꼴이라고 쳐도 60분이 들고, 남은 60분에 실습 세 문제를 풀어야 한다.
+NCP-AIO는 한 시험 안에서 객관식과 실습을 모두 치른다. 30문항을 빨리 끝내야 실습에 시간이 남는다. 객관식이 한 문항에 2분꼴이라고 쳐도 60분이 들고, 남은 60분에 실습 세 문제를 풀어야 한다.
 
 ## 2. 출제 범위
 
@@ -90,17 +90,17 @@ NCP-AII가 장비를 설치하고 검증하는 쪽이라면, NCP-AIO는 이미 �
 
 공식 학습 경로에는 자기 주도 과정인 AI Infrastructure & Operations Fundamentals와 여러 날짜리 AI Operations Professional Workshop이 있다. 워크숍에서는 DCGM, InfiniBand, BlueField DPU, GPU 가상화를 직접 다룬다고 한다. 시험 페이지 아래에는 바로 답과 해설을 보여 주는 연습 문제(Learning Mode)도 있다.
 
-## 4. 내가 이미 아는 것과 새로 알아야 할 것
+## 4. 운영 영역별 시험 주제
 
-| 영역 | 이미 정리한 것 | 새로 정리할 것 |
-|---|---|---|
-| 쿠버네티스 | CKA, CKAD, KCNA 준비 때 클러스터 관리, 스케줄링, 트러블슈팅 | BCM으로 설치하기, GPU Operator, MIG를 쿠버네티스에 노출하는 방식 |
-| 컨테이너 | Docker, containerd, CRI, OCI | NVIDIA Container Toolkit, NGC 레지스트리 |
-| 클라우드 | AWS SAA의 EC2, 스토리지, 네트워크 | 클라우드 VMI, GPU 인스턴스 |
-| 하드웨어와 네트워크 | 거의 없음 | GPU 서버 구조, NVLink, NVSwitch, InfiniBand, DPU |
-| 클러스터 관리 | 거의 없음 | BCM, Slurm, Run:ai, Fleet Command |
+| 영역 | 운영 작업 |
+|---|---|
+| 쿠버네티스 | BCM으로 설치하기, GPU Operator, MIG를 쿠버네티스에 노출하는 방식 |
+| 컨테이너 | NVIDIA Container Toolkit, NGC 레지스트리 |
+| 클라우드 | 클라우드 VMI, GPU 인스턴스 |
+| 하드웨어와 네트워크 | GPU 서버 구조, NVLink, NVSwitch, InfiniBand, DPU |
+| 클러스터 관리 | BCM, Slurm, Run:ai, Fleet Command |
 
-CKA 때 스태틱 파드를 외운 게 DPU 쪽에서 다시 나오고(DOCA 서비스가 스태틱 파드로 뜬다), KCSA에서 본 공동 책임 모델이 Run:ai on DGX Cloud 문서에 그대로 나온다. 이런 연결은 배경 지식 글마다 적었다.
+
 
 ## 용어 정리
 

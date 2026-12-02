@@ -39,7 +39,7 @@ flowchart LR
   RS2 --> P3["Pod"]
 {{< /mermaid >}}
 
-파드 하나가 죽거나 노드가 사라지면 레플리카셋이 개수를 맞추려고 새 파드를 만든다. 이게 '스스로 복구'의 기본이다. 여기에 컨테이너가 멈췄을 때 재시작해 주는 restartPolicy와 liveness probe, 준비되기 전엔 트래픽을 안 받게 하는 readiness probe, 노드 작업 중에도 최소 개수를 지키는 PodDisruptionBudget이 더해진다. 프로브는 CKAD 쪽에서 더 자세히 정리한다.
+파드 하나가 죽거나 노드가 사라지면 레플리카셋이 개수를 맞추려고 새 파드를 만든다. 이게 '스스로 복구'의 기본이다. 여기에 컨테이너가 멈췄을 때 재시작해 주는 restartPolicy와 liveness probe, 준비되기 전엔 트래픽을 안 받게 하는 readiness probe, 노드 작업 중에도 최소 개수를 지키는 PodDisruptionBudget이 더해진다.
 
 ## 2. 롤링 업데이트와 롤백
 
@@ -241,3 +241,6 @@ k get deploy web -o jsonpath='{.spec.template.spec.containers[0].resources}'
 - Kubernetes v1.32 문서, HPA: <https://v1-32.docs.kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/>
 - Kubernetes v1.32 문서, PodDisruptionBudget: <https://v1-32.docs.kubernetes.io/docs/tasks/run-application/configure-pdb/>
 
+## 관련 글
+
+- [CKAD 프로브와 API 지원 중단: liveness, readiness, startup, 로그와 디버깅](https://ducaster.github.io/blog/ckad/03-01-프로브와-api-지원-중단/)

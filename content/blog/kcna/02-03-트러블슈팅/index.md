@@ -21,7 +21,7 @@ series:
 series_order: 8
 ---
 
-파드가 안 뜨면 습관처럼 로그부터 봤는데, 컨테이너가 시작도 못 했으면 로그는 비어 있다. 노드 배정, 이미지 받기, 컨테이너 시작 중 어디서 멈췄는지부터 가려야 한다. CKA 트러블슈팅 때 쓰던 확인 순서를 바탕으로 정리했고, kind로 일부러 고장을 내 본 실습도 붙였다.
+파드가 안 뜨면 습관처럼 로그부터 봤는데, 컨테이너가 시작도 못 했으면 로그는 비어 있다. 노드 배정, 이미지 받기, 컨테이너 시작 중 어디서 멈췄는지부터 가려야 한다. kind로 일부러 고장을 내 본 실습도 붙였다.
 
 ## 요약
 
@@ -242,3 +242,6 @@ kind delete cluster --name kcna-lab
 - Kubernetes 문서, 자원 지표 파이프라인: <https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/>
 - Kubernetes 문서, 파드 수명 주기: <https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/>
 
+## 관련 글
+
+- [CKA 트러블슈팅 1: 노드, 컨트롤 플레인 구성 요소, 리소스 사용량](https://ducaster.github.io/blog/cka/05-01-노드와-클러스터-구성-요소/)

@@ -17,7 +17,7 @@ series:
 series_order: 8
 ---
 
-서비스와 네트워킹(20%)의 범위는 'NetworkPolicy 기초', '서비스로 앱 접근 제공과 문제 해결', 'Ingress 규칙으로 앱 노출'이다. Service 종류, DNS 이름, 정책 문법(AND와 OR), Ingress 만들기는 CKA 때 다 정리해서, 오늘은 frontend, backend, db 3계층 앱에 정책을 처음부터 걸어 보는 연습과 '정책은 건드리지 말고 통하게 하라' 같은 문제 유형만 따로 모았다.
+frontend, backend, db로 나눈 앱에서 허용한 연결이 실제로 어디까지 가는지 확인한다. 서비스는 셀렉터로 백엔드 파드를 고르고, NetworkPolicy는 선택된 파드의 송수신을 제한하며, Ingress는 외부 HTTP 요청을 서비스로 보낸다.
 
 ## 요약
 
@@ -177,7 +177,7 @@ k -n app patch deploy report -p '{"spec":{"template":{"metadata":{"labels":{"tie
 
 ## 3. Service와 Ingress에서 앱 쪽이 챙길 것
 
-서비스가 안 붙을 때 엔드포인트, 셀렉터, targetPort 순으로 보는 건 CKA 트러블슈팅 정리 그대로다. CKAD에서 새로 챙긴 건 세 가지다.
+서비스에 연결되지 않으면 엔드포인트가 있는지, 셀렉터가 파드와 맞는지, targetPort가 실제 수신 포트인지 확인한다.
 
 포트 이름. 컨테이너 포트에 이름을 붙이고 서비스 targetPort에 그 이름을 쓰면, 나중에 컨테이너 포트 번호를 바꿔도 서비스는 그대로 둘 수 있다.
 

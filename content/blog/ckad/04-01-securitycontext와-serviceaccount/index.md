@@ -18,7 +18,7 @@ series:
 series_order: 6
 ---
 
-환경·구성·보안(25%)은 비중이 제일 큰데 절반 이상이 CKA에서 본 것(RBAC, 쿼터, LimitRange, Pod Security 라벨)이라, 오늘은 시험 안내 글에 '새로 볼 것'으로 적어 둔 SecurityContext와 capabilities, 그리고 앱 쪽에서 보는 ServiceAccount만 정리했다. 마지막에는 restricted 네임스페이스에서 거절당하지 않는 파드를 직접 만들어 봤다.
+파드의 실행 신원은 두 층에 걸친다. 컨테이너 안에서는 SecurityContext가 사용자와 capabilities를 정하고, Kubernetes API 요청은 ServiceAccount의 신원으로 인가된다. restricted 정책을 적용한 네임스페이스에서 어떤 설정이 거절되는지 비교했다.
 
 ## 요약
 
@@ -120,7 +120,7 @@ readOnlyRootFilesystem을 켜면 앱이 쓰는 경로가 막힌다. nginx 이미
 
 ## 3. restricted 네임스페이스를 통과하는 파드
 
-네임스페이스 라벨과 세 가지 수준(privileged, baseline, restricted)은 CKA 때 정리했다. CKAD에서는 '이 네임스페이스에서 파드가 안 뜬다, 고쳐라' 쪽으로 나온다고 해서 restricted가 요구하는 것만 다시 모았다.
+Pod Security Admission은 네임스페이스 라벨로 privileged, baseline, restricted 기준을 적용한다. restricted에서 파드가 거절되면 이벤트에 나온 필드와 컨테이너의 보안 설정을 대조한다.
 
 | 검사 | 요구 | 어디에 쓰나 |
 |---|---|---|
@@ -164,7 +164,7 @@ k describe rs -n secure -l app=web               # FailedCreate ... violates Pod
 
 ## 4. 앱 쪽에서 보는 ServiceAccount
 
-RBAC 쪽(Role, RoleBinding)은 CKA 정리 그대로다. CKAD에서는 '파드가 어떤 SA로 도는지'와 '토큰을 붙일지 말지'를 본다.
+파드가 어떤 ServiceAccount로 실행되는지, API 접근에 사용할 토큰을 자동으로 마운트할지 확인한다.
 
 - 네임스페이스마다 default SA가 있고, serviceAccountName을 안 쓰면 그걸 쓴다.
 - 토큰은 projected 볼륨으로 /var/run/secrets/kubernetes.io/serviceaccount에 붙는다(token, ca.crt, namespace). 수명이 있고, 파드가 지워지면 무효가 된다.

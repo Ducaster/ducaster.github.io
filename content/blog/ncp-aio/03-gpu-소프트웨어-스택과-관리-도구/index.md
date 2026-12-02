@@ -84,7 +84,7 @@ ngc config set                                   # NGC CLI에 API 키, 조직, �
 
 $oauthtoken은 변수가 아니라 'API 키로 인증한다'는 뜻의 정해진 이름이다. 셸이 변수로 풀지 않게 작은따옴표로 감싼다. 조직 단위의 비공개 레지스트리도 같은 방식으로 쓴다.
 
-클라우드 VMI(Virtual Machine Image)는 클라우드 마켓플레이스에 올라온 GPU용 VM 이미지다. 드라이버, Docker, Container Toolkit이 미리 들어 있어서 GPU 인스턴스를 띄우면 바로 NGC 컨테이너를 받아 돌릴 수 있다. AWS SAA 때 본 AMI와 같은 개념이다.
+클라우드 VMI(Virtual Machine Image)는 클라우드 마켓플레이스에 올라온 GPU용 VM 이미지다. 드라이버, Docker, Container Toolkit이 미리 들어 있어서 GPU 인스턴스를 띄우면 바로 NGC 컨테이너를 받아 돌릴 수 있다. AWS의 AMI처럼 운영체제와 기본 소프트웨어를 포함한 기동용 이미지다.
 
 ## 4. GPU Operator
 

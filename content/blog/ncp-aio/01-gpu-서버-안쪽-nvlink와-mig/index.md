@@ -195,7 +195,7 @@ GPU Operator를 설치할 때 MIG 전략을 고른다. 전략은 MIG 장치를 �
 | single | MIG 장치 하나하나를 nvidia.com/gpu로 | 노드의 GPU가 모두 MIG 모드이고 같은 프로필이어야 한다 |
 | mixed | nvidia.com/mig-1g.10gb처럼 프로필별 자원 | 프로필을 섞을 수 있다. MIG를 끈 GPU는 nvidia.com/gpu로 나온다 |
 
-노드 라벨 nvidia.com/mig.config의 기본값은 all-disabled다. all-1g.10gb처럼 원하는 구성으로 바꾸면 MIG Manager가 그 노드의 GPU를 다시 나눈다. KCNA를 공부하면서 정리한 '원하는 상태를 적어 두면 컨트롤러가 맞춘다'는 방식이 라벨 하나로 동작한다.
+노드 라벨 nvidia.com/mig.config의 기본값은 all-disabled다. all-1g.10gb처럼 원하는 구성으로 바꾸면 MIG Manager가 그 노드의 GPU를 다시 나눈다. 라벨이 원하는 상태를 지정하고 MIG Manager가 실제 구성을 맞춘다.
 
 ```bash
 kubectl label node gpu-node-1 nvidia.com/mig.config=all-1g.10gb --overwrite

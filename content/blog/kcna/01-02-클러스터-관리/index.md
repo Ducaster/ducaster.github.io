@@ -195,7 +195,7 @@ kubeadm certs check-expiration
 kubeadm certs renew all
 ```
 
-etcd v3.6부터 `etcdctl snapshot restore`는 없어지고 etcdutl로 옮겨 갔다. CKA 때 외운 명령이 바뀐 부분이다. kubeadm이 만든 인증서는 기본 1년짜리라서, 1년 안에 업그레이드를 한 번도 안 하면 만료된다. `kubeadm upgrade apply`는 인증서도 같이 갱신한다.
+etcd v3.6부터 `etcdctl snapshot restore`는 없어지고 etcdutl로 옮겨 갔다.  kubeadm이 만든 인증서는 기본 1년짜리라서, 1년 안에 업그레이드를 한 번도 안 하면 만료된다. `kubeadm upgrade apply`는 인증서도 같이 갱신한다.
 
 ## 헷갈렸던 것들
 

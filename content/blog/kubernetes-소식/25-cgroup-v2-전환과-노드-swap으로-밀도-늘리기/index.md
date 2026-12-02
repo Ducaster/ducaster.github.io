@@ -77,7 +77,7 @@ flowchart TB
 
 ### limit이 정말 cgroup에 들어갔는지 확인하기
 
-이번 글에서 제일 쓸모 있었던 건 API 오브젝트부터 노드의 cgroup 파일까지 내려가며 확인하는 순서였다. CKA 때는 kubectl describe까지만 봤는데, 실제로 커널에 무슨 값이 들어갔는지 보는 법을 처음 정리했다.
+kubectl describe에서 확인한 자원 설정을 노드의 cgroup 파일 값과 대조하면, 선언한 제한이 커널에 어떻게 적용됐는지 확인할 수 있다.
 
 ```bash
 kubectl get pod web -o jsonpath='{.spec.nodeName}{"\n"}'

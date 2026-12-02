@@ -95,7 +95,7 @@ cmsh
 | cm-wlm-setup | Slurm 같은 워크로드 매니저를 설치하고 설정한다. GPU 설정도 여기서 slurm.conf에 넣는다. Slurm에서 컨테이너를 돌리는 Enroot와 Pyxis도 같이 넣을 수 있다 |
 | cm-kubernetes-setup | 쿠버네티스를 설치한다. --list-versions로 설치할 수 있는 버전을 본다. 마법사 안에서 NVIDIA GPU Operator도 같이 설치할 수 있다 |
 
-시험 주제의 'BCM으로 NVIDIA 호스트에 쿠버네티스 설치와 초기화'가 cm-kubernetes-setup이다. CKA에서 kubeadm으로 하던 클러스터 구성을 BCM이 대신 하고, 버전이나 로컬 레지스트리 미러 같은 선택지는 마법사에서 고른다.
+시험 주제의 'BCM으로 NVIDIA 호스트에 쿠버네티스 설치와 초기화'가 cm-kubernetes-setup이다. BCM의 설정 마법사가 클러스터 구성을 맡고, 버전이나 로컬 레지스트리 미러 같은 선택지는 마법사에서 고른다.
 
 ## 2. Slurm
 
@@ -155,7 +155,7 @@ flowchart TB
 | GPU 요청 | --gres=gpu:N, --gpus | resources.limits의 nvidia.com/gpu |
 | 컨테이너 | Enroot, Pyxis로 srun --container-image | 기본 |
 
-1월에 정리한 갱 스케줄링은 쿠버네티스가 Slurm이 원래 잘하던 '여러 노드를 한꺼번에 잡아야 시작하는 작업'을 따라가는 이야기였다는 걸 이번에 알았다.
+여러 노드를 함께 써야 하는 분산 학습에서는 필요한 자원이 모두 확보돼야 작업을 시작할 수 있다.
 
 ## 3. Run:ai
 
@@ -169,7 +169,7 @@ GPU 8장을 두 팀에 4장씩 고정 배정했다고 하자. 한 팀이 쉬는 
 | GPU 나눠 쓰기 | GPU 하나를 여러 워크로드가 조각으로 나눠 쓴다 |
 | UI와 CLI | 웹 UI와 runai CLI로 워크로드를 제출하고 본다 |
 
-Run:ai on DGX Cloud 문서의 책임 분담 표는 KCSA에서 정리한 공동 책임 모델과 같은 모양이었다. NVIDIA가 클러스터와 구성 요소를 관리하고, 고객은 사용자와 역할, 프로젝트 할당량, 자기 워크로드를 책임진다. 고객은 CRD나 오퍼레이터처럼 클러스터 범위 권한이 필요한 것을 설치할 수 없다. NVIDIA는 Run:ai 인수 후인 2025년 4월, 이 플랫폼에서 개발하던 스케줄러를 KAI Scheduler라는 이름으로 공개했다. [KAI Scheduler 공개 발표](https://developer.nvidia.com/blog/nvidia-open-sources-runai-scheduler-to-foster-community-collaboration/)
+Run:ai on DGX Cloud의 운영 책임은 클러스터 구성 요소와 사용자 워크로드로 나뉜다. NVIDIA가 클러스터와 구성 요소를 관리하고, 고객은 사용자와 역할, 프로젝트 할당량, 자기 워크로드를 책임진다. 고객은 CRD나 오퍼레이터처럼 클러스터 범위 권한이 필요한 것을 설치할 수 없다. NVIDIA는 Run:ai 인수 후인 2025년 4월, 이 플랫폼에서 개발하던 스케줄러를 KAI Scheduler라는 이름으로 공개했다. [KAI Scheduler 공개 발표](https://developer.nvidia.com/blog/nvidia-open-sources-runai-scheduler-to-foster-community-collaboration/)
 
 ## 4. Fleet Command
 
@@ -180,7 +180,7 @@ Fleet Command는 매장, 공장, 병원처럼 여러 곳에 흩어진 엣지 장
 | 공식 페이지의 실습 | 미리 손에 익혀 둘 것 |
 |---|---|
 | BCM의 Slurm으로 클러스터 문제 해결 | sinfo -R, scontrol show node, journalctl -u slurmd, Gres 설정, State=RESUME |
-| 쿠버네티스로 워크로드 실행 | GPU를 요청하는 파드나 Job 작성, kubectl describe, logs. CKA, CKAD 범위 |
+| 쿠버네티스로 워크로드 실행 | GPU를 요청하는 파드나 Job 작성, kubectl describe, logs. |
 | BCM으로 클러스터에 노드 추가 | cmsh의 device 모드, add physicalnode, 카테고리 지정, commit, newnodes, 전원 켜기 |
 
 > **쉬운 설명**
@@ -259,3 +259,6 @@ Fleet Command는 매장, 공장, 병원처럼 여러 곳에 흩어진 엣지 장
 - NVIDIA, Run:ai on DGX Cloud 개요: <https://docs.nvidia.com/dgx-cloud/run-ai/latest/overview.html>
 - NVIDIA, Fleet Command: <https://www.nvidia.com/en-us/data-center/products/fleet-command/>
 
+## 관련 글
+
+- [KCNA 스케줄링: 필터와 점수, 리소스 요청, 어피니티와 테인트, 우선순위](https://ducaster.github.io/blog/kcna/01-03-스케줄링/)

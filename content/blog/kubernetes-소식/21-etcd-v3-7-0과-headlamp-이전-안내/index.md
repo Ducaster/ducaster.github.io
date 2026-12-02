@@ -97,7 +97,7 @@ helm install headlamp headlamp/headlamp --namespace headlamp --create-namespace
 kubectl -n headlamp port-forward svc/headlamp 8080:80      # http://localhost:8080
 ```
 
-생성 폼이 없다는 게 처음엔 불편해 보였는데, 글의 설명대로 UI로만 만든 오브젝트는 다시 만들 수 없다. kubectl create --dry-run=client -o yaml로 뽑은 매니페스트를 붙이는 방식은 CKA, CKAD 시험 때 매번 쓰던 요령이라 오히려 익숙했다.
+생성 폼이 없다는 게 처음엔 불편해 보였는데, 글의 설명대로 UI로만 만든 오브젝트는 다시 만들 수 없다. kubectl create --dry-run=client -o yaml로 뽑은 매니페스트를 붙이는 방식은 CLI에서 편집 가능한 원본을 만드는 방법이다.
 
 ## 내 클러스터에서 확인할 것
 

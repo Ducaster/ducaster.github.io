@@ -36,7 +36,7 @@ series_order: 3
 
 ## 1. GPU 클러스터의 네트워크는 여러 개다
 
-AWS SAA를 공부할 때 VPC 하나에 서브넷을 나눠 쓰는 그림에 익숙했는데, GPU 클러스터는 아예 용도별로 물리 네트워크를 나누는 경우가 많다.
+GPU 클러스터는 관리, 저장소 접근, 학습 중 노드 간 통신에 서로 다른 물리 네트워크를 쓰기도 한다.
 
 | 네트워크 | 하는 일 |
 |---|---|
@@ -139,7 +139,7 @@ GPU 메모리를 NIC에 노출하는 방식도 바뀌었다. R470 계열부터 N
 ![TSUBAME 3.0의 스토리지 랙](./attachments/ncp-aio-ddn-storage.jpg)
 _TSUBAME 3.0 슈퍼컴퓨터(도쿄공업대학, 2018년 촬영)의 스토리지 랙으로, DDN 장비가 들어 있다. 공유 고성능 파일 시스템 층은 이렇게 계산 노드와 따로 랙 단위로 들어간다. 사진: [Kestrel](https://commons.wikimedia.org/wiki/File:TSUBAME_3.0_PA075069_01.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)_
 
-KCNA 스토리지 글에서 본 ReadWriteMany가 여기서 실제 요구 사항이 된다. 여러 노드가 같은 볼륨을 동시에 써야 해서 공유 파일 시스템이 필요하다.
+여러 노드의 작업이 하나의 학습 데이터셋을 동시에 열어야 한다면 각 노드에서 접근할 수 있는 공유 경로가 필요하다.
 
 ### GPUDirect Storage
 
@@ -193,7 +193,7 @@ flowchart TB
 
 BlueField 실물 사진은 [NVIDIA 제품 페이지](https://www.nvidia.com/en-us/networking/products/data-processing-unit/)에서 봤다.
 
-DOCA 서비스를 DPU에 띄우는 방식을 읽다가 반가웠다. DPU에 standalone kubelet이 돌고, 이 kubelet이 /etc/kubelet.d 폴더를 지켜본다. 서비스 YAML을 그 폴더에 넣으면 kubelet이 NGC에서 이미지를 받아 파드를 띄운다. API 서버 없이 kubelet이 파일을 보고 파드를 띄우는 구조라서, CKA에서 외운 스태틱 파드(/etc/kubernetes/manifests)와 같다. 문서에는 이 배포 방식이 아직 alpha라고 적혀 있다.
+DOCA 서비스를 DPU에 띄우는 방식을 읽다가 반가웠다. DPU에 standalone kubelet이 돌고, 이 kubelet이 /etc/kubelet.d 폴더를 지켜본다. 서비스 YAML을 그 폴더에 넣으면 kubelet이 NGC에서 이미지를 받아 파드를 띄운다. API 서버 없이 kubelet이 파일을 보고 파드를 띄우는 구조라서, 이 YAML이 스태틱 파드의 정의가 된다. 문서에는 이 배포 방식이 아직 alpha라고 적혀 있다.
 
 ```bash
 # DPU(Arm) 안에서
@@ -281,3 +281,6 @@ rm /etc/kubelet.d/doca_firefly.yaml         # 지우면 kubelet이 파드를 내
 - NVIDIA, UFM Enterprise 사용자 매뉴얼: <https://docs.nvidia.com/networking/display/ufmenterpriseumv6196>
 - NCCL Tests: <https://github.com/NVIDIA/nccl-tests>
 
+## 관련 글
+
+- [KCNA 스토리지: 볼륨 종류, PV와 PVC와 StorageClass, 접근 모드, CSI](https://ducaster.github.io/blog/kcna/02-04-스토리지/)
