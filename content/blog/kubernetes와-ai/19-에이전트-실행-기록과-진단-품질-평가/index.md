@@ -8,9 +8,11 @@ tags:
 - 평가
 - 관측
 - 진단
+aliases:
+- /blog/kubernetes와-ai/12-에이전트-실행-기록과-진단-품질-평가/
 series:
 - Kubernetes와 AI
-series_order: 12
+series_order: 19
 ---
 
 진단 요청 네 개에 답이 네 개 돌아왔다. HTTP 성공률은 100%지만 네 답이 모두 맞았다는 의미는 아니다. 자원이 부족한 파드와 이벤트를 읽을 권한이 없는 파드를 구별했는지 보려면 **답변의 근거**를 평가해야 한다.

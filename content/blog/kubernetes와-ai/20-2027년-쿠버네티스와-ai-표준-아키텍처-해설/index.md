@@ -1,67 +1,160 @@
 ---
 title: 2027년 쿠버네티스와 AI 표준 아키텍처 해설
 date: '2026-12-02T20:37:40+09:00'
-lastmod: '2026-12-02T20:37:40+09:00'
+lastmod: '2026-12-02T22:05:00+09:00'
 categories:
 - Kubernetes와 AI
 tags:
 - 참조 아키텍처
 - AI 인프라
 - Kubernetes
+aliases:
+- /blog/kubernetes와-ai/13-2027년-쿠버네티스와-ai-표준-아키텍처-해설/
 series:
 - Kubernetes와 AI
-series_order: 13
+series_order: 20
 ---
 
-쿠버네티스에서 GPU 파드 두 개가 모두 `Ready`인데, 같은 질문을 보내도 첫 단어가 나오는 시각은 다를 수 있다. 클러스터는 요청을 받을 파드를 알려 준다. 어느 파드가 질문의 앞부분을 이미 계산했는지는 추론 엔진이 안다. 2027년판 아키텍처가 쿠버네티스와 AI를 두 장으로 나눈 이유를 이해하는 데 이 차이가 도움이 됐다.
+2022년부터 매년 나오는 쿠버네티스 표준 아키텍처의 2027년판이 나왔다. 이번 판은 조 훈, 심근우, 문성주, 이성민 네 사람이 정리했다. 올해부터는 그림이 두 장이다. 기존 쿠버네티스 장에 AI 워크로드용 AI 장이 더해졌다. 원문은 칸마다 어떤 도구를 왜 골랐는지, 무엇을 빼고 무엇을 지켜봐야 하는지까지 적어 두었다. 아래는 원문의 순서를 그대로 따라가며 선정 이유를 정리한 내용이다. 문장을 다듬거나 줄인 부분이 있으니 정확한 표현과 깃허브 스타 수 같은 수치는 원문에서 확인하면 된다.
 
-**원자료**는 조 훈·심근우·문성주·이성민의 『2027년 쿠버네티스와 AI 표준 아키텍처』다. 아래 링크는 모두 같은 판본을 가리킨다. 저자들의 선정 근거는 글과 도판에서, 요청을 따라가는 예시는 이 글에서 볼 수 있다. [선정 배경](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/README.md) · [쿠버네티스 원본 PDF](https://raw.githubusercontent.com/sysnet4admin/_Book_k8sInfra/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/k8s/2027-k8s-stnd-arch.ko.pdf) · [AI 원본 PDF](https://raw.githubusercontent.com/sysnet4admin/_Book_k8sInfra/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/ai/2027-ai-stnd-arch.ko.pdf)
+**원자료**: 조 훈, 심근우, 문성주, 이성민, 『2027년 쿠버네티스와 AI 표준 아키텍처』, sysnet4admin/_Book_k8sInfra 저장소(2026년 11월 29일 커밋 c50e255). [선정 배경](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/README.md), [쿠버네티스 장 설명](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/k8s/README.md), [AI 장 설명](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/ai/README.md), [쿠버네티스 장 PDF](https://raw.githubusercontent.com/sysnet4admin/_Book_k8sInfra/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/k8s/2027-k8s-stnd-arch.ko.pdf), [AI 장 PDF](https://raw.githubusercontent.com/sysnet4admin/_Book_k8sInfra/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/ai/2027-ai-stnd-arch.ko.pdf)
 
-저자들의 설명을 처음부터 읽으려면 세 편의 마크다운 원문으로 이어진다. [선정 배경 전문](https://raw.githubusercontent.com/sysnet4admin/_Book_k8sInfra/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/README.md) · [쿠버네티스 장 전문](https://raw.githubusercontent.com/sysnet4admin/_Book_k8sInfra/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/k8s/README.md) · [AI 장 전문](https://raw.githubusercontent.com/sysnet4admin/_Book_k8sInfra/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/ai/README.md)
+## 선정 배경
 
-## 2027년판의 ‘표준’은 어떤 뜻인가
+2022년부터 매년 그려 온 그림이 2027년판에서 두 장으로 나뉘었다. 두 장 모두 A4 크기다. AI 장의 도구들은 쿠버네티스 장의 구성 요소 위에서 동작하므로, 쿠버네티스 장의 맨 위 칸이 AI 장으로 이어지도록 그렸다.
 
-저자들이 붙인 표현은 “현재 시장 상황에 맞는 제품, 즉 트렌드”다. [원문](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/README.md)
+쿠버네티스 장에서 크게 바뀐 곳은 다섯 군데다.
 
-저자들은 2022년부터 쿠버네티스 구성도를 갱신해 왔다. 이번 판에서 AI가 한 장을 차지한 데는 두 가지 배경이 있다. 추론과 에이전트를 운영하는 프로젝트들이 1.0에 도달하기 시작했고, KubeCon의 발표 주제에서도 두 분야가 분리될 만큼 사례가 늘었다. 저자들은 2026년 말에 관찰한 흐름과 앞으로 지켜볼 기술을 함께 담았다. 도판의 ‘유망’ 표시는 후자에 해당한다. 칸 이름에 붙으면 그 분야의 도구 선택이, 제품 옆에 붙으면 그 제품의 채택 전망이 아직 열려 있다는 뜻이다. [AI 장의 배경과 범례](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/ai/README.md)
+- Ingress NGINX 지원이 2026년 3월에 끝나서, 2026년판에서 미뤘던 Gateway API 구현체를 정했다. 이미 CNI와 서비스 메시로 쓰던 실리움과 이스티오다.
+- AI 에이전트처럼 신뢰할 수 없는 코드를 실행하는 워크로드가 늘어나, 호스트 커널과 격리해서 파드를 실행하는 샌드박스 런타임 칸을 새로 만들었다.
+- AI 워크로드가 공통으로 쓰는 가속기 관리와 작업 큐 칸을 만들었다.
+- 인증서 관리 칸을 만들었다.
+- 이벤트 기반 파드 자동 확장 칸을 만들었다.
 
-선정에는 관리형 서비스의 지원 여부, 국내외 도입 사례, 기여자 추이, 운영 주체와 라이선스, API의 안정성 등이 쓰였다. 국내 사례를 찾을 수 있었던 Vault는 그림에 남고 OpenBao는 본문에서 다룬다. 반면 gVisor와 Kata Containers는 국내 공개 사례가 드물어도 그림에 들어갔다. 에이전트가 만든 코드를 호스트에서 얼마나 격리할지가 운영상 더 중요해졌다는 판단이다. ‘어떤 제품이 이겼나’보다 ‘이 칸을 왜 만들었나’를 물으면 두 선택이 함께 이해된다. [저자들의 선정 기준](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/README.md)
+원문은 성숙한 프로젝트의 예로 CNCF 졸업 프로젝트를 든다. 2026년 11월 10일 기준 41개이고, 2026년에만 Kyverno, OpenTelemetry, Buildpacks, Kubeflow, Karmada, NATS, KubeVirt 7개가 졸업했다. CNCF 랜드스케이프의 제품 수는 1년 사이 926개에서 998개로 늘었고, Agent Substrate, OpenShell, gVisor처럼 AI 에이전트를 실행하는 데 쓰는 도구도 CNCF 샌드박스 단계 프로젝트가 됐다.
 
-AI 장에서 언급하는 쿠버네티스 AI 적합성 프로그램은 1.37을 기준으로 읽어야 한다. 저자들이 1.38에 관해 적은 대목은 원문 작성 당시 예정 사항이다. [판본의 기준 버전](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/ai/README.md)
+도구는 어느 재단 소속인지보다 지금 시장에 맞는지를 기준으로 골랐다고 한다. 확인한 항목은 네 가지다.
 
-## 클러스터 쪽에서 달라진 것
-
-| 운영할 때 생기는 질문 | 2027년판의 선택과 배경 |
+| 기준 | 판단 근거 |
 |---|---|
-| 외부 요청을 어느 서비스로 보낼까 | 커뮤니티 프로젝트 Ingress NGINX의 유지보수가 2026년 3월 종료됐다. 저자들은 CNI로 쓰던 Cilium, 서비스 메시로 쓰던 Istio의 Gateway API 지원을 선택지로 올렸다. 기존 Ingress 객체를 쓰는 환경에서는 컨트롤러 교체와 경로 규칙 이관을 각각 검토해야 한다. |
-| 큐가 길어진 동안 무엇을 늘릴까 | 서버리스 전용 칸 자리에 KEDA를 뒀다. 큐 깊이 같은 신호를 받아 워커 수를 조절하는 문제는 여러 종류의 서비스에 공통이다. Knative로 HTTP 서비스를 운영하는 기존 구성도 여전히 별도의 쓰임이 있다. |
-| GPU가 부족할 때 어떤 학습 작업을 시작할까 | NVIDIA GPU Operator는 노드에서 가속기를 쓰는 데 필요한 구성요소를 관리한다. Kueue는 정해진 자원 몫을 보고 대기 중인 작업의 실행을 허용한다. 워커 수를 늘리는 KEDA와 판단 대상부터 다르다. |
-| 도구가 만든 코드는 어디에서 실행할까 | gVisor는 시스템 호출 상당 부분을 사용자 공간 커널에서 처리한다. Kata Containers는 가상 머신의 게스트 커널을 경계로 삼는다. 수명이 짧은 작업에도 어떤 커널을 공유하는지 따져야 한다. |
-| 인증서를 누가 갱신할까 | cert-manager가 발급과 갱신을 맡는 자리가 생겼다. 시크릿 저장소에 키가 있다는 사실만으로 만료 전에 새 인증서가 발급되지는 않는다. |
-| 모델을 만드는 과정은 어디에 두나 | 이전 판의 MLOps 칸을 AI 장으로 옮겼다. 워크플로 실행, 분산 학습, 모델 버전 기록이 각각 어디에서 일어나는지 볼 수 있다. |
+| 사람들의 관심 | 관리형 쿠버네티스의 지원, 공개된 도입 사례 |
+| 커뮤니티의 관심 | 최근 기여자 수와 추세 |
+| 지속성 | 라이선스와 관리 주체의 변화 |
+| 성숙도 | CNCF 졸업 여부, 1.0 이후 기간, API 단계, 직접 측정한 결과 |
 
-기반 서비스도 남아 있다. 예를 들어 GitHub Actions나 Jenkins가 이미지를 빌드하고 Harbor가 보관하면, Argo CD가 Git에 기록한 배포 상태를 클러스터에 맞춘다. 운영자는 Prometheus에서 메트릭을, Tempo에서 요청 경로를 찾고 Grafana에서 둘을 함께 볼 수 있다. 추론 서비스를 추가해도 이 경로를 다시 쓸 수 있다. [쿠버네티스 장 전문](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/k8s/README.md)
+국내에 공개 사례가 있는 제품은 조금 더 우선했다. 그래서 시크릿 관리 칸에는 국내 사례가 있는 볼트가 남았고, 볼트에서 포크한 OpenBao는 해외 사례만 있어 본문에서 소개하는 데 그쳤다. 반대로 gVisor와 Kata Containers는 국내 운영 사례를 찾기 어려웠지만 샌드박스 런타임이 중요해졌다는 판단에 따라 그림에 넣었다.
 
-클러스터 운영 전반을 대조할 때는 원문의 각 절로 바로 갈 수 있다. 노드를 처음 구성하는 절에서는 kubeadm과 Kubespray를, 저장소와 복구를 다룬 절에서는 Rook과 Velero를 설명한다. 지표에서 병목을 더 좁혀야 할 때는 프로파일 수집까지 포함한 관측 도구 구성을 볼 수 있다. [클러스터 구성](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/k8s/README.md#클러스터-프로비저너) · [스토리지와 백업](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/k8s/README.md#컨테이너-네이티브-스토리지) · [관측 파이프라인](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/k8s/README.md#관측가능성-observability)
+제목에 '표준'을 썼지만, 저자들은 이 그림이 “현재 시장 상황에 맞는 제품, 즉 트렌드”에 가깝다고 밝힌다. 이미 잘 쓰고 있는 구성이 있다면 그 구성이 그 비즈니스에 맞는 최적이라는 전제도 2026년판과 같다. 헬름, 아르고 CD, 하버, 프로메테우스, 그라파나는 고민할 필요가 없는 수준이고, 나머지는 비즈니스 성격에 따라 바뀔 수 있다고 적었다.
 
-## AI 장에서 요청 하나가 지나가는 길
+## 쿠버네티스 장
 
-가령 운영자가 “이 배치가 왜 대기 중이지?”라고 물었다고 하자. 아래는 도판에 나온 기술 일부로 구성한 예시다. 배치 상태를 조회하는 경로와 답변을 생성하는 경로가 도중에 갈라진다.
+### 빠진 칸
+
+| 칸 | 있던 도구 | 빠진 이유 |
+|---|---|---|
+| MLOps | Kubeflow | 모델 학습과 배포가 AI 워크로드와 직접 연결돼 있어 AI 장의 학습과 MLOps 칸으로 옮겼다 |
+| 서버리스 | Knative | 2025년 9월에 졸업할 만큼 성숙하지만, 서버리스보다 여러 워크로드가 함께 쓰는 자동 확장을 칸으로 두는 편이 맞다고 보고 KEDA 칸으로 바꿨다. 이미 Knative나 Knative 방식의 KServe를 쓰고 있다면 계속 써도 된다 |
+| 인그레스 컨트롤러 | Ingress NGINX | 2025년 11월에 지원 종료가 발표됐고, 2026년 3월 이후 보안 업데이트와 버그 수정이 멈췄으며 저장소도 보관 상태다. 자리를 Gateway API 구현체로 바꿨다 |
+
+### 칸별 선정과 이유
+
+표의 [추가], [변경]은 2026년판과 비교한 표시이고, [알림]은 그림에는 없지만 본문에서 소개한 도구다.
+
+| 칸 | 도구 | 원문이 밝힌 이유와 주의할 점 |
+|---|---|---|
+| AI 장으로 이어지는 칸 [추가] | | 맨 위 칸에 AI 장 제목과 “에이전트, 학습 그리고 추론에 기반을 제공”이라는 설명을 둔다 |
+| 클러스터 접근 제어 | 텔레포트 | 잘못된 작업 하나가 서비스 전체 장애로 번질 수 있어 작업자가 할 수 있는 일을 제어하고 기록을 남겨야 한다. RBAC 규칙을 하나하나 관리하기는 어렵다. 16 버전부터 커뮤니티 에디션 바이너리는 직원 100명 미만이면서 연 매출 1,000만 달러 미만인 조직만 무료라서 조건을 먼저 확인해야 한다 |
+| 클러스터 인증 및 인가 | 키클락 | 외부에 노출된 API와 애플리케이션을 구글 같은 IdP 인증 뒤에 두고, LDAP 등으로 사용자 권한을 관리한다 |
+| API 서버 로드밸런서 | HAProxy | 여러 컨트롤 플레인의 API 서버로 요청을 나누고, 헬스 체크로 단일 장애점을 줄인다 |
+| CNI | 칼리코, 실리움 | 칼리코는 적용이 쉽고 BGP를 잘 지원해 검증된 구성을 선호할 때 고른다. 실리움은 eBPF와 XDP로 kube-proxy를 대체하고 트래픽을 관측하며, L2 로드밸런서와 클러스터 간 서비스 메시가 필요할 때 쓴다 |
+| Gateway API 구현체 [변경] | 실리움, 이스티오 | Gateway API는 2023년 10월 GA, 2026년 10월 29일 v1.7.0이 나왔다. 이미 쓰는 실리움과 이스티오를 구현체로도 쓴다. Ingress NGINX에서 옮기는 과정 자체가 목적이면 NGINX Gateway Fabric도 쓸 만하다. AI 장의 추론 라우팅은 GAIE로 구현체를 확장하므로 GAIE 지원도 확인해야 한다. 이스티오는 GAIE 1.5 적합성 시험을 통과했고, 실리움은 1.21 사전 릴리스에서 베타로 지원한다 |
+| L4·글로벌 로드밸런서 | MetalLB, k8gb | MetalLB는 L2와 BGP 모드를 모두 지원하는 오래된 제품이다. k8gb는 GSLB 방식으로 멀티 클러스터와 하이브리드 클라우드의 글로벌 트래픽을 나눈다 |
+| 사용성 간편화 도구 | 헬름, 헤드램프 | 헬름 4(2025년 11월)는 서버사이드 적용 기반 배포와 OCI 차트를 제대로 지원한다. 헤드램프는 SIG UI의 공식 프로젝트가 된 웹 UI로, 플러그인과 여러 클러스터 등록을 지원한다 |
+| 서비스 메시 | 이스티오 | 사이드카 자원이 부담되면 2024년에 GA가 된 앰비언트 메시로 노드의 ztunnel이 트래픽을 처리하게 할 수 있다 |
+| 인증서 관리 [추가] | cert-manager | 2024년에 졸업했고 CNCF의 2026년 1월 조사에서 운영 환경 사용 응답이 58%였는데도 그동안 그림에 없었다. 1.37에서 GA가 된 Pod Certificates는 파드 간 mTLS용 워크로드 인증서를 다루고, ACME 방식의 공개 인증서는 범위 밖이라 게이트웨이 인증서는 계속 cert-manager가 맡는다 |
+| CI/CD | GitHub Actions, 젠킨스, 깃랩 | 각각 저장소와 붙은 워크플로, 방대한 플러그인, 설치형 무료 버전의 파이프라인이 강점이다 |
+| CD | 아르고 CD | Git 저장소를 배포의 원천으로 삼는 GitOps 도구다. 설정만 바꾸는 배포와 롤백이 빌드 없이 빠르다 |
+| 컨테이너 빌드 도구 | 도커 | 도커심 연계가 끊긴 뒤에도 빌드 도구로는 표준이다. v23.0부터 BuildKit이 기본이 됐다 |
+| 이벤트 기반 파드 자동 확장 [추가] | KEDA | 메시지 수나 프로메테우스 지표 같은 외부 이벤트로 파드 수를 정하고 HPA와 함께 동작하며 0개까지 줄일 수 있다. 2023년 8월 졸업, AKS Automatic 기본 포함, OpenShift의 Custom Metrics Autoscaler 기반이고 국내에서는 우아한형제들이 대규모 로그 처리에 쓴 사례가 있다. 노드 수를 정하는 Karpenter는 온프레미스용 프로바이더가 아직 부족해서 넣지 않았다 |
+| 컨테이너 레지스트리 | 하버 | 2.8부터 ChartMuseum을 끝내고 OCI 차트로 넘어갔다. 트리비 스캔과 Cosign, Notation 서명 검증을 API로 자동화할 수 있다 |
+| 컨테이너 네이티브 스토리지 | Rook(Ceph), 벨레로 | Rook은 Ceph와 함께 블록과 오브젝트 스토리지를 함께 제공한다. 벨레로는 리소스와 볼륨을 오브젝트 스토리지로 백업하고 복원한다 |
+| 가속기 관리 [추가] | NVIDIA GPU Operator | 드라이버, 컨테이너 툴킷, 디바이스 플러그인, DCGM Exporter를 노드에 설치하고 관리한다. 칸 이름 위에 적은 DRA는 1.34에서 GA가 됐지만 지금은 디바이스 플러그인 방식이 더 많고, 앞으로 장치 할당이 DRA 중심으로 바뀔 것으로 본다 |
+| 작업 큐 [추가] | Kueue | 팀별 할당량과 작업 순서를 관리한다. 분산 학습에서 일부 파드만 먼저 떠서 GPU가 노는 문제를, 자원이 모두 확보된 뒤 한꺼번에 실행하는 갱 스케줄링으로 막는다. 갱 스케줄링은 쿠버네티스 AI 적합성 프로그램의 필수 항목이다 |
+| 샌드박스 런타임 [추가] | gVisor, Kata Containers | AI 적합성 프로그램의 workload_sandboxing은 1.37에서 권장, 1.38부터 필수가 될 예정이다. gVisor는 사용자 공간의 애플리케이션 커널이 시스템 콜을 대신 처리해 가볍지만, 입출력이 많으면 미리 성능을 재 봐야 한다. Kata Containers는 파드마다 경량 VM을 띄워 커널을 분리한다. Firecracker를 VMM으로 쓰면 devmapper 스냅샷터가 필요하고 GPU를 VM에 직접 붙일 수 없다 |
+| 시크릿 관리 [변경] | 볼트, External Secrets Operator, OpenBao [알림] | 칸 이름을 키 관리 서비스에서 바꾸고 ESO를 더했다. ESO로 가져온 값도 결국 쿠버네티스 시크릿이므로 저장 시 암호화(KMS v2는 1.29 GA), 좁은 RBAC, 감사 로그를 함께 챙겨야 한다. OpenBao로 옮길 때 공식 마이그레이션 절차는 볼트 1.14.1에서만 시험됐다 |
+| 컨테이너 런타임 | 컨테이너디 | 관리형과 설치형 대부분의 기본 런타임이고, gVisor와 Kata도 컨테이너디에 런타임으로 등록해 쓴다 |
+| 가상화 도구 | 쿠버벌트 | VMware 라이선스 변화 뒤의 대안이지만 가상화를 그대로 대체하기보다 쿠버네티스에서 다시 구현하는 기술이라 알아야 할 것이 많다 |
+| 컨테이너 런타임 보안 | 팔코, Kyverno [알림] | 팔코는 실시간 동작 검증과 규칙 기반 경고를 맡는다. 검증 정책은 ValidatingAdmissionPolicy(1.30 GA), 변경 정책은 MutatingAdmissionPolicy(1.36 GA)로 내장 기능만으로 할 수 있어 정책 칸을 따로 두지 않았고, Kyverno는 부족할 때의 선택지다 |
+| 데이터 파이프라인 | 스트림지, 클릭하우스 | 스트림지는 카프카를 CRD로 운영하는 오퍼레이터이고, 클릭하우스는 낮은 지연으로 분석하는 컬럼형 데이터베이스다 |
+| 관측가능성 | 오픈텔레메트리, 프로메테우스, Fluent Bit, 오픈서치, 템포, 파이로스코프, 그라파나 | OTLP로 수집 경로를 통합하고, 메트릭, 로그, 트레이스, 프로파일 파이프라인을 각각 두어 그라파나에서 함께 본다 |
+| 클러스터 프로비저너 | kubeadm, kubespray, 테라폼, OpenTofu [알림] | 테라폼은 BSL 라이선스지만 일반 사용자에게 달라지는 점이 없고 레퍼런스가 가장 많아 남겼다. HCP Terraform의 기존 무료 플랜이 2026년 3월 31일에 끝나는 등 정책이 바뀌고 있어, CNCF 샌드박스 프로젝트인 OpenTofu로 옮기는 절차는 미리 알아 둘 만하다 |
+
+## AI 장
+
+### AI 장을 따로 그린 이유
+
+2026년판에서는 DRA, vLLM, Ray, llm-d, Kueue, kagent 같은 프로젝트가 너무 빨리 바뀌어 AI 쪽 정리를 2027년으로 미뤘다. 그 뒤 1년 사이 관련 프로젝트들이 연달아 1.0에 도달했다.
+
+| 프로젝트 | 1.0.0 출시 |
+|---|---|
+| Agent Sandbox | 2026년 8월 28일 |
+| LeaderWorkerSet | 2026년 10월 16일 |
+| llm-d | 2026년 10월 20일 |
+| Agent Substrate | 2026년 11월 5일 |
+| kagent | 2026년 11월 9일 |
+
+2025년 12월에는 리눅스 재단 아래 에이전틱 AI 재단(AAIF)이 출범했고, AI 장에 있는 MCP, A2A, agentgateway, Agent Router, OpenSandbox가 지금은 이 재단의 프로젝트다. KubeCon의 AI 트랙 이름도 바뀌었다. Europe 2026, India 2026, Japan 2026까지 “AI + ML”이던 이름이 9월 China 2026에서 “AI + ML + Agentic AI + Data Systems”, North America 2026에서 “AI Inference + Agentic”이 됐고, 2027년 3월 Europe 2027의 발표 모집에서는 “Agentic AI”와 “AI Inference and Infrastructure” 두 트랙으로 나뉘었다. 그래서 AI 장도 학습보다 추론과 에이전트를 중심으로 구성했다.
+
+에이전트가 인프라 구성까지 만들어 주는데 이런 그림이 필요하냐는 질문에는 인포월드의 2026년 11월 17일 칼럼(매트 아세이)을 든다. 인프라를 직접 구성하기 싫은 것과 안정적인 인프라가 필요 없는 것은 다른 이야기이고, 에이전트에게는 권한이 제한되고 비용 한도가 있으며 잘못된 배포를 되돌릴 수 있는 플랫폼이 필요하다는 내용이다. 같은 칼럼에 초상은행이 쿠버네티스에 스케줄링, 모니터링, 자동 확장, 데이터 이동 도구를 함께 구성해 가속기 평균 사용률을 35%에서 60% 이상으로 높이고, 비슷한 모델의 100만 토큰당 추론 비용을 60% 넘게 줄인 사례도 나온다.
+
+AI 장은 검증이 끝난 도구 목록이라기보다 앞으로 1년을 내다본 예측에 가깝다. 아직 고르기 이르지만 계속 지켜볼 도구에는 유망 표시를 달고 매년 다시 판단한다. 쿠버네티스 AI 적합성 프로그램은 1.37을 기준으로 봤고, 2026년 12월 16일 나올 1.38에 관한 내용은 예정 사항이다.
+
+### AI 장을 읽는 방법
+
+두 장을 펼치면 AI 장이 왼쪽, 쿠버네티스 장이 오른쪽에 온다. AI 장은 위에서 아래로 읽는다. 맨 위 '에이전틱 AI 플랫폼' 띠 아래에 에이전트 연결 규약부터 게이트웨이까지 있고, 그 아래 'AI 추론 인프라' 띠는 추론 라우팅, 추론 서빙, 추론 엔진, 모델 저장과 적재 순으로 내려간다. 왼쪽에는 학습과 MLOps가 세로로, 맨 아래 칸 바로 위에는 LLM과 에이전트 관측가능성이 가로로 놓인다. 칸 크기는 중요도를 따른다.
+
+그림에서 구분할 표시는 세 가지다.
+
+| 표시 | 뜻 |
+|---|---|
+| 유망(탁한 자주색 태그) | 아직 선정하기 이르지만 계속 확인할 도구나 칸 |
+| 점선 상자 | 쿠버네티스 장에 있는 구성 요소를 그대로 이용한다. 같은 도구를 AI 장에 다시 그리지 않는다 |
+| 일점쇄선 상자 | 쿠버네티스 장의 구성 요소에 기능을 더해서 쓴다. 지금은 추론 라우팅 한 곳뿐이다 |
+
+### 칸별 선정과 이유
+
+| 칸 | 도구 | 원문이 밝힌 이유와 주의할 점 |
+|---|---|---|
+| 에이전트 연결 규약 | MCP, A2A(유망) | 규약만 이 칸에 두고 구현체는 역할에 맞는 칸으로 보냈다. MCP는 공식 SDK 10종 중 7종이 1.0 이상이고, 2026년 7월 28일 명세에서 세션과 initialize 단계가 빠지면서 요청 하나에 필요한 정보가 다 담기게 됐다. 그래서 MCP 서버도 스티키 세션 없이 복제본을 늘리거나 바꾸며 운영할 수 있지만 이전 명세와 호환되지 않는 부분이 생겼다. A2A는 2026년 3월 12일 1.0.0이 나왔지만 쿠버네티스에서 공개된 운영 사례를 아직 찾기 어렵다 |
+| 에이전트 신원과 MCP 인가 | SPIFFE/SPIRE, 키클락(점선) | 사람의 계정을 에이전트에 넘기면 권한이 너무 넓어지므로 수명이 짧은 워크로드 신원과 MCP 서버용 인가를 따로 둔다. 키클락은 26.4부터 MCP 인가 서버 기능을 넣고 있지만, 적합성 표에서 지원으로 표시된 명세는 2025-03-26판뿐이다 |
+| MCP 서버 운영(유망) | ToolHive | MCP 서버를 격리된 컨테이너로 실행하는 오퍼레이터, 여러 서버를 묶는 가상 MCP 게이트웨이, 레지스트리를 함께 준다. 아직 v0.70.1이고 2026년에만 호환되지 않는 변경이 든 릴리스가 17번 있었다. kmcp, Dapr, SIG Apps의 MCP Lifecycle Operator도 같은 MCPServer라는 이름으로 서로 다른 리소스를 정의한다 |
+| 검색과 메모리(유망) | pgvector, Milvus, 오픈서치(점선) | 에이전트 메모리 전용 오픈 소스 서버가 중단되는 일이 있어 메모리를 벡터 데이터베이스와 한 칸에 넣었다. pgvector는 관리형 PostgreSQL 3사가 모두 지원하고, 원문이 살펴본 전용 벡터 데이터베이스 중 무료 공식 오퍼레이터가 있는 것은 Milvus뿐이다. 로그용 오픈서치도 벡터 검색을 지원한다. LiteLLM과 Langfuse가 의존하는 Redis는 8부터 라이선스를 골라야 하고, Valkey 오퍼레이터는 아직 운영 단계가 아니다 |
+| 에이전트 실행 환경 | Agent Substrate, OpenSandbox(유망), OpenShell(유망), Agent Sandbox, 샌드박스 런타임(점선) | 원문 표현으로 “격전지”라서 다섯 가지로 나눴다. 고밀도 에이전트 런타임인 Agent Substrate는 대기 중인 세션을 스냅샷으로 저장하고 자원을 반납한다. 코드 실행 샌드박스인 OpenSandbox는 자체 API를 쓰고 CRD가 v1alpha1이다. 행동 제한 도구인 OpenShell은 2026년 9월 CNCF 샌드박스가 됐지만 v0.1.10이다. 샌드박스 수명 관리를 맡는 Agent Sandbox는 SIG Apps 프로젝트이고 GKE가 정식 제공한다 |
+| AI와 에이전트 게이트웨이(유망) | agentgateway, Agent Router, LiteLLM, NeMo Guardrails | 모델 호출, MCP, A2A 요청에 키 발급, 토큰 제한, 예산, 라우팅, 가드레일을 한 번에 건다. 쿠버네티스에 표준 API가 없고 관리형 서비스마다 제품이 달라 유망으로 뒀다. agentgateway는 2026년 3월 1.0이 나왔고 GAIE 1.6 적합성 시험을 통과했다. Agent Router는 Envoy AI Gateway의 새 이름이다. LiteLLM은 SSO, 감사 로그, RBAC에 상용 키가 필요하고 2026년 보안 권고가 30건(심각 5건)이었다 |
+| 추론 라우팅(일점쇄선) | GAIE, llm-d Router, vLLM Semantic Router(유망) | LLM 요청은 길이가 다르고 같은 프롬프트 앞부분을 계산해 둔 KV 캐시가 특정 파드에만 있는 경우가 많아서, 대기열과 캐시 상태를 보고 파드를 고른다. GAIE의 InferencePool은 2025년 9월 v1이 됐다. llm-d Router는 EPP 구현체로 2026년 10월 16일 1.0.0이 나왔고, 커밋의 과반을 차지하는 회사가 없다. vLLM Semantic Router는 요청 내용으로 모델을 고르며 아직 v0.4.0이다 |
+| 학습과 MLOps | Kubeflow Trainer, KubeRay, Kubeflow Pipelines, MLflow(유망) | kubeflow/kubeflow 저장소가 안내용으로만 남아 Kubeflow를 구성 요소별로 나눠 그렸다. Trainer는 TrainJob과 TrainingRuntime으로 JobSet을 만든다. KubeRay의 ray.io/v1 API는 1.0 이후 그대로다. Pipelines v1 지원은 Kubeflow 27.03에서 빠질 예정이다 |
+| 추론 서빙 | KServe, llm-d, KEDA(점선) | KServe는 생성형 모델을 LLMInferenceService(v1alpha2)로 배포하고 내부는 llm-d로 동작한다. llm-d는 vLLM을 엔진으로 쓰면서 라우터, prefill과 decode 분리, 계층형 KV 캐시, 멀티노드 배포를 묶은 스택이다. 멀티노드 배포에는 LeaderWorkerSet을 쓴다. 자동 확장은 AI 전용 도구보다 KEDA를 쓰는 쪽으로 모이고 있다 |
+| 추론 엔진 | vLLM, SGLang(유망) | vLLM은 GKE, EKS, AKS의 KAITO, OpenShift AI가 모두 지원하고 최근 90일 기여자가 1,296명이다. SGLang은 링크드인이 50개 항목을 한 번에 랭킹할 때 지연을 69% 줄인 사례가 있지만 KAITO와 OpenShift AI가 아직 지원하지 않는다 |
+| 모델 저장과 적재 | ModelPack(유망)과 하버(점선), Model Streamer, Dragonfly(유망) | 가중치가 수십에서 수백 GB라서 패키징과 보관, GPU로 적재, 여러 노드로 분산 전송을 나눴다. ModelPack은 가중치를 OCI 아티팩트로 담는 규격이고 하버는 2.14부터 모델 아티팩트 미리 받기를 지원한다. Model Streamer는 객체 저장소의 safetensors를 여러 스레드로 읽어 GPU에 바로 올린다. Dragonfly는 노드끼리 P2P로 나눠 받는다 |
+| LLM과 에이전트 관측가능성(유망) | Langfuse, 관측가능성 파이프라인(점선), DCGM Exporter(점선) | 2026년에만 Langfuse, Arize, Traceloop, Galileo, Helicone이 인수돼 칸 전체에 유망을 달았다. 메트릭과 트레이스 수집, GPU 지표는 쿠버네티스 장 구성을 그대로 쓴다. 오픈텔레메트리의 생성형 AI 시맨틱 규약은 아직 Development 단계라 그림에 적지 않았다. Langfuse는 2026년 1월 클릭하우스에 인수된 뒤 v4에서 클릭하우스 25.12 이상이 필요하다 |
+
+에이전트 샌드박스가 gVisor나 Kata를 쓰는 길은 두 가지로 나뉜다. OpenSandbox나 OpenShell이 Agent Sandbox의 Sandbox 리소스를 만들면 그 리소스의 runtimeClassName으로 쿠버네티스 장의 샌드박스 런타임을 쓴다. Agent Substrate는 일반 파드로 뜬 워커 안에서 runsc나 Kata 게스트를 직접 실행하므로 쿠버네티스 장의 런타임을 거치지 않는다. 그래서 그림에서 샌드박스 런타임은 오른쪽 층의 맨 아래에만 연결되고 고밀도 에이전트 런타임과는 이어지지 않는다.
+
+그림에 넣지 않은 것도 원문에 적혀 있다. 장애 알림을 보고 원인을 제안하는 운영 에이전트로는 K8sGPT와 HolmesGPT를 참고로만 들었고, kagent를 뺀 이유는 백브리핑 글에 따로 정리했다.
+
+## 두 장을 같이 읽어 본 예
+
+여기부터는 원문에 없는 내 정리다. 운영자가 “이 배치는 왜 대기 중이지?”라고 묻는 상황을 두 장에 겹쳐 봤다.
 
 ![배치 대기 원인을 조사할 때 갈라지는 도구 호출과 모델 호출](./attachments/ops-agent-request.svg)
 
-1. **요청자와 호출 주체를 확인한다.** 사용자가 어느 팀 소속인지와 어떤 워크로드가 요청을 전달했는지는 서로 다른 정보다. 원문은 사람의 인증에 기존 Keycloak을 연결하고, 워크로드의 신원에는 SPIFFE 규격과 SPIRE 구현체를 둔다.
-2. **근거를 모은다.** 에이전트가 MCP(Model Context Protocol)로 도구를 호출해 배치 상태를 읽는다. 문서 검색이 필요하면 PostgreSQL의 pgvector나 Milvus 같은 검색 저장소를 쓸 수 있다. 다른 에이전트에 조사를 맡기는 자리는 A2A(Agent2Agent), 여러 MCP 서버를 운영하는 자리는 ToolHive다.
-3. **도구를 어디서 돌릴지 정한다.** Agent Sandbox는 격리된 환경을 만들고 유지하는 수명을 다룬다. Agent Substrate는 다수의 에이전트 세션을 워커에 배치하고 중단·재개하는 문제를 다룬다. OpenSandbox는 코드 실행 환경, OpenShell은 실행 중 동작을 제한하는 정책 쪽에 놓인다. 네 가지를 순서대로 설치한다는 의미는 없다.
-4. **답을 만들 모델을 호출한다.** 여러 제공자에 대한 접근·예산 정책은 agentgateway, Agent Router, LiteLLM 등이 다루는 영역이다. 같은 모델을 띄운 복제본 중 요청 하나를 받을 파드는 더 아래의 추론 라우터가 선택한다. 도판은 Gateway API Inference Extension과 그 엔드포인트 선택기 구현인 llm-d Router를 여기에 둔다.
-5. **토큰을 생성하고 근거를 남긴다.** KServe는 모델 서비스를 선언하고 운영하는 API를 제공한다. 분산 추론 구성에는 llm-d가, 토큰을 계산하는 엔진 자리에는 vLLM과 SGLang이 있다. GPU 사용률은 DCGM Exporter에서, 어떤 검색·도구 호출 뒤에 어떤 답이 나왔는지는 Langfuse 같은 추적 도구에서 확인한다.
+1. 요청한 사람은 쿠버네티스 장의 키클락으로, 요청을 전달한 에이전트 워크로드는 SPIFFE 신원으로 확인한다.
+2. 에이전트가 MCP로 조회 도구를 호출해 배치 상태와 이벤트를 읽는다. 도구가 만든 코드를 실행해야 하면 에이전트 실행 환경의 샌드박스에서 돌린다.
+3. 답을 쓸 모델 호출은 AI와 에이전트 게이트웨이를 지나 추론 라우팅으로 간다. 라우터는 같은 모델을 띄운 파드 중 캐시와 대기열이 유리한 쪽을 고르고, vLLM이 토큰을 만든다.
+4. 어떤 조회 결과를 근거로 어떤 답이 나왔는지는 LLM과 에이전트 관측가능성 칸의 트레이스로, GPU 사용률은 쿠버네티스 장의 DCGM Exporter로 본다.
 
-이 예시에서 학습은 요청을 받을 때마다 실행되지 않는다. 학습이 끝나 가중치 파일을 내놓으면 서비스가 그 파일을 읽는다. 원문이 학습 영역을 옆에, 모델 파일을 보관·운반·적재하는 영역을 추론 엔진 아래에 그린 까닭이다. 학습과 실험 관리에는 Kubeflow Trainer·Pipelines, KubeRay, MLflow가 나온다. 모델 파일 쪽은 포장 형식(ModelPack), 노드 간 파일 전송(Dragonfly), 엔진으로 가중치 읽기(Model Streamer)로 더 잘게 갈린다. [AI 장 전문](https://github.com/sysnet4admin/_Book_k8sInfra/blob/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/ai/README.md)
+GPU 파드 두 개가 모두 Ready라는 사실은 쿠버네티스 장에서 알 수 있다. 그중 어느 파드가 긴 프롬프트를 덜 계산해도 되는지는 AI 장의 라우터와 엔진이 안다. 느린 응답 하나를 조사할 때 두 장에서 찾아볼 곳이 다른 이유다.
 
-## 도판에서 점선과 일점쇄선을 구별하기
+## 더 볼 자료
 
-AI 도판의 **점선 상자**는 클러스터에 있는 기능을 가져다 쓰는 자리다. GPU 메트릭이 대표적이다. 이미 클러스터에서 DCGM Exporter로 수집한다면, 에이전트가 생겼다고 같은 수집기를 하나 더 둘 이유는 없다. **일점쇄선**은 기존 기능을 확장하는 자리다. 2027년판에서는 Gateway API에 모델 서버 선택 단계를 붙인 추론 라우팅이 여기에 해당한다. [AI 원본 도판](https://raw.githubusercontent.com/sysnet4admin/_Book_k8sInfra/c50e255fa998944f93e20b9b1c2a27072d1cb11b/docs/k8s-stnd-arch/2027/ai/2027-ai-stnd-arch.ko.pdf)
-
-처음 사례로 돌아가면, 두 파드가 모두 준비됐다는 정보는 쿠버네티스 장에서 얻는다. 어느 쪽이 긴 프롬프트를 덜 계산해도 되는지 알려면 AI 장에서 엔진의 캐시 상태와 라우터의 선택을 함께 봐야 한다. 느린 응답 하나를 조사할 때도 두 장에서 찾아볼 위치가 다르다.
-
-저자들은 그림에서 빠진 후보와 그 이유도 따로 공개했다. 팀에서 이미 다른 도구를 운영한다면, 후보를 비교한 기록에서 자신의 환경과 비슷한 조건을 찾을 수 있다. [쿠버네티스 선정 뒷이야기](https://kuberneteslab.dev/ko/blog/2027-k8s-stnd-arch-backbrief/) · [AI 선정 뒷이야기](https://kuberneteslab.dev/ko/blog/2027-ai-stnd-arch-backbrief/)
+어떤 후보를 살펴봤고 왜 넣거나 뺐는지는 저자들이 쓴 백브리핑에 칸별로 나와 있다. 팀에서 이미 다른 도구를 쓰고 있다면 비교 기록에서 비슷한 조건을 찾아볼 수 있다. [쿠버네티스 장 백브리핑](https://kuberneteslab.dev/ko/blog/2027-k8s-stnd-arch-backbrief/), [AI 장 백브리핑](https://kuberneteslab.dev/ko/blog/2027-ai-stnd-arch-backbrief/)

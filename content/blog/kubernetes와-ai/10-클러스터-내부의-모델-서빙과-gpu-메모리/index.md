@@ -8,9 +8,11 @@ tags:
 - 모델 서빙
 - GPU
 - KV 캐시
+aliases:
+- /blog/kubernetes와-ai/08-클러스터-내부의-모델-서빙과-gpu-메모리/
 series:
 - Kubernetes와 AI
-series_order: 8
+series_order: 10
 ---
 
 외부 API 대신 클러스터 안에서 모델을 서빙하면 진단 API에 GPU를 붙이면 될까. 여기서는 요청을 받는 CPU 파드와 토큰을 생성하는 GPU 파드를 분리했다. 앞쪽은 사용자 요청의 수에, 뒤쪽은 모델 가중치와 동시에 처리할 토큰의 양에 제약을 받기 때문이다.

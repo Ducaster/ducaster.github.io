@@ -8,9 +8,11 @@ tags:
 - llm-d
 - vLLM
 - KV 캐시
+aliases:
+- /blog/kubernetes와-ai/16-llm-추론-라우팅과-프리픽스-캐시/
 series:
 - Kubernetes와 AI
-series_order: 16
+series_order: 12
 ---
 
 같은 모델을 올린 두 파드에 기술 지원 문의를 나눠 보낸다고 하자. A는 방금 긴 운영 지침을 읽고 첫 번째 질문에 답했다. B는 한가하지만 그 지침을 한 번도 읽지 않았다. 두 번째 질문 앞에 같은 지침이 붙어 있다면 어느 쪽이 먼저 답을 시작할까?

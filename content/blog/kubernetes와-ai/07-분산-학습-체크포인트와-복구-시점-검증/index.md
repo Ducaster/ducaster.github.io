@@ -8,9 +8,11 @@ tags:
 - PyTorch
 - 분산 학습
 - 체크포인트
+aliases:
+- /blog/kubernetes와-ai/20-분산-학습-체크포인트와-복구-시점-검증/
 series:
 - Kubernetes와 AI
-series_order: 20
+series_order: 7
 ---
 
 학습 로그의 마지막 줄은 1,240스텝인데 재시작한 워커는 1,001스텝부터 계산한다. 이 기록만으로 복구가 실패했다고 볼 수 있을까? 답은 1,200스텝 시점에 **어디까지 저장이 끝났는지**에 달렸다.

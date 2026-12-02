@@ -8,9 +8,11 @@ tags:
 - Agent Substrate
 - 액터
 - 세션 복원
+aliases:
+- /blog/kubernetes와-ai/11-대기-중인-에이전트-세션의-중단과-재개/
 series:
 - Kubernetes와 AI
-series_order: 11
+series_order: 18
 ---
 
 진단 작업이 `findings.json`을 남기고 운영자의 확인을 기다린다. 한 시간 뒤 “계속”을 눌렀을 때 필요한 것이 파일 하나인지, 실행 중이던 프로그램의 메모리까지인지에 따라 환경을 내리는 방법이 달라진다. **세션**을 사용자에게 보이는 작업의 연속성, **실행 자리**를 지금 CPU·메모리를 제공하는 워커로 나눠 생각했다.
