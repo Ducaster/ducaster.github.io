@@ -221,8 +221,8 @@ k patch pvc data -p '{"spec":{"resources":{"requests":{"storage":"20Gi"}}}}'
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 퍼시스턴트 볼륨: <https://v1-32.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/>
-- Kubernetes v1.32 문서, 스토리지 클래스: <https://v1-32.docs.kubernetes.io/docs/concepts/storage/storage-classes/>
-- Kubernetes v1.32 문서, 동적 프로비저닝: <https://v1-32.docs.kubernetes.io/docs/concepts/storage/dynamic-provisioning/>
-- Kubernetes v1.32 문서, 파드에서 PV 사용하기: <https://v1-32.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-persistent-volume-storage/>
+- Kubernetes v1.32 문서, 퍼시스턴트 볼륨: <https://kubernetes.io/docs/concepts/storage/persistent-volumes/>
+- Kubernetes v1.32 문서, 스토리지 클래스: <https://kubernetes.io/docs/concepts/storage/storage-classes/>
+- Kubernetes v1.32 문서, 동적 프로비저닝: <https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/>
+- Kubernetes v1.32 문서, 파드에서 PV 사용하기: <https://kubernetes.io/docs/tutorials/configuration/configure-persistent-volume-storage/>
 

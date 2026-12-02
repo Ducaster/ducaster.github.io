@@ -235,11 +235,11 @@ k get deploy web -o jsonpath='{.spec.template.spec.containers[0].resources}'
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 디플로이먼트: <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/>
-- Kubernetes v1.32 문서, ConfigMap: <https://v1-32.docs.kubernetes.io/docs/concepts/configuration/configmap/>
-- Kubernetes v1.32 문서, Secret: <https://v1-32.docs.kubernetes.io/docs/concepts/configuration/secret/>
-- Kubernetes v1.32 문서, HPA: <https://v1-32.docs.kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/>
-- Kubernetes v1.32 문서, PodDisruptionBudget: <https://v1-32.docs.kubernetes.io/docs/tasks/run-application/configure-pdb/>
+- Kubernetes v1.32 문서, 디플로이먼트: <https://kubernetes.io/docs/concepts/workloads/controllers/deployment/>
+- Kubernetes v1.32 문서, ConfigMap: <https://kubernetes.io/docs/concepts/configuration/configmap/>
+- Kubernetes v1.32 문서, Secret: <https://kubernetes.io/docs/concepts/configuration/secret/>
+- Kubernetes v1.32 문서, HPA: <https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/>
+- Kubernetes v1.32 문서, PodDisruptionBudget: <https://kubernetes.io/docs/tasks/run-application/configure-pdb/>
 
 ## 관련 글
 

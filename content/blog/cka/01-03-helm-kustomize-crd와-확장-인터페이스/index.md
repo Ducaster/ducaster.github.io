@@ -284,9 +284,9 @@ k explain certificate.spec
 ## 참고 자료
 
 - Helm 문서, 사용법: <https://helm.sh/docs/intro/using_helm/>
-- Kubernetes v1.32 문서, Kustomize: <https://v1-32.docs.kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/>
-- Kubernetes v1.32 문서, CRD로 API 확장: <https://v1-32.docs.kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/>
-- Kubernetes v1.32 문서, 오퍼레이터 패턴: <https://v1-32.docs.kubernetes.io/docs/concepts/extend-kubernetes/operator/>
-- Kubernetes v1.32 문서, 쿠버네티스 확장: <https://v1-32.docs.kubernetes.io/docs/concepts/extend-kubernetes/>
-- Kubernetes v1.32 문서, CRI: <https://v1-32.docs.kubernetes.io/docs/concepts/architecture/cri/>
+- Kubernetes v1.32 문서, Kustomize: <https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/>
+- Kubernetes v1.32 문서, CRD로 API 확장: <https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/>
+- Kubernetes v1.32 문서, 오퍼레이터 패턴: <https://kubernetes.io/docs/concepts/extend-kubernetes/operator/>
+- Kubernetes v1.32 문서, 쿠버네티스 확장: <https://kubernetes.io/docs/concepts/extend-kubernetes/>
+- Kubernetes v1.32 문서, CRI: <https://kubernetes.io/docs/concepts/containers/cri/>
 

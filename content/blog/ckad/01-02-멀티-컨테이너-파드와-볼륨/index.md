@@ -216,9 +216,9 @@ k get pods -l app=api       # READY 2/2
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, init 컨테이너: <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/pods/init-containers/>
-- Kubernetes v1.32 문서, 사이드카 컨테이너: <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/>
-- Kubernetes v1.32 문서, 볼륨: <https://v1-32.docs.kubernetes.io/docs/concepts/storage/volumes/>
-- Kubernetes v1.32 문서, 임시 볼륨: <https://v1-32.docs.kubernetes.io/docs/concepts/storage/ephemeral-volumes/>
-- Kubernetes v1.32 문서, Downward API: <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/pods/downward-api/>
+- Kubernetes v1.32 문서, init 컨테이너: <https://kubernetes.io/docs/concepts/workloads/pods/init-containers/>
+- Kubernetes v1.32 문서, 사이드카 컨테이너: <https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/>
+- Kubernetes v1.32 문서, 볼륨: <https://kubernetes.io/docs/concepts/storage/volumes/>
+- Kubernetes v1.32 문서, 임시 볼륨: <https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/>
+- Kubernetes v1.32 문서, Downward API: <https://kubernetes.io/docs/concepts/workloads/pods/downward-api/>
 

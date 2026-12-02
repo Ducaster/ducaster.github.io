@@ -180,11 +180,11 @@ k apply -f old-cron.yaml
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 프로브 구성: <https://v1-32.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/>
-- Kubernetes v1.32 문서, 파드 수명 주기(컨테이너 프로브): <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/>
-- Kubernetes v1.32 문서, 지원 중단된 API 마이그레이션 안내: <https://v1-32.docs.kubernetes.io/docs/reference/using-api/deprecation-guide/>
-- Kubernetes v1.32 문서, 지원 중단 정책: <https://v1-32.docs.kubernetes.io/docs/reference/using-api/deprecation-policy/>
-- Kubernetes v1.32 문서, kubectl-convert 설치: <https://v1-32.docs.kubernetes.io/docs/tasks/tools/install-kubectl-linux/#install-kubectl-convert-plugin>
+- Kubernetes v1.32 문서, 프로브 구성: <https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/>
+- Kubernetes v1.32 문서, 파드 수명 주기(컨테이너 프로브): <https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/>
+- Kubernetes v1.32 문서, 지원 중단된 API 마이그레이션 안내: <https://kubernetes.io/docs/reference/using-api/deprecation-guide/>
+- Kubernetes v1.32 문서, 지원 중단 정책: <https://kubernetes.io/docs/reference/deprecation-policy/>
+- Kubernetes v1.32 문서, kubectl-convert 설치: <https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/#install-kubectl-convert-plugin>
 
 ## 관련 글
 

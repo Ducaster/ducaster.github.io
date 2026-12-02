@@ -184,9 +184,9 @@ k top pods -n shop --sort-by=memory --no-headers | head -1 | awk '{print $1}' > 
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 클러스터 트러블슈팅: <https://v1-32.docs.kubernetes.io/docs/tasks/debug/debug-cluster/>
-- Kubernetes v1.32 문서, crictl로 노드 디버깅: <https://v1-32.docs.kubernetes.io/docs/tasks/debug/debug-cluster/crictl/>
-- Kubernetes v1.32 문서, 정적 파드: <https://v1-32.docs.kubernetes.io/docs/tasks/configure-pod-container/static-pod/>
-- Kubernetes v1.32 문서, 리소스 지표 파이프라인: <https://v1-32.docs.kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/>
-- Kubernetes v1.32 문서, kubeconfig로 클러스터 접근 구성: <https://v1-32.docs.kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/>
+- Kubernetes v1.32 문서, 클러스터 트러블슈팅: <https://kubernetes.io/docs/tasks/debug/debug-cluster/>
+- Kubernetes v1.32 문서, crictl로 노드 디버깅: <https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/>
+- Kubernetes v1.32 문서, 정적 파드: <https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/>
+- Kubernetes v1.32 문서, 리소스 지표 파이프라인: <https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/>
+- Kubernetes v1.32 문서, kubeconfig로 클러스터 접근 구성: <https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/>
 

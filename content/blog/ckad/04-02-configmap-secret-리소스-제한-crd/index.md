@@ -231,10 +231,10 @@ k get ct nightly
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, ConfigMap: <https://v1-32.docs.kubernetes.io/docs/concepts/configuration/configmap/>
-- Kubernetes v1.32 문서, ConfigMap을 쓰도록 파드 구성: <https://v1-32.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/>
-- Kubernetes v1.32 문서, Secret: <https://v1-32.docs.kubernetes.io/docs/concepts/configuration/secret/>
-- Kubernetes v1.32 문서, 파드와 컨테이너의 리소스 관리: <https://v1-32.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/>
-- Kubernetes v1.32 문서, ResourceQuota: <https://v1-32.docs.kubernetes.io/docs/concepts/policy/resource-quotas/>
-- Kubernetes v1.32 문서, CustomResourceDefinition으로 API 확장: <https://v1-32.docs.kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/>
-- Kubernetes v1.32 문서, 오퍼레이터 패턴: <https://v1-32.docs.kubernetes.io/docs/concepts/extend-kubernetes/operator/>
+- Kubernetes v1.32 문서, ConfigMap: <https://kubernetes.io/docs/concepts/configuration/configmap/>
+- Kubernetes v1.32 문서, ConfigMap을 쓰도록 파드 구성: <https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/>
+- Kubernetes v1.32 문서, Secret: <https://kubernetes.io/docs/concepts/configuration/secret/>
+- Kubernetes v1.32 문서, 파드와 컨테이너의 리소스 관리: <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/>
+- Kubernetes v1.32 문서, ResourceQuota: <https://kubernetes.io/docs/concepts/policy/resource-quotas/>
+- Kubernetes v1.32 문서, CustomResourceDefinition으로 API 확장: <https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/>
+- Kubernetes v1.32 문서, 오퍼레이터 패턴: <https://kubernetes.io/docs/concepts/extend-kubernetes/operator/>

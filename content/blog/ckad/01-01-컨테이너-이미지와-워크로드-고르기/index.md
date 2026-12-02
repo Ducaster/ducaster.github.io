@@ -236,9 +236,9 @@ k create job weekly-now --from=cronjob/weekly
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 이미지: <https://v1-32.docs.kubernetes.io/docs/concepts/containers/images/>
-- Kubernetes v1.32 문서, 잡: <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/controllers/job/>
-- Kubernetes v1.32 문서, 크론잡: <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/>
-- Kubernetes v1.32 문서, 컨테이너 명령과 인자 정의: <https://v1-32.docs.kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/>
+- Kubernetes v1.32 문서, 이미지: <https://kubernetes.io/docs/concepts/containers/images/>
+- Kubernetes v1.32 문서, 잡: <https://kubernetes.io/docs/concepts/workloads/controllers/job/>
+- Kubernetes v1.32 문서, 크론잡: <https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/>
+- Kubernetes v1.32 문서, 컨테이너 명령과 인자 정의: <https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/>
 - Docker 문서, 멀티 스테이지 빌드: <https://docs.docker.com/build/building/multi-stage/>
 

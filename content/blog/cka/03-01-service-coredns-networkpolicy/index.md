@@ -243,9 +243,9 @@ EOF
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 서비스: <https://v1-32.docs.kubernetes.io/docs/concepts/services-networking/service/>
-- Kubernetes v1.32 문서, EndpointSlice: <https://v1-32.docs.kubernetes.io/docs/concepts/services-networking/endpoint-slices/>
-- Kubernetes v1.32 문서, 서비스와 파드의 DNS: <https://v1-32.docs.kubernetes.io/docs/concepts/services-networking/dns-pod-service/>
-- Kubernetes v1.32 문서, 네트워크 정책: <https://v1-32.docs.kubernetes.io/docs/concepts/services-networking/network-policies/>
-- Kubernetes v1.32 문서, 클러스터 네트워킹: <https://v1-32.docs.kubernetes.io/docs/concepts/cluster-administration/networking/>
+- Kubernetes v1.32 문서, 서비스: <https://kubernetes.io/docs/concepts/services-networking/service/>
+- Kubernetes v1.32 문서, EndpointSlice: <https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/>
+- Kubernetes v1.32 문서, 서비스와 파드의 DNS: <https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/>
+- Kubernetes v1.32 문서, 네트워크 정책: <https://kubernetes.io/docs/concepts/services-networking/network-policies/>
+- Kubernetes v1.32 문서, 클러스터 네트워킹: <https://kubernetes.io/docs/concepts/cluster-administration/networking/>
 

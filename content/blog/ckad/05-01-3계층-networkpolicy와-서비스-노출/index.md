@@ -301,9 +301,9 @@ curl -s -H 'Host: shop.example.com' http://<노드IP>:<NodePort>/api
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, NetworkPolicy: <https://v1-32.docs.kubernetes.io/docs/concepts/services-networking/network-policies/>
-- Kubernetes v1.32 문서, NetworkPolicy 선언: <https://v1-32.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/>
-- Kubernetes v1.32 문서, Service: <https://v1-32.docs.kubernetes.io/docs/concepts/services-networking/service/>
-- Kubernetes v1.32 문서, 서비스 디버깅: <https://v1-32.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/>
-- Kubernetes v1.32 문서, Ingress: <https://v1-32.docs.kubernetes.io/docs/concepts/services-networking/ingress/>
-- Kubernetes v1.32 문서, 포트 포워딩으로 클러스터 앱에 접근: <https://v1-32.docs.kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/>
+- Kubernetes v1.32 문서, NetworkPolicy: <https://kubernetes.io/docs/concepts/services-networking/network-policies/>
+- Kubernetes v1.32 문서, NetworkPolicy 선언: <https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/>
+- Kubernetes v1.32 문서, Service: <https://kubernetes.io/docs/concepts/services-networking/service/>
+- Kubernetes v1.32 문서, 서비스 디버깅: <https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/>
+- Kubernetes v1.32 문서, Ingress: <https://kubernetes.io/docs/concepts/services-networking/ingress/>
+- Kubernetes v1.32 문서, 포트 포워딩으로 클러스터 앱에 접근: <https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/>
