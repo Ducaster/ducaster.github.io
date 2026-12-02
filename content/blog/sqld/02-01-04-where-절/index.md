@@ -201,7 +201,7 @@ SELECT ENAME, DEPTNO FROM EMP WHERE DEPTNO NOT IN (10, 20) ORDER BY EMPNO;
 WHERE SAL BETWEEN 3000 AND 4000
 ```
 
-① `SAL > 3000 AND SAL < 4000` ② `SAL >= 3000 OR SAL <= 4000` ③ `SAL >= 3000 AND SAL <= 4000` ④ `SAL IN (3000, 4000)`
+① `SAL > 3000 AND SAL < 4000` ② `SAL >= 3000 AND SAL <= 4000` ③ `SAL >= 3000 OR SAL <= 4000` ④ `SAL IN (3000, 4000)`
 
 **2.** `WHERE ENAME LIKE '__원'`에 맞는 값은?
 
@@ -217,14 +217,14 @@ WHERE A = 1 OR B = 2 AND C = 3
 
 **4.** CHAR(4) 열 COL에 'AB'가 저장되어 있을 때, `WHERE COL = 'AB'`의 결과는?
 
-① 행이 조회되지 않는다 ② 오류가 난다 ③ 행이 조회된다 ④ NULL이 조회된다
+① 행이 조회된다 ② 오류가 난다 ③ 행이 조회되지 않는다 ④ NULL이 조회된다
 
 ## 답과 풀이
 
-1. ③ BETWEEN은 양 끝을 포함한다.
+1. ② BETWEEN은 양 끝을 포함한다.
 2. ③ `_` 두 개와 '원'으로 정확히 세 글자인 값이다.
 3. ④ AND가 먼저 계산된다.
-4. ③ CHAR와 문자 상수의 비교는 공백을 채워 비교하므로 같다고 판단한다.
+4. ① CHAR와 문자 상수의 비교는 공백을 채워 비교하므로 같다고 판단한다.
 
 ## 참고 자료
 

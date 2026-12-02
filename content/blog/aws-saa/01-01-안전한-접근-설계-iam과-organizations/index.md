@@ -297,10 +297,10 @@ SCP의 특징은 시험에 자주 나온다.
 
 **4.** An external security auditing firm needs read-only access to review the configuration of a company's AWS account. Which solution is the MOST secure?
 
-- A. Create an IAM user for the firm and email the access keys.
+- A. Create a read-only IAM role that trusts the firm's AWS account and requires an external ID condition.
 - B. Share the root user password and change it after the audit.
 - C. Add the firm's employees to the administrators group.
-- D. Create a read-only IAM role that trusts the firm's AWS account and requires an external ID condition.
+- D. Create an IAM user for the firm and email the access keys.
 
 **5.** A company has 500 employees who sign in with Microsoft Entra ID. The employees need access to 20 AWS accounts with different permissions in each account. Which solution meets these requirements with the LEAST operational overhead?
 
@@ -314,7 +314,7 @@ SCP의 특징은 시험에 자주 나온다.
 1. **B** 역할을 쓰면 키를 저장하지 않고 자동으로 교체되는 임시 자격 증명을 쓴다.
 2. **D** SCP는 계정의 관리자를 포함해 멤버 계정 전체의 최대 권한을 제한한다. A는 계정 관리자가 스스로 권한을 되살릴 수 있다.
 3. **C** SCP의 명시적 거부는 계정 안의 어떤 Allow보다 우선한다.
-4. **D** 서드 파티 접근은 다른 계정 역할과 외부 ID가 정석이다. 장기 액세스 키를 넘겨주는 방식은 피한다.
+4. **A** 서드 파티 접근은 다른 계정 역할과 외부 ID가 정석이다. 장기 액세스 키를 넘겨주는 방식은 피한다.
 5. **D** IAM Identity Center는 외부 IdP와 연결해 여러 계정의 권한을 한곳에서 관리한다.
 
 ## 참고 자료
