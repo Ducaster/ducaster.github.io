@@ -8,9 +8,11 @@ tags:
 - RAG
 - 검색 인덱스
 - 문서 동기화
+aliases:
+- /blog/kubernetes와-ai/15-운영-문서-개정-삭제와-rag-검색-인덱스의-일관성/
 series:
 - Kubernetes와 AI
-series_order: 15
+series_order: 16
 ---
 
 폐기한 장애 대응 절차를 에이전트가 계속 인용한다. 원본 위키를 열면 해당 문단은 이미 사라졌다. 이때 모델의 기억부터 의심하기 쉽지만, 먼저 모델에 넘긴 검색 결과 안에 그 문단이 남아 있는지 보는 편이 빠르다.

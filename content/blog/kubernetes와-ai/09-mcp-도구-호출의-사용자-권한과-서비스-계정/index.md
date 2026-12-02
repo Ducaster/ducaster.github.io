@@ -8,9 +8,11 @@ tags:
 - MCP
 - OAuth
 - RBAC
+aliases:
+- /blog/kubernetes와-ai/18-mcp-도구-호출의-사용자-권한과-서비스-계정/
 series:
 - Kubernetes와 AI
-series_order: 18
+series_order: 9
 ---
 
 같은 운영 챗봇에서 결제 팀과 배송 팀이 각각 “우리 파드 상태를 보여 줘”라고 요청한다. 두 요청은 같은 MCP 서버에 도착한다. 쿠버네티스 API 서버에는 두 호출이 똑같은 서비스 계정 이름으로 보일 수 있다. 이때 팀별 접근 범위는 어디에서 결정될까?
@@ -25,7 +27,7 @@ MCP(Model Context Protocol)는 클라이언트가 서버에 있는 도구를 호
 | 토큰의 수신 대상(audience) | `ops-mcp` | 이 토큰을 받아 검증할 서비스는 어디인가 |
 | 클러스터에 접속한 주체 | `system:serviceaccount:ops:pod-reader` | API 서버가 실제로 인증한 계정은 무엇인가 |
 
-2025-11-25판 HTTP MCP 인가 명세에서 서버는 자신에게 발급된 액세스 토큰인지 확인해야 한다. 예를 들어 JWT 방식이라면 신뢰하는 발급자, 서명, 만료와 함께 수신 대상을 확인한다. 요청 본문에 사용자가 직접 적은 팀 이름은 신원 증거로 쓸 수 없다. 다른 API에 접속할 때도 클라이언트가 MCP용으로 가져온 토큰을 그대로 전달하는 방식은 명세에서 금지한다. [MCP 인가 명세](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)
+2026-07-28판 HTTP MCP 인가 명세에서 서버는 자신에게 발급된 액세스 토큰인지 확인해야 한다. 예를 들어 JWT 방식이라면 신뢰하는 발급자, 서명, 만료와 함께 수신 대상을 확인한다. 요청 본문에 사용자가 직접 적은 팀 이름은 신원 증거로 쓸 수 없다. 다른 API에 접속할 때도 클라이언트가 MCP용으로 가져온 토큰을 그대로 전달하는 방식은 명세에서 금지한다. [MCP 인가 명세](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) · [인가 보안 고려 사항](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations)
 
 ## 팀별 조회가 허용되는 경로
 

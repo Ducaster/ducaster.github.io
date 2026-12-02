@@ -8,9 +8,11 @@ tags:
 - vLLM
 - 스트리밍
 - GPU
+aliases:
+- /blog/kubernetes와-ai/17-스트리밍-추론-요청의-취소와-자원-회수/
 series:
 - Kubernetes와 AI
-series_order: 17
+series_order: 14
 ---
 
 모델 답변을 열 토큰쯤 읽다가 브라우저에서 중지 버튼을 눌렀다. 화면은 즉시 멈춘다. 뒤에서 GPU가 그 요청의 다음 토큰을 계속 만들고 있는지는 화면만 봐서는 알 수 없다. 스트리밍 취소가 끝나는 지점은 사용자, 중계 서버, 추론 엔진마다 다르다.
@@ -19,7 +21,7 @@ series_order: 17
 
 스트리밍 서버는 한 번의 HTTP 요청에 답을 여러 조각으로 보낸다. 각 조각이 모델 토큰 하나와 일치한다는 보장은 없다. 클라이언트가 연결을 닫으면 앞단 프록시는 연결 종료를 감지할 수 있다. 그 시점에 프록시와 모델 서버 사이의 연결도 닫히는지는 구현과 설정에 달려 있다. 중계 서버가 백그라운드 작업으로 계속 읽게 만들어 두면 이미 떠난 사용자 몫의 생성이 이어진다.
 
-vLLM 0.10.2의 `AsyncLLM.generate()`를 보면 비동기 생성기가 취소되거나 닫힐 때 요청 ID를 넘겨 `abort()`를 호출한다. 따라서 엔진 코드에 취소 처리가 있어도, 앞단이 실제로 이 생성기를 종료시키는지가 관건이다. [vLLM 0.10.2의 generate와 abort 구현](https://docs.vllm.ai/en/v0.10.2/api/vllm/v1/engine/async_llm.html)
+vLLM 0.32.0의 `AsyncLLM.generate()`를 보면 비동기 생성기가 취소되거나 닫힐 때 해당 요청 ID로 `abort()`를 호출한다. 따라서 엔진 코드에 취소 처리가 있어도, 앞단이 실제로 이 생성기를 종료시키는지가 관건이다. [vLLM 0.32.0의 generate와 abort 구현](https://github.com/vllm-project/vllm/blob/v0.32.0/vllm/v1/engine/async_llm.py)
 
 ## 취소 한 건의 기록을 맞춰 보기
 

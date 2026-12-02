@@ -8,9 +8,11 @@ tags:
 - Agent Sandbox
 - 웜 풀
 - SandboxClaim
+aliases:
+- /blog/kubernetes와-ai/10-샌드박스-생성과-웜-풀-할당/
 series:
 - Kubernetes와 AI
-series_order: 10
+series_order: 15
 ---
 
 파일을 가공하는 코드는 금방 끝나는데 환경을 준비하는 데 더 오래 걸리는 경우가 있다. 요청을 받자마자 새 파드를 만들면 그때부터 스케줄링, 이미지 준비, 프로세스 시작과 준비 확인을 거친다. **웜 풀**은 이 시간의 일부를 요청 도착 전으로 옮기는 방법이다.
