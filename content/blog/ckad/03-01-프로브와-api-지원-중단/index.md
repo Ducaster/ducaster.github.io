@@ -20,7 +20,7 @@ series:
 series_order: 5
 ---
 
-관찰 가능성과 유지보수(15%)의 범위는 'API 지원 중단 이해', '프로브와 헬스 체크', 'CLI로 앱 모니터링', '컨테이너 로그', '디버깅'이다. 로그와 디버깅은 CKA 트러블슈팅 2편을 그대로 쓰고, 여기서는 프로브 세 가지와 지원 중단된 API를 고치는 법을 정리했다.
+프로브는 kubelet이 컨테이너의 상태를 확인하는 검사다. 요청을 받아도 되는지, 시작을 마쳤는지, 재시작이 필요한지를 각각 다른 검사로 표현한다. API 버전 변경과 배포 뒤 상태 확인도 함께 다룬다. 장애 시에는 `kubectl describe pod`의 이벤트, `kubectl logs`의 앱 출력, 재시작한 경우 `kubectl logs --previous`를 구분해 본다.
 
 ## 요약
 
@@ -186,3 +186,6 @@ k apply -f old-cron.yaml
 - Kubernetes v1.32 문서, 지원 중단 정책: <https://v1-32.docs.kubernetes.io/docs/reference/using-api/deprecation-policy/>
 - Kubernetes v1.32 문서, kubectl-convert 설치: <https://v1-32.docs.kubernetes.io/docs/tasks/tools/install-kubectl-linux/#install-kubectl-convert-plugin>
 
+## 관련 글
+
+- [CKA 트러블슈팅 2: 파드 상태, 컨테이너 로그, 서비스와 네트워크](https://ducaster.github.io/blog/cka/05-02-애플리케이션과-네트워크/)

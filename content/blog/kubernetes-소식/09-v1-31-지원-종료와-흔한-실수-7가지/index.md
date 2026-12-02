@@ -54,7 +54,7 @@ _웹사이트 저장소의 일정 파일(10월 24일 커밋)로 그렸다. 빨�
 | requests·limits를 안 쓴다 | 100m, 128Mi처럼 작게 시작하고 kubectl top이나 모니터링으로 실제 사용량을 보며 고친다 | 기초 1~4부 파드에는 자원 설정이 하나도 없었다. 5부 '리소스 요청과 프로브'에서야 붙였다 |
 | 프로브를 가볍게 본다 | /healthz 같은 간단한 liveness, 준비될 때까지 트래픽을 막는 readiness. 검사는 단순하게 | WordPress 실습에서 MySQL이 늦게 떠서, readiness가 없으면 WordPress가 연결 오류를 냈다 |
 | kubectl logs만 믿는다 | Fluentd나 Fluent Bit로 로그를 모으고, OpenTelemetry, Prometheus, Jaeger로 지표와 추적까지 본다 | 죽은 컨테이너 로그는 --previous로 봤지만, 파드를 지우면 그걸로 끝이었다. 로그 수집은 아직 안 해 봤다 |
-| 개발과 운영을 똑같이 둔다 | kustomize overlay로 base를 공유하고 환경별 값만 바꾼다. 민감한 값은 Secret이나 Sealed Secrets로 | 클러스터가 하나라, CKAD 공부 때 overlay를 만들어 본 게 전부다 |
+| 개발과 운영을 똑같이 둔다 | kustomize overlay로 base를 공유하고 환경별 값만 바꾼다. 민감한 값은 Secret이나 Sealed Secrets로 | 공통 매니페스트를 base에 두고 환경마다 달라지는 값만 overlay에서 조정한다 |
 | 안 쓰는 리소스를 남겨 둔다 | owner나 purpose 라벨, 정기 점검, 가비지 컬렉션, Kyverno 같은 정책 도구 | kind는 클러스터를 지우면 끝이라 신경을 안 썼다. 클라우드였다면 로드밸런서 요금이 계속 나갔을 것이다 |
 | 네트워크를 너무 일찍 깊게 판다 | 디플로이먼트, 서비스, 기본 인그레스 컨트롤러(예: Ingress-NGINX)로 시작해서 트래픽 흐름과 DNS부터 이해한다 | 기초 3부를 CNI, 서비스, DNS, 인그레스 순서로 봤는데 글이 권하는 순서와 같았다 |
 | 보안과 RBAC를 느슨하게 둔다 | RBAC로 권한을 좁히고, 이미지 태그를 고정하고(latest 금지), Pod Security Admission이나 Kyverno로 non-root를 강제한다 | 이미지는 처음부터 nginx:1.27처럼 버전을 붙였다. PSA restricted 라벨을 붙여서 파드가 거절당하는 것도 해 봤다 |

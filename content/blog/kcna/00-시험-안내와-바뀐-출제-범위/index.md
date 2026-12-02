@@ -94,7 +94,7 @@ Linux Foundation은 새 범위를 2025년 11월 24일보다 이르지 않게 적
 
 ## 4. 객관식이라 다르게 준비할 것
 
-CKA 때는 손이 기억하면 됐는데, 객관식은 비슷한 것끼리 구분하는 문제가 많아 보인다. kube-scheduler와 kubelet, ConfigMap과 Secret, Ingress와 Gateway API, liveness와 readiness 프로브, Prometheus와 OpenTelemetry처럼 짝을 지어 차이를 적어 둔다. 시험 중에는 문서를 볼 수 없다. NodePort의 기본 범위나 기본 네임스페이스 이름처럼 실기 때 찾아보던 값도 외워 둬야 한다.
+객관식에서는 명령을 입력하는 방법과 구성 요소가 맡는 역할을 구분해야 한다. kube-scheduler와 kubelet, ConfigMap과 Secret, Ingress와 Gateway API, liveness와 readiness 프로브, Prometheus와 OpenTelemetry처럼 짝을 지어 차이를 적어 둔다. 시험 중에는 문서를 볼 수 없다. NodePort의 기본 범위나 기본 네임스페이스 이름처럼 실기 때 찾아보던 값도 외워 둬야 한다.
 
 13개 항목을 다 정리한 뒤에는 [복습 문제 30문항](../05-모의-문제-30문항/)과 [실전 모의고사 60문항](../06-실전-모의고사-60문항/)을 따로 만들었다.
 

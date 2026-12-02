@@ -19,7 +19,7 @@ series:
 series_order: 3
 ---
 
-CKA 때 Gateway API는 v1.2.1 기준으로 공부했다. 6월 2일에 v1.3.0 GA 소식이 올라왔고(릴리스 자체는 4월 24일), 사흘 뒤에는 LLM 추론 트래픽을 위한 Gateway API Inference Extension 소개 글이 나왔다. 둘 다 '인그레스 다음'으로 공부해 두기로 한 Gateway API 이야기라 같이 정리했다.
+6월 2일에 v1.3.0 GA 소식이 올라왔고(릴리스 자체는 4월 24일), 사흘 뒤에는 LLM 추론 트래픽을 위한 Gateway API Inference Extension 소개 글이 나왔다. 둘 다 '인그레스 다음'으로 공부해 두기로 한 Gateway API 이야기라 같이 정리했다.
 
 ## 요약
 

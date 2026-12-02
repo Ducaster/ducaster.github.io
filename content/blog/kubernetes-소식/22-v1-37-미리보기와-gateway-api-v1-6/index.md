@@ -21,7 +21,7 @@ series:
 series_order: 22
 ---
 
-v1.37이 8월 26일에 나올 예정이라 미리보기 글이 올라왔다. 내가 CKA 때 외운 것들(스태틱 파드, kube-proxy 모드, kubectl run)이 줄줄이 바뀌어서 꼼꼼히 읽었다. 사흘 뒤에는 Gateway API v1.6 소개 글이 나왔다. 실제 출시는 6월 30일이었고, TCPRoute와 UDPRoute가 정식이 됐다.
+v1.37이 8월 26일에 나올 예정이라 미리보기 글이 올라왔다. 스태틱 파드, kube-proxy 모드와 kubectl run 동작에 변경이 예고됐다. 사흘 뒤에는 Gateway API v1.6 소개 글이 나왔다. 실제 출시는 6월 30일이었고, TCPRoute와 UDPRoute가 정식이 됐다.
 
 ## 요약
 
@@ -61,7 +61,7 @@ kind: KubeletConfiguration
 failCgroupV1: false   # 임시 우회. 언젠가 cgroup v1 지원 자체가 빠진다
 ```
 
-스태틱 파드 변경도 CKA와 바로 이어진다. 시험 때 /etc/kubernetes/manifests에 YAML을 넣어 스태틱 파드를 만들면서 'API 서버가 없어도 kubelet이 띄운다'는 걸 외웠는데, 그렇다면 API에만 있는 Secret, ConfigMap을 읽는 게 애초에 말이 안 됐던 것이다.
+스태틱 파드는 kubelet이 노드의 매니페스트 파일을 읽어 실행한다. API 서버가 없어도 시작해야 하므로 API에 저장된 Secret이나 ConfigMap에 의존하는 구성에는 제약이 있다.
 
 ## 2. Gateway API v1.6
 

@@ -65,7 +65,7 @@ beta.0까지의 CHANGELOG에 들어간 항목은 코드가 이미 머지된 것�
 | 제거 | metrics.k8s.io/v1alpha1 | 8월에 v1이 GA가 됐고, 쓰는 곳이 없던 v1alpha1이 빠졌다 |
 | 변경 | kubectl이 /openapi/v2를 받지 않는다 | 클라이언트 쪽 검증, apply, diff, explain이 v3만 쓴다. explain의 --output=plaintext-openapiv2는 지원 중단 |
 
-WebSocket 전환에는 KCSA 공부와 이어지는 부분이 있었다. WebSocket 핸드셰이크는 HTTP GET이라, 그대로 두면 get만 준 읽기 전용 역할로도 kubectl exec가 되는 구멍이 생긴다. 그래서 API 서버가 pods/exec, pods/attach, pods/portforward로 오는 WebSocket 업그레이드 요청에 create 권한을 한 번 더 확인한다(AuthorizePodWebsocketUpgradeCreatePermission). v1.35부터 기본으로 켜져 있던 이 확인이 이번에 잠겨서 끌 수 없게 된다. pods/exec에는 create 권한이 필요하다고 외운 내용이 프로토콜이 바뀌어도 그대로 맞는다.
+WebSocket 핸드셰이크는 HTTP GET이라, 그대로 두면 get만 준 읽기 전용 역할로도 kubectl exec가 되는 구멍이 생긴다. 그래서 API 서버가 pods/exec, pods/attach, pods/portforward로 오는 WebSocket 업그레이드 요청에 create 권한을 한 번 더 확인한다(AuthorizePodWebsocketUpgradeCreatePermission). v1.35부터 기본으로 켜져 있던 이 확인이 이번에 잠겨서 끌 수 없게 된다. pods/exec에는 create 권한이 필요하다고 외운 내용이 프로토콜이 바뀌어도 그대로 맞는다.
 
 StatefulSet Recreate는 KEP에 실린 예가 익숙한 상황이었다. 이미지 태그를 잘못 적으면 RollingUpdate가 첫 파드에서 멈추고, 이미지를 고쳐도 컨트롤러가 망가진 파드를 바꿔 주지 않아서 손으로 지워야 했다. Recreate는 잠깐 다 내려가도 되는 워크로드용이다.
 
@@ -192,7 +192,7 @@ flowchart LR
 | 완화 | 어드미션 컨트롤러로 mirror-target 어노테이션이 있는 Ingress를 거절하거나, 컨트롤러 ConfigMap의 annotations-risk-level을 Medium이나 Low로 둔다 |
 | 탐지 | mirror-target에 localhost 주소가 있으면 공격 시도일 수 있다 |
 
-6월에 '고치지 않는 CVE 네 개'를 정리할 때는 설계상 못 고치는 오래된 문제들이었는데, 이번에는 프로젝트가 끝나서 고치지 않는 경우다. 3월 은퇴 공지 때 예고된 상황이 실제로 왔다. 요즘 KCSA를 보고 있어서인지, Ingress 생성 권한만 있는 사용자가 어노테이션 하나로 공유 컨트롤러를 멈추는 경로가 위협 모델에서 정리한 서비스 거부 항목의 예로 그대로 쓸 만해 보였다.
+6월에 '고치지 않는 CVE 네 개'를 정리할 때는 설계상 못 고치는 오래된 문제들이었는데, 이번에는 프로젝트가 끝나서 고치지 않는 경우다. 3월 은퇴 공지 때 예고된 상황이 실제로 왔다. 하나의 컨트롤러를 여러 서비스가 공유하면 그 컨트롤러의 장애도 여러 서비스에 영향을 준다.
 
 ## 내 클러스터에서 확인할 것
 

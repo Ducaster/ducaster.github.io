@@ -19,12 +19,12 @@ series:
 series_order: 1
 ---
 
-4월 23일에 Kubernetes v1.33 Octarine이 나왔다. 3월에 CKA와 CKAD를 v1.32로 봤는데 벌써 한 버전이 올라갔다. 시험 공부하면서 외운 것 중에 무엇이 바뀌었는지 위주로 릴리스 글과 관련 글 두 편을 읽고 정리했다.
+4월 23일 Kubernetes v1.33 Octarine이 나왔다. 파드 자원 변경, 사이드카, 서비스 엔드포인트처럼 운영할 때 직접 보는 기능의 변경점을 정리했다.
 
 ## 요약
 
 - 기능 개선 64개다. 18개가 stable, 20개가 beta, 24개가 alpha가 됐고, 2개는 지원 중단되거나 철회됐다.
-- 사이드카 컨테이너(restartPolicy: Always인 init 컨테이너)가 stable이 됐다. CKAD 때 beta로 공부한 그 기능이다.
+- 사이드카 컨테이너(restartPolicy: Always인 init 컨테이너)가 stable이 됐다.
 - 파드를 재시작하지 않고 CPU·메모리를 바꾸는 in-place 리사이즈가 beta가 됐다. v1.27에 alpha로 들어온 기능이다.
 - Endpoints API가 공식적으로 지원 중단됐다. 읽거나 쓰면 경고가 나오고, EndpointSlice를 쓰라고 한다.
 - 사용자 네임스페이스 지원이 기본으로 켜졌다. 파드에 hostUsers: false를 주면 컨테이너의 root가 노드에서는 일반 사용자로 매핑된다.

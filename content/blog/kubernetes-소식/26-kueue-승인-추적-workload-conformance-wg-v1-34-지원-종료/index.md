@@ -32,7 +32,7 @@ series_order: 26
 
 ## 1. Job이 Pending인데 파드가 없을 때
 
-KCNA 트러블슈팅을 정리할 때 파드가 Pending이면 describe의 Events에서 FailedScheduling부터 본다고 적었다. Kueue를 쓰는 클러스터에서는 그 앞에 단계가 하나 더 있다. LocalQueue를 지정한 Job이 들어오면 Kueue는 Workload 오브젝트를 만들고, 큐의 할당량에 들어갈 때까지 Job을 suspend로 잡아 둔다. 승인(admission)이 나지 않았으면 파드가 만들어지지도 않았으니 FailedScheduling 이벤트도 없다.
+이미 파드가 만들어졌다면 describe의 Events에서 FailedScheduling 여부를 확인할 수 있다. Kueue를 쓰는 클러스터에서는 그 앞에 단계가 하나 더 있다. LocalQueue를 지정한 Job이 들어오면 Kueue는 Workload 오브젝트를 만들고, 큐의 할당량에 들어갈 때까지 Job을 suspend로 잡아 둔다. 승인(admission)이 나지 않았으면 파드가 만들어지지도 않았으니 FailedScheduling 이벤트도 없다.
 
 {{< mermaid >}}
 flowchart TB
@@ -80,7 +80,7 @@ Headlamp 화면에서 따라가는 길을 명령으로 옮기면 이렇다. 글�
 
 ## 2. 적합성 시험이 세 갈래가 됐다
 
-KCNA 공부 때 Certified Kubernetes를 배포판이 쿠버네티스 API를 제대로 구현했는지 확인하는 인증으로 외웠다. 이번 두 글을 읽고 나니 비슷한 이름이 셋이 됐다.
+Certified Kubernetes는 배포판이 Kubernetes API 요구 사항을 충족하는지 확인하는 인증이다. 이름이 비슷한 적합성 프로그램은 무엇을 대상으로 시험하는지부터 구분해야 한다.
 
 | 이름 | 무엇을 확인하나 | 맡는 곳 |
 |---|---|---|
@@ -115,7 +115,7 @@ flowchart LR
 
 AI 인프라는 빨리 바뀌고 쿠버네티스 API는 오래 안정적이어야 해서, 요구 사항을 두 단계로 둔다고 했다. 새 개념은 권장(SHOULD)으로 먼저 넣고, API가 안정되고 생태계가 따라오면 필수(MUST)로 올린다. 시험 대상도 특정 AI 프레임워크나 모델 서버가 아니라 DRA를 통한 가속기 지원 같은 인프라 층이다.
 
-KCNA 커뮤니티 구조를 정리할 때 SIG, WG, 하위 프로젝트를 표로만 외웠다. 워킹 그룹은 기한이 있는 모임이고 계속 남는 일은 SIG가 맡는다는 게, 실제로 WG가 닫히고 하위 프로젝트로 넘어가는 걸 보니 그려진다.
+워킹 그룹(WG)은 기한이 있는 작업을 조율하고, 지속적인 유지보수는 SIG나 그 하위 프로젝트로 이어질 수 있다. WG 종료 뒤 어느 조직이 남은 일을 맡는지 보면 구분하기 쉽다.
 
 ## 3. v1.34 지원 종료와 10월 패치
 

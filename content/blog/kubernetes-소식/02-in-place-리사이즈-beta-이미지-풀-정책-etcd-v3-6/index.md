@@ -18,7 +18,7 @@ series:
 series_order: 2
 ---
 
-v1.33 후속 글들이 이어서 나왔다. 지난번에 '상세 글이 나오면 써 보겠다'고 한 in-place 리사이즈 beta 글과, 10년 묵은 이미지 풀 정책 보안 문제를 고친 글을 읽었다. CKA 때 외운 백업·복구 명령을 바꾸는 etcd v3.6.0도 나와서 같이 적는다. 5월 16일에 나온 kind v0.28.0의 기본 노드가 v1.33.1이라 리사이즈는 직접 해 봤다.
+v1.33 후속 글들이 이어서 나왔다. 지난번에 '상세 글이 나오면 써 보겠다'고 한 in-place 리사이즈 beta 글과, 10년 묵은 이미지 풀 정책 보안 문제를 고친 글을 읽었다. 백업·복구 명령이 바뀐 etcd v3.6.0도 나와서 같이 적는다. 5월 16일에 나온 kind v0.28.0의 기본 노드가 v1.33.1이라 리사이즈는 직접 해 봤다.
 
 ## 요약
 
@@ -48,7 +48,7 @@ kubectl get pod rz -o jsonpath='{.status.containerStatuses[0].resources}{"\n"}' 
 kubectl get pod rz -o jsonpath='{.status.containerStatuses[0].restartCount}{"\n"}' # 0
 ```
 
-파드 이름도 IP도 그대로이고 재시작 횟수도 0이었다. 시험 공부할 때 '실행 중인 파드의 resources는 못 바꾼다, replace --force로 다시 만든다'고 외웠는데, 이제는 그게 정답이 아니게 됐다. 다만 --subresource resize 없이 그냥 kubectl edit이나 patch를 하면 예전처럼 거절된다.
+파드 이름도 IP도 그대로이고 재시작 횟수도 0이었다. resize 하위 리소스를 사용하면 파드를 교체하지 않고 요청량을 바꿀 수 있다. 다만 --subresource resize 없이 그냥 kubectl edit이나 patch를 하면 예전처럼 거절된다.
 
 | 알아 둘 점 | 내용 |
 |---|---|
@@ -83,7 +83,7 @@ kubectl get pod rz -o jsonpath='{.status.containerStatuses[0].restartCount}{"\n"
 | 기능 게이트 | --experimental 접두어 대신 쿠버네티스식 기능 게이트를 쓴다 |
 | v2store | --enable-v2가 없어지고 멤버십 정보도 v3store가 기준이 됐다 |
 
-CKA 공부할 때 가장 신경 쓴 게 etcd 백업과 복구였는데, 명령이 바뀌었다.
+etcd의 스냅샷을 저장하는 명령과 복원하는 도구의 역할이 달라졌다.
 
 | 하던 일 | 3.5까지 | 3.6부터 |
 |---|---|---|
