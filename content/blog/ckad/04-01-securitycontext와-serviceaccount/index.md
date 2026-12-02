@@ -295,8 +295,8 @@ k exec -n shop deploy/batch-runner -- ls /var/run/secrets/kubernetes.io/servicea
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 파드와 컨테이너의 보안 컨텍스트 구성: <https://v1-32.docs.kubernetes.io/docs/tasks/configure-pod-container/security-context/>
-- Kubernetes v1.32 문서, Pod Security Standards: <https://v1-32.docs.kubernetes.io/docs/concepts/security/pod-security-standards/>
-- Kubernetes v1.32 문서, Pod Security 어드미션: <https://v1-32.docs.kubernetes.io/docs/concepts/security/pod-security-admission/>
-- Kubernetes v1.32 문서, 파드의 ServiceAccount 구성: <https://v1-32.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/>
+- Kubernetes v1.32 문서, 파드와 컨테이너의 보안 컨텍스트 구성: <https://kubernetes.io/docs/tasks/configure-pod-container/security-context/>
+- Kubernetes v1.32 문서, Pod Security Standards: <https://kubernetes.io/docs/concepts/security/pod-security-standards/>
+- Kubernetes v1.32 문서, Pod Security 어드미션: <https://kubernetes.io/docs/concepts/security/pod-security-admission/>
+- Kubernetes v1.32 문서, 파드의 ServiceAccount 구성: <https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/>
 - Linux man page, capabilities(7): <https://man7.org/linux/man-pages/man7/capabilities.7.html>

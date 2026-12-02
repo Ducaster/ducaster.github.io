@@ -26,7 +26,7 @@ kubelet의 익명 인증을 끄라는 설정을 외우는 건 어렵지 않다. 
 - 6개 도메인이다. Overview of Cloud Native Security 14%, Kubernetes Cluster Component Security 22%, Kubernetes Security Fundamentals 22%, Kubernetes Threat Model 16%, Platform Security 16%, Compliance and Security Frameworks 10%.
 - 구성 요소 보안과 보안 기초가 합쳐서 44%다. 항목 수는 구성 요소 보안이 11개로 가장 많다.
 
-## 1. 시험 정보 (2026년 11월 확인)
+## 1. 시험 정보 (2026년 10월 확인, 11월에 다시 확인)
 
 | 항목 | 내용 |
 |---|---|
@@ -44,7 +44,7 @@ kubelet의 익명 인증을 끄라는 설정을 외우는 건 어렵지 않다. 
 ![KCSA 도메인별 출제 비중](./attachments/kcsa-domain-weights.png)
 _구성 요소 보안과 보안 기초가 22%씩, 합쳐서 44%다_
 
-아래 표는 [Linux Foundation 시험 페이지](https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/)의 세부 항목 43개를 기준으로 했다(2026년 11월 확인). [CNCF PDF](https://github.com/cncf/curriculum/blob/main/KCSA%20Curriculum.pdf)에는 인가(Authorization)가 따로 적혀 있지 않아 42개다. [같은 저장소의 README](https://github.com/cncf/curriculum/blob/main/kcsa/README.md)는 도메인 이름과 비중도 다르다. 이 글에서는 Linux Foundation과 CNCF의 시험 안내 페이지가 일치하는 도메인 비중을 따른다.
+아래 표는 [Linux Foundation 시험 페이지](https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/)의 세부 항목 43개를 기준으로 했다(2026년 11월에 다시 확인). [CNCF PDF](https://github.com/cncf/curriculum/blob/main/KCSA%20Curriculum.pdf)에는 인가(Authorization)가 따로 적혀 있지 않아 42개다. [같은 저장소의 README](https://github.com/cncf/curriculum/blob/main/kcsa/README.md)는 도메인 이름과 비중도 다르다. 이 글에서는 Linux Foundation과 CNCF의 시험 안내 페이지가 일치하는 도메인 비중을 따른다.
 
 | 도메인 | 비중 | 항목 | 정리한 글 |
 |---|---:|---|---|

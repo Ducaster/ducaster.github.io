@@ -241,13 +241,13 @@ sudo kubeadm certs renew all
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 구성 요소: <https://v1-32.docs.kubernetes.io/docs/concepts/overview/components/>
-- Kubernetes v1.32 문서, kubeadm 설치: <https://v1-32.docs.kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/>
-- Kubernetes v1.32 문서, 컨테이너 런타임: <https://v1-32.docs.kubernetes.io/docs/setup/production-environment/container-runtimes/>
-- Kubernetes v1.32 문서, kubeadm 클러스터 업그레이드: <https://v1-32.docs.kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/>
-- Kubernetes v1.32 문서, 패키지 저장소 변경: <https://v1-32.docs.kubernetes.io/docs/tasks/administer-cluster/kubeadm/change-package-repository/>
-- Kubernetes, 버전 차이 정책: <https://v1-32.docs.kubernetes.io/releases/version-skew-policy/>
-- Kubernetes v1.32 문서, HA 토폴로지: <https://v1-32.docs.kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/>
-- Kubernetes v1.32 문서, kubeadm 인증서 관리: <https://v1-32.docs.kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/>
-- Kubernetes v1.32 문서, etcd 운영: <https://v1-32.docs.kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/>
+- Kubernetes v1.32 문서, 구성 요소: <https://kubernetes.io/docs/concepts/overview/components/>
+- Kubernetes v1.32 문서, kubeadm 설치: <https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/>
+- Kubernetes v1.32 문서, 컨테이너 런타임: <https://kubernetes.io/docs/setup/production-environment/container-runtimes/>
+- Kubernetes v1.32 문서, kubeadm 클러스터 업그레이드: <https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/>
+- Kubernetes v1.32 문서, 패키지 저장소 변경: <https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/change-package-repository/>
+- Kubernetes, 버전 차이 정책: <https://kubernetes.io/releases/version-skew-policy/>
+- Kubernetes v1.32 문서, HA 토폴로지: <https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/>
+- Kubernetes v1.32 문서, kubeadm 인증서 관리: <https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/>
+- Kubernetes v1.32 문서, etcd 운영: <https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/>
 

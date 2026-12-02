@@ -202,8 +202,8 @@ k patch deploy front --type=json -p '[{"op":"remove","path":"/spec/strategy/roll
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 디플로이먼트: <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/>
-- Kubernetes v1.32 문서, 리소스 관리(카나리 배포): <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/management/>
+- Kubernetes v1.32 문서, 디플로이먼트: <https://kubernetes.io/docs/concepts/workloads/controllers/deployment/>
+- Kubernetes v1.32 문서, 리소스 관리(카나리 배포): <https://kubernetes.io/docs/concepts/workloads/management/>
 - Helm 문서, helm upgrade: <https://helm.sh/docs/helm/helm_upgrade/>
-- Kubernetes v1.32 문서, Kustomize: <https://v1-32.docs.kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/>
+- Kubernetes v1.32 문서, Kustomize: <https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/>
 

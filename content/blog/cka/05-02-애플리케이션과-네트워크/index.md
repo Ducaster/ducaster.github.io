@@ -182,9 +182,9 @@ k debug -it pay --image=busybox:1.36 --target=pay -- sh
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 애플리케이션 트러블슈팅: <https://v1-32.docs.kubernetes.io/docs/tasks/debug/debug-application/>
-- Kubernetes v1.32 문서, 실행 중인 파드 디버깅: <https://v1-32.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/>
-- Kubernetes v1.32 문서, 서비스 디버깅: <https://v1-32.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/>
-- Kubernetes v1.32 문서, 로깅 아키텍처: <https://v1-32.docs.kubernetes.io/docs/concepts/cluster-administration/logging/>
-- Kubernetes v1.32 문서, 파드 수명 주기: <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/>
+- Kubernetes v1.32 문서, 애플리케이션 트러블슈팅: <https://kubernetes.io/docs/tasks/debug/debug-application/>
+- Kubernetes v1.32 문서, 실행 중인 파드 디버깅: <https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/>
+- Kubernetes v1.32 문서, 서비스 디버깅: <https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/>
+- Kubernetes v1.32 문서, 로깅 아키텍처: <https://kubernetes.io/docs/concepts/cluster-administration/logging/>
+- Kubernetes v1.32 문서, 파드 수명 주기: <https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/>
 

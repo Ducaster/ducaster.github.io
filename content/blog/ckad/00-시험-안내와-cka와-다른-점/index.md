@@ -7,7 +7,7 @@ tags:
 - kubernetes
 - ckad
 - cka
-- 시험후기
+- 시험안내
 - 시험 준비
 series:
 - CKAD
@@ -81,5 +81,5 @@ CKAD 문제는 '이 디플로이먼트를 고쳐라'처럼 이미 있는 리소�
 - Linux Foundation, CKAD 시험 안내: <https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/>
 - Linux Foundation, CKA·CKAD 시험 환경 안내: <https://docs.linuxfoundation.org/tc-docs/certification/tips-cka-and-ckad>
 - Linux Foundation, CKA·CKAD·CKS 자주 묻는 질문: <https://docs.linuxfoundation.org/tc-docs/certification/faq-cka-ckad-cks>
-- Kubernetes v1.32 문서, kubectl 빠른 참조: <https://v1-32.docs.kubernetes.io/docs/reference/kubectl/quick-reference/>
+- Kubernetes v1.32 문서, kubectl 빠른 참조: <https://kubernetes.io/docs/reference/kubectl/quick-reference/>
 

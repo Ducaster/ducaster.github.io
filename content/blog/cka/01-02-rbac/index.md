@@ -225,8 +225,8 @@ k create rolebinding jane-deploy --clusterrole=edit --user=jane -n dev
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, RBAC 인가: <https://v1-32.docs.kubernetes.io/docs/reference/access-authn-authz/rbac/>
-- Kubernetes v1.32 문서, 인증: <https://v1-32.docs.kubernetes.io/docs/reference/access-authn-authz/authentication/>
-- Kubernetes v1.32 문서, 인증서 서명 요청: <https://v1-32.docs.kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/>
-- Kubernetes v1.32 문서, ServiceAccount: <https://v1-32.docs.kubernetes.io/docs/concepts/security/service-accounts/>
+- Kubernetes v1.32 문서, RBAC 인가: <https://kubernetes.io/docs/reference/access-authn-authz/rbac/>
+- Kubernetes v1.32 문서, 인증: <https://kubernetes.io/docs/reference/access-authn-authz/authentication/>
+- Kubernetes v1.32 문서, 인증서 서명 요청: <https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/>
+- Kubernetes v1.32 문서, ServiceAccount: <https://kubernetes.io/docs/concepts/security/service-accounts/>
 

@@ -263,11 +263,11 @@ k get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, 컨테이너 리소스 관리: <https://v1-32.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/>
-- Kubernetes v1.32 문서, LimitRange: <https://v1-32.docs.kubernetes.io/docs/concepts/policy/limit-range/>
-- Kubernetes v1.32 문서, ResourceQuota: <https://v1-32.docs.kubernetes.io/docs/concepts/policy/resource-quotas/>
-- Kubernetes v1.32 문서, 파드를 노드에 할당하기: <https://v1-32.docs.kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/>
-- Kubernetes v1.32 문서, 테인트와 톨러레이션: <https://v1-32.docs.kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/>
-- Kubernetes v1.32 문서, 우선순위와 선점: <https://v1-32.docs.kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/>
-- Kubernetes v1.32 문서, Pod Security 어드미션: <https://v1-32.docs.kubernetes.io/docs/concepts/security/pod-security-admission/>
+- Kubernetes v1.32 문서, 컨테이너 리소스 관리: <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/>
+- Kubernetes v1.32 문서, LimitRange: <https://kubernetes.io/docs/concepts/policy/limit-range/>
+- Kubernetes v1.32 문서, ResourceQuota: <https://kubernetes.io/docs/concepts/policy/resource-quotas/>
+- Kubernetes v1.32 문서, 파드를 노드에 할당하기: <https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/>
+- Kubernetes v1.32 문서, 테인트와 톨러레이션: <https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/>
+- Kubernetes v1.32 문서, 우선순위와 선점: <https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/>
+- Kubernetes v1.32 문서, Pod Security 어드미션: <https://kubernetes.io/docs/concepts/security/pod-security-admission/>
 

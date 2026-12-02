@@ -257,9 +257,9 @@ k describe httproute -n shop
 
 ## 참고 자료
 
-- Kubernetes v1.32 문서, Ingress: <https://v1-32.docs.kubernetes.io/docs/concepts/services-networking/ingress/>
-- Kubernetes v1.32 문서, Ingress 컨트롤러: <https://v1-32.docs.kubernetes.io/docs/concepts/services-networking/ingress-controllers/>
-- Kubernetes v1.32 문서, Gateway API: <https://v1-32.docs.kubernetes.io/docs/concepts/services-networking/gateway/>
+- Kubernetes v1.32 문서, Ingress: <https://kubernetes.io/docs/concepts/services-networking/ingress/>
+- Kubernetes v1.32 문서, Ingress 컨트롤러: <https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/>
+- Kubernetes v1.32 문서, Gateway API: <https://kubernetes.io/docs/concepts/services-networking/gateway/>
 - Gateway API 문서: <https://gateway-api.sigs.k8s.io/>
 - Gateway API v1.2.1 릴리스: <https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.2.1>
 

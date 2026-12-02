@@ -8,7 +8,7 @@ tags:
 - cka
 - ckad
 - kubectl
-- 시험후기
+- 시험안내
 - dry-run
 - killer-sh
 - 시험 준비
@@ -21,13 +21,13 @@ SAA를 따고 바로 CKA 공부를 시작했다. 객관식이던 SAA와 달리 C
 
 ## 요약
 
-- 2시간 동안 실제 클러스터에서 문제를 푸는 실기 시험이다. 2025년 3월 기준 Kubernetes v1.32 환경이고, 66% 이상이면 합격이다.
-- 2025년 2월 18일부터 세부 항목이 바뀌었다. etcd 백업·복원이 빠지고 Helm·Kustomize, Gateway API, CRD·오퍼레이터, CNI·CSI·CRI 같은 확장 인터페이스가 들어왔다.
+- 2시간 동안 실제 클러스터에서 문제를 푸는 실기 시험이다. 2025년 2월 기준 Kubernetes v1.32 환경이고, 66% 이상이면 합격이다.
+- 2025년 2월 18일부터 세부 항목이 바뀐다. etcd 백업·복원이 빠지고 Helm·Kustomize, Gateway API, CRD·오퍼레이터, CNI·CSI·CRI 같은 확장 인터페이스가 들어왔다.
 - 문제마다 지정된 호스트에 ssh로 들어가서 풀고, 끝나면 exit로 기본 호스트(base)에 돌아와야 한다.
 - 시험 중에는 kubernetes.io/docs, kubernetes.io/blog, helm.sh/docs를 볼 수 있다. 외우는 것보다 문서에서 YAML을 빨리 찾는 연습이 중요하다.
 - YAML은 처음부터 치지 않는다. kubectl 명령형 명령에 --dry-run=client -o yaml을 붙여 뼈대를 만들고 고친다.
 
-## 1. 시험 정보 (2025년 3월 기준)
+## 1. 시험 정보 (2025년 2월 기준)
 
 | 항목 | 내용 |
 |---|---|
@@ -47,7 +47,7 @@ _CKA는 트러블슈팅이 30%로 가장 크고, CKAD는 환경·구성·보안�
 
 ## 2. 2025년 2월 18일 범위 개편
 
-도메인 다섯 개와 비중은 그대로이고, 도메인 안의 세부 항목이 바뀌었다. 시험을 산 날짜와 상관없이 2월 18일 이후에 응시하면 새 범위다.
+도메인 다섯 개와 비중은 그대로이고, 도메인 안의 세부 항목이 바뀐다. 시험을 산 날짜와 상관없이 2월 18일 이후에 응시하면 새 범위다.
 
 | 도메인 | 빠진 것 | 새로 들어온 것 |
 |---|---|---|
@@ -149,7 +149,7 @@ echo 'set expandtab tabstop=2 shiftwidth=2' >> ~/.vimrc
 - 2월 18일 이후 응시면 새 범위다. 구매일이나 재시험 여부는 상관없다.
 - 과제마다 호스트가 다르다. 이전 과제 호스트에서 그대로 풀면 엉뚱한 클러스터를 건드린다.
 - base 호스트에는 kubectl이 없다. 과제 호스트로 ssh한 뒤에 풀어야 한다.
-- k create ingress --rule="host/=svc:80"은 pathType Exact다. 하위 경로까지 받으려면 /*로 쓴다.
+- `k create ingress --rule="host/=svc:80"`은 pathType Exact다. 하위 경로까지 받으려면 /*로 쓴다.
 - 잡은 restartPolicy Never, 크론잡은 OnFailure로 만들어진다. 파드 기본값 Always는 잡에서 쓸 수 없다.
 - Secret의 data는 base64로 인코딩될 뿐 암호화가 아니다. password=s3cr3t는 czNjcjN0으로 들어간다.
 
@@ -169,6 +169,6 @@ echo 'set expandtab tabstop=2 shiftwidth=2' >> ~/.vimrc
 - Linux Foundation, CKA 범위 변경 안내: <https://training.linuxfoundation.org/certified-kubernetes-administrator-cka-program-changes/>
 - Linux Foundation, CKA·CKAD 시험 환경 안내: <https://docs.linuxfoundation.org/tc-docs/certification/tips-cka-and-ckad>
 - Linux Foundation, 시험 중 허용 자료: <https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed>
-- Kubernetes v1.32 문서, kubectl 빠른 참조: <https://v1-32.docs.kubernetes.io/docs/reference/kubectl/quick-reference/>
-- Kubernetes v1.32 문서, 잡: <https://v1-32.docs.kubernetes.io/docs/concepts/workloads/controllers/job/>
+- Kubernetes v1.32 문서, kubectl 빠른 참조: <https://kubernetes.io/docs/reference/kubectl/quick-reference/>
+- Kubernetes v1.32 문서, 잡: <https://kubernetes.io/docs/concepts/workloads/controllers/job/>
 
