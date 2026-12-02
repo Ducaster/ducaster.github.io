@@ -22,7 +22,7 @@ series_order: 3
 
 같은 모델을 서버 두 대에 복사해서 서로 다른 자료로 학습한다고 하자. 두 GPU가 다음 계산을 같은 모델로 시작하려면 각자 구한 기울기를 모아야 한다. **기울기**는 모델 안의 숫자 하나를 조금 올렸을 때 예측의 틀린 정도가 어느 쪽으로 얼마나 변하는지 나타내는 값이다.
 
-예를 들어 같은 수의 샘플을 처리한 GPU 두 장이 어떤 가중치의 기울기를 각각 −2와 +6으로 구했다. 두 값을 더하면 +4다. 이렇게 값을 합쳐서 **양쪽 모두가 같은 합을 받는 통신**이 합산 방식의 **올리듀스(all-reduce)**다. 양쪽이 각각 2로 나누면 평균은 똑같이 +2다. 단순한 경사하강법에서는 두 GPU 모두 그 가중치를 조금 낮춘다. 모델이 클수록 이렇게 주고받을 값이 많아진다. [NCCL의 AllReduce 설명](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html#allreduce)
+예를 들어 같은 수의 샘플을 처리한 GPU 두 장이 어떤 가중치의 기울기를 각각 −2와 +6으로 구했다. 두 값을 더하면 +4다. 이렇게 값을 합쳐서 **양쪽 모두가 같은 합을 받는 통신**이 합산 방식의 **올리듀스**(all-reduce)다. 양쪽이 각각 2로 나누면 평균은 똑같이 +2다. 단순한 경사하강법에서는 두 GPU 모두 그 가중치를 조금 낮춘다. 모델이 클수록 이렇게 주고받을 값이 많아진다. [NCCL의 AllReduce 설명](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html#allreduce)
 
 기울기가 오갈 때는 서버 사이 네트워크가 바쁘다. 학습을 중단했다 이어갈 수 있도록 가중치와 학습 진행 상태를 저장할 때는 저장소가 바쁘다. 이렇게 남겨 두는 저장본이 **체크포인트**다. 같은 학습이 느려져도 어느 단계에서 기다리는지에 따라 살펴볼 장비가 달라진다.
 
@@ -65,7 +65,7 @@ RDMA(Remote Direct Memory Access)는 네트워크 어댑터가 상대 노드에 
 | 대표 도구 | ibstat, ibdev2netdev, UFM | 이더넷 스위치 설정과 같은 진단 도구 |
 
 ![InfiniBand 어댑터와 배선](./attachments/ncp-aio-ib-hca-cabling.jpg)
-_왼쪽은 ConnectX-2 칩을 쓴 오래된 QDR 어댑터다. 포트 규격은 세대마다 바뀌었지만(요즘 ConnectX-7은 OSFP나 QSFP112) PCIe로 서버에 꽂고 포트에 케이블을 받는 구조는 같다. 오른쪽은 노드마다 InfiniBand 케이블이 하나씩 꽂힌 랙이다. 사진: 왼쪽 [Dmitry Nosachev](https://commons.wikimedia.org/wiki/File:Supermicro_AOC-UIBQ-M2_dual_port_InfiniBand_HCA.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), 오른쪽 [Javils00](https://commons.wikimedia.org/wiki/File:Cables_Infiniband.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). 두 사진의 크기를 맞춰 나란히 붙이고 이름을 달았다_
+_왼쪽은 ConnectX-2 칩을 쓴 오래된 QDR 어댑터다. 포트 규격은 세대마다 바뀌었지만(요즘 ConnectX-7은 OSFP나 QSFP112) PCIe로 서버에 꽂고 포트에 케이블을 받는 구조는 같다. 오른쪽은 노드마다 InfiniBand 케이블이 하나씩 꽂힌 랙이다. 사진: 왼쪽 [Dmitry Nosachev](https://commons.wikimedia.org/wiki/File:Supermicro_AOC-UIBQ-M2_dual_port_InfiniBand_HCA.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), 오른쪽 [Javils00](https://commons.wikimedia.org/wiki/File:Cables_Infiniband.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). 편집본._
 
 InfiniBand에서 가장 먼저 외워 둘 게 서브넷 매니저다. 서브넷 매니저가 패브릭의 주소(LID)를 나눠 주고 경로를 계산해야 포트가 Active가 된다. 스위치에 내장되거나, 호스트에서 OpenSM으로 돌리거나, NVIDIA UFM이 맡는다.
 

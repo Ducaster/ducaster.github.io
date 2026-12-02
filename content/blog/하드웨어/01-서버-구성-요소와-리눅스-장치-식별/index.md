@@ -31,7 +31,7 @@ series_order: 1
 
 ![덮개를 연 PowerEdge 850의 냉각 팬, 전선, 기판과 드라이브](./attachments/server-inside.jpg)
 
-*PowerEdge 850 내부. 검은 팬과 구리색 방열판은 보이지만 CPU 칩 표면은 보이지 않는다. 방열판이 칩에서 열을 받아 내보내기 때문이다. [사진 · Rodzilla](https://commons.wikimedia.org/wiki/File:Inside_and_Rear_of_Webserver.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). 블로그용으로 축소·압축했다.*
+*PowerEdge 850 내부. 검은 팬과 구리색 방열판은 보이지만 CPU 칩 표면은 보이지 않는다. 방열판이 칩에서 열을 받아 내보내기 때문이다. [사진 · Rodzilla](https://commons.wikimedia.org/wiki/File:Inside_and_Rear_of_Webserver.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/).*
 
 디스크는 전원이 꺼져도 남겨야 할 파일을 보관한다. 메모리(RAM)는 실행 중인 프로그램이 지금 쓸 내용물을 두는 자리다. CPU는 프로그램의 명령을 실행하고, 네트워크 카드는 데이터를 전송할 수 있는 신호로 내보낸다. **컨트롤러**는 운영체제의 요청을 받아 장치를 움직이는 제어 부분이다.
 

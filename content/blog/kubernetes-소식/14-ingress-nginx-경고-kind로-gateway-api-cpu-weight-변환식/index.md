@@ -156,7 +156,7 @@ hostname 규칙도 문서에서 확인했다. HTTPRoute에 hostnames를 안 적�
 새 식:          cpu.weight = ceil(10 ^ ((L^2 + 125L) / 612 - 7/34)),  L = log2(cpu.shares)
 ```
 
-새 식은 (2, 1), (1024, 100), (262144, 10000) 세 점을 지나는 2차식이다. 최솟값끼리, cgroup 기본값끼리, 최댓값끼리 맞춘 것이다. runc 코드의 식으로 몇 개를 직접 계산해서 그렸다.
+새 식은 (2, 1), (1024, 100), (262144, 10000) 세 점을 지나는 2차식이다. 최솟값끼리, cgroup 기본값끼리, 최댓값끼리 맞춘 것이다. 그래프의 가중치는 runc의 변환식 기준이다.
 
 ![CPU requests와 cgroup v2 cpu.weight](./attachments/k8s-cpu-weight.png)
 _runc 1.3.2가 쓰는 변환 함수를 그대로 계산했다. 예전 식에서는 1 CPU가 기본값 100의 40%도 안 됐다_

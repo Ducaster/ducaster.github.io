@@ -26,7 +26,7 @@ Dell PowerEdge R730을 예로 들면 CPU 하나당 슬롯 열두 개가 네 채�
 
 ![CPU 소켓 옆에 메모리 슬롯 뱅크가 보이는 서버 보드](./attachments/dual-socket-board.jpg)
 
-*왼쪽에 길게 평행으로 놓인 자리가 DIMM 슬롯이다. 어느 슬롯들이 같은 채널인지는 사진의 색만으로 일반화할 수 없다. 사진은 ASUS DSBV-D이고 위의 장착표는 Dell R730의 예다. [사진 · Stefan Ledwina](https://commons.wikimedia.org/wiki/File:ASUS_DSBV-D.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). 축소·압축했다.*
+*왼쪽에 길게 평행으로 놓인 자리가 DIMM 슬롯이다. 어느 슬롯들이 같은 채널인지는 사진의 색만으로 일반화할 수 없다. 사진은 ASUS DSBV-D이고 위의 장착표는 Dell R730의 예다. [사진 · Stefan Ledwina](https://commons.wikimedia.org/wiki/File:ASUS_DSBV-D.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).*
 
 ## 오류를 고쳤다는 기록 읽기
 

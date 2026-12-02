@@ -68,8 +68,8 @@ SELECT LTRIM('xxSQLxx', 'x'), RTRIM('xxSQLxx', 'x'), TRIM('x' FROM 'xxSQLxx'),
 | LTRIM('xxSQLxx', 'x') | 왼쪽에서 지정 문자 제거(생략하면 공백) | SQLxx |
 | RTRIM('xxSQLxx', 'x') | 오른쪽에서 지정 문자 제거 | xxSQL |
 | TRIM('x' FROM 'xxSQLxx') | 양쪽에서 지정 문자 제거 | SQL |
-| LPAD('SQL', 6, '*') | 전체 6자리가 되도록 왼쪽을 채움 | \*\*\*SQL |
-| RPAD('SQL', 6, '*') | 오른쪽을 채움 | SQL\*\*\* |
+| LPAD('SQL', 6, '*') | 전체 6자리가 되도록 왼쪽을 채움 | `***SQL` |
+| RPAD('SQL', 6, '*') | 오른쪽을 채움 | `SQL***` |
 | REPLACE('SQL Expert', 'Expert', 'Developer') | 문자열 바꾸기. 세 번째 인수를 생략하면 지운다 | SQL Developer |
 
 Oracle의 `TRIM`은 제거할 문자로 **한 글자**만 지정할 수 있다. SUBSTR의 시작 위치가 음수면 뒤에서부터 센다(`SUBSTR('SQL Expert', -3)` → `ert`).
