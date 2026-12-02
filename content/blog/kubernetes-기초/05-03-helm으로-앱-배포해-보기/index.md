@@ -35,7 +35,7 @@ series_order: 16
 | 차트(chart) | 템플릿 + 기본값 + 메타데이터 묶음 | podinfo/podinfo |
 | 값(values) | 템플릿에 채울 설정 | replicaCount, image.tag |
 | 릴리스(release) | 차트를 클러스터에 설치한 한 번의 결과. 이름이 있다 | demo |
-| 저장소(repository) | 차트를 모아 둔 곳 | https://stefanprodan.github.io/podinfo |
+| 저장소(repository) | 차트를 모아 둔 곳 | `https://stefanprodan.github.io/podinfo` |
 
 {{< mermaid >}}
 flowchart LR
