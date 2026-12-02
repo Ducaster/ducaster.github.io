@@ -173,7 +173,7 @@ CTAS로 복사하면 열 이름과 타입, 데이터가 복사되지만, 제약 
 
 **3.** Oracle에서 열의 데이터 타입이나 크기를 바꾸는 문법은?
 
-① `ALTER TABLE T MODIFY (C VARCHAR2(20));` ② `ALTER TABLE T ALTER COLUMN C VARCHAR2(20);` ③ `ALTER TABLE T CHANGE C VARCHAR2(20);` ④ `UPDATE TABLE T SET C VARCHAR2(20);`
+① `ALTER TABLE T CHANGE C VARCHAR2(20);` ② `ALTER TABLE T ALTER COLUMN C VARCHAR2(20);` ③ `ALTER TABLE T MODIFY (C VARCHAR2(20));` ④ `UPDATE TABLE T SET C VARCHAR2(20);`
 
 **4.** 부모 테이블의 행을 지우면 그 행을 참조하는 자식 테이블의 외래키 값을 NULL로 바꾸는 옵션은?
 
@@ -181,15 +181,15 @@ CTAS로 복사하면 열 이름과 타입, 데이터가 복사되지만, 제약 
 
 **5.** 다음 가운데 테이블 이름으로 쓸 수 없는 것은?
 
-① 2024_EMP ② EMP_2024 ③ T$TEMP ④ EMP#1
+① EMP#1 ② EMP_2024 ③ T$TEMP ④ 2024_EMP
 
 ## 답과 풀이
 
 1. ① PRIMARY KEY는 NULL을 허용하지 않는다.
 2. ② CTAS는 NOT NULL 제약만 복사한다.
-3. ① Oracle은 MODIFY, SQL Server는 ALTER COLUMN이다.
+3. ③ Oracle은 MODIFY, SQL Server는 ALTER COLUMN이다.
 4. ② ON DELETE SET NULL이다.
-5. ① 테이블 이름은 숫자로 시작할 수 없다.
+5. ④ 테이블 이름은 숫자로 시작할 수 없다.
 
 ## 참고 자료
 

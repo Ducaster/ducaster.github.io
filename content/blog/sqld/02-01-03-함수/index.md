@@ -243,7 +243,7 @@ SELECT ENAME, COMM,
 
 **1.** `SELECT SUBSTR('DATABASE', 3, 4) FROM DUAL;`의 결과는?
 
-① TABA ② DATA ③ ATAB ④ BASE
+① ATAB ② DATA ③ TABA ④ BASE
 
 **2.** `SELECT ROUND(456.789, -2), TRUNC(456.789, 1) FROM DUAL;`의 결과는?
 
@@ -255,7 +255,7 @@ SELECT ENAME, COMM,
 
 **4.** `SELECT COALESCE(NULL, NULLIF(5, 5), 7, 9) FROM DUAL;`의 결과는?
 
-① 7 ② NULL ③ 5 ④ 9
+① 5 ② NULL ③ 7 ④ 9
 
 **5.** 다음 SQL의 결과로 옳은 것은? (COL1은 NULL)
 
@@ -267,10 +267,10 @@ SELECT CASE COL1 WHEN NULL THEN 'A' ELSE 'B' END FROM T;
 
 ## 답과 풀이
 
-1. ① 3번째 글자부터 4글자: D-A-**T-A-B-A**-S-E → TABA이다.
+1. ③ 3번째 글자부터 4글자: D-A-**T-A-B-A**-S-E → TABA이다.
 2. ① 백의 자리까지 반올림하면 500, 소수 첫째 자리까지 버리면 456.7이다.
 3. ② NULL이면 세 번째 인수다.
-4. ① NULLIF(5, 5)는 NULL이라 처음으로 NULL이 아닌 값은 7이다.
+4. ③ NULLIF(5, 5)는 NULL이라 처음으로 NULL이 아닌 값은 7이다.
 5. ④ 단순 CASE는 `COL1 = NULL`로 비교하므로 항상 UNKNOWN이 되어 ELSE로 간다. NULL을 검사하려면 `CASE WHEN COL1 IS NULL THEN ...`을 써야 한다.
 
 ## 참고 자료

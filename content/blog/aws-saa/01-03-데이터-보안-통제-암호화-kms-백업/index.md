@@ -222,15 +222,15 @@ flowchart LR
 **3.** Financial regulations require a company to keep transaction logs for 7 years. During that period, no one, including the root user, can delete or modify the logs. Which configuration meets these requirements?
 
 - A. Turn on S3 Versioning only.
-- B. S3 Object Lock in governance mode with a 7-year retention period
-- C. S3 Object Lock in compliance mode with a 7-year retention period
+- B. S3 Object Lock in compliance mode with a 7-year retention period
+- C. S3 Object Lock in governance mode with a 7-year retention period
 - D. Deny s3:DeleteObject in the bucket policy.
 
 **4.** Regulations require a company to generate encryption keys on dedicated hardware that is not shared with other customers. AWS must not be able to access the keys. Which service meets these requirements?
 
-- A. AWS managed KMS keys
+- A. AWS CloudHSM
 - B. AWS Secrets Manager
-- C. AWS CloudHSM
+- C. AWS managed KMS keys
 - D. SSE-S3
 
 **5.** A security team wants every request to an S3 bucket to use HTTPS. Which solution is MOST appropriate?
@@ -251,8 +251,8 @@ flowchart LR
 
 1. **A** 고객 관리형 키는 키 정책을 직접 관리하고, 키 사용이 CloudTrail에 기록된다.
 2. **C** 기존 인스턴스는 그 자리에서 암호화할 수 없어 스냅샷 암호화 복사 후 복원한다.
-3. **C** 규정 준수 모드는 루트 사용자도 보존 기간 안에 지울 수 없다. 버킷 정책은 권한 있는 사용자가 바꿀 수 있다.
-4. **C** CloudHSM은 고객 전용 HSM이고 키를 고객이 독점 관리한다.
+3. **B** 규정 준수 모드는 루트 사용자도 보존 기간 안에 지울 수 없다. 버킷 정책은 권한 있는 사용자가 바꿀 수 있다.
+4. **A** CloudHSM은 고객 전용 HSM이고 키를 고객이 독점 관리한다.
 5. **D** aws:SecureTransport 조건으로 HTTP 요청을 거부한다.
 6. **C** AWS Backup은 여러 서비스와 계정의 백업을 계획 하나로 자동화하고 리전 간 복사를 지원한다.
 

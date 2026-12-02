@@ -203,10 +203,10 @@ flowchart LR
 
 **4.** Which pillar of the AWS Well-Architected Framework includes the principle "use only the resources you need and maximize utilization to reduce environmental impact"?
 
-- A. Sustainability
+- A. Cost optimization
 - B. Operational excellence
 - C. Performance efficiency
-- D. Cost optimization
+- D. Sustainability
 
 **5.** A question asks for the solution with the LEAST operational overhead. Which choice is usually the MOST appropriate?
 
@@ -220,7 +220,7 @@ flowchart LR
 1. **B** 규제가 있으면 데이터 위치(규정 준수)를 먼저 만족해야 한다. 나머지 기준은 그다음이다.
 2. **A** RDS는 OS와 DB 엔진 패치를 AWS가 맡는다. 사용자 권한, 보안 그룹, 암호화 여부는 여전히 고객이 정한다.
 3. **C** AZ 장애에 대비하려면 서로 다른 AZ에 나눠 배치해야 한다. 같은 AZ의 두 대는 함께 멈출 수 있다.
-4. **A** 지속 가능성 기둥의 원칙이다.
+4. **D** 지속 가능성 기둥의 원칙이다.
 5. **A** 관리형·서버리스 서비스는 패치, 확장, 가용성을 AWS가 맡아 운영 부담이 가장 적다.
 
 ## 참고 자료

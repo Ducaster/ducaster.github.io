@@ -174,7 +174,7 @@ GROUPING(JOB)이 1인 행은 JOB을 묶어 만든 소계 행이다. Oracle에서
 
 **1.** `GROUP BY ROLLUP(A, B)`가 만드는 집계 수준이 아닌 것은?
 
-① (A, B) ② (A) ③ 전체 ④ (B)
+① (A, B) ② (A) ③ (B) ④ 전체
 
 **2.** `GROUP BY CUBE(A, B, C)`가 만드는 집계 수준의 개수는?
 
@@ -186,14 +186,14 @@ GROUPING(JOB)이 1인 행은 JOB을 묶어 만든 소계 행이다. Oracle에서
 
 **4.** `GROUP BY GROUPING SETS(DEPTNO, JOB)`과 같은 결과를 내는 것은?
 
-① `GROUP BY DEPTNO, JOB` ② `GROUP BY ROLLUP(DEPTNO, JOB)` ③ `GROUP BY CUBE(DEPTNO, JOB)` ④ `GROUP BY DEPTNO` 결과 UNION ALL `GROUP BY JOB` 결과
+① `GROUP BY DEPTNO, JOB` ② `GROUP BY DEPTNO` 결과 UNION ALL `GROUP BY JOB` 결과 ③ `GROUP BY CUBE(DEPTNO, JOB)` ④ `GROUP BY ROLLUP(DEPTNO, JOB)`
 
 ## 답과 풀이
 
-1. ④ ROLLUP(A, B)는 (A, B), (A), 전체만 만든다.
+1. ③ ROLLUP(A, B)는 (A, B), (A), 전체만 만든다.
 2. ④ 2³ = 8가지다.
 3. ① ROLLUP은 계층적이라 순서가 중요하다.
-4. ④ GROUPING SETS는 지정한 그룹별 집계를 합친 것과 같다.
+4. ② GROUPING SETS는 지정한 그룹별 집계를 합친 것과 같다.
 
 ## 참고 자료
 
