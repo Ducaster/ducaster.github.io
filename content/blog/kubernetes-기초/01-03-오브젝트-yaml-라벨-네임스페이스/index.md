@@ -78,7 +78,7 @@ kubectl api-resources | grep -i deployment                    # 그룹·버전·
 |---|---|---|
 | 탭으로 들여쓰기 | 파싱 오류 | 공백 두 칸으로 맞춘다 |
 | 목록에 - 를 빼먹음 | containers가 목록이 아니라는 오류 | 목록 항목마다 - 로 시작한다 |
-| 환경 변수 값에 숫자를 그대로 | cannot unmarshal number ... of type string 같은 오류 | "8080"처럼 따옴표로 문자열로 쓴다 |
+| 환경 변수 값에 숫자를 그대로 | cannot unmarshal number ... of type string 같은 오류 | `"8080"`처럼 따옴표로 문자열로 쓴다 |
 | 한 파일에 여러 오브젝트 | 하나만 적용된 것처럼 보임 | 오브젝트 사이에 --- 를 넣는다 |
 | 들여쓰기 한 칸 차이 | 필드가 엉뚱한 부모 아래로 들어감 | kubectl apply --dry-run=server로 먼저 확인한다 |
 

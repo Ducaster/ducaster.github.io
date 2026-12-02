@@ -20,7 +20,7 @@ series_order: 15
 
 ![클라이언트에서 프록시까지와 프록시에서 백엔드까지 두 연결의 경계](./attachments/n15-proxy.svg)
 
-**TLS**에서는 클라이언트가 접속하려는 이름을 SNI로 전달할 수 있다. 서버가 제시한 인증서가 그 이름에 유효한지, 신뢰하는 발급 체인인지, 현재 시각에 유효한지 클라이언트가 검사한다. TLS 협상이 끝나야 암호화된 HTTP 요청의 `Host`와 경로가 건너간다. SNI와 HTTP의 호스트 이름이 비슷하게 보이더라도 쓰는 단계가 다르다. [TLS 1.3 · RFC 8446](https://www.rfc-editor.org/rfc/rfc8446) · [SNI · RFC 6066 `3](https://www.rfc-editor.org/rfc/rfc6066#section-3)
+**TLS**에서는 클라이언트가 접속하려는 이름을 SNI로 전달할 수 있다. 서버가 제시한 인증서가 그 이름에 유효한지, 신뢰하는 발급 체인인지, 현재 시각에 유효한지 클라이언트가 검사한다. TLS 협상이 끝나야 암호화된 HTTP 요청의 `Host`와 경로가 건너간다. SNI와 HTTP의 호스트 이름이 비슷하게 보이더라도 쓰는 단계가 다르다. [TLS 1.3 · RFC 8446](https://www.rfc-editor.org/rfc/rfc8446) · [SNI · RFC 6066 3절](https://www.rfc-editor.org/rfc/rfc6066#section-3)
 
 ~~~bash
 curl --http1.1 -v --resolve api.example.test:443:192.0.2.10 https://api.example.test/status
