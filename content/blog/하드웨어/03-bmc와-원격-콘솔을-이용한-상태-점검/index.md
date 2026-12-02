@@ -18,11 +18,11 @@ series_order: 3
 
 ## 운영체제가 시작되기 전부터 볼 수 있는 것
 
-**BMC(Baseboard Management Controller)**는 서버 보드에서 전원 상태와 온도·팬 같은 센서를 읽고 장비 이벤트를 기록하는 관리용 컨트롤러다. 자체 펌웨어가 돌아가므로 호스트 운영체제가 부팅을 마칠 때까지 기다릴 필요가 없다. Dell PowerEdge의 iDRAC는 이런 원격 관리 기능을 제공하는 구현이다.
+**BMC**(Baseboard Management Controller)는 서버 보드에서 전원 상태와 온도·팬 같은 센서를 읽고 장비 이벤트를 기록하는 관리용 컨트롤러다. 자체 펌웨어가 돌아가므로 호스트 운영체제가 부팅을 마칠 때까지 기다릴 필요가 없다. Dell PowerEdge의 iDRAC는 이런 원격 관리 기능을 제공하는 구현이다.
 
 ![서버 메인보드에 실장된 ASPEED AST2400 관리 컨트롤러](./attachments/ast2400-bmc.jpg)
 
-*가운데 ASPEED AST2400이라고 인쇄된 칩이 BMC의 실물 예다. 2022년 6월 공개된 사진으로, 아래 iDRAC 예시와는 별도 장비다. [사진 · Phiarc](https://commons.wikimedia.org/wiki/File:ASPEED_AST2400_BMC_Baseboard_management_controller.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 축소·압축했다.*
+*가운데 ASPEED AST2400이라고 인쇄된 칩이 BMC의 실물 예다. 2022년 6월 공개된 사진으로, 아래 iDRAC 예시와는 별도 장비다. [사진 · Phiarc](https://commons.wikimedia.org/wiki/File:ASPEED_AST2400_BMC_Baseboard_management_controller.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
 
 서버의 전원 버튼을 눌러 호스트를 꺼도, 전원 공급 장치에 입력이 있고 보드에 **대기 전원**이 공급되면 BMC는 계속 동작할 수 있다. 관리 화면에 접속해서 호스트 전원이 ‘꺼짐’이라고 읽히는 것은 모순이 아니다. 반대로 [전원 이중화 글](../02-서버-전원-이중화와-냉각-구조/)에서처럼 모든 전원 경로를 잃으면 BMC도 대기 전원을 잃는다. 그때는 화면이 안 열린다는 사실만으로 전원 장애와 관리망 장애를 구별할 수 없다.
 

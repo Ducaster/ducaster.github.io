@@ -34,7 +34,7 @@ series_order: 14
 
 ![실제 RAID 컨트롤러의 드라이브 실패와 재구성 시작 이벤트](./attachments/array-events.jpg)
 
-*컨트롤러 이벤트 화면 아래쪽에 Slot1 Drive Failed, 그 위에 Starting Rebuild가 보인다. 이 사진은 예제의 RAID 1과 다른 RAID 5 장비에서 나온 것으로, 슬롯과 사건 순서를 읽는 실물 예다. [원본 · Hg6996](https://commons.wikimedia.org/wiki/File:RAID-Error.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). 축소·압축했다.*
+*컨트롤러 이벤트 화면 아래쪽에 Slot1 Drive Failed, 그 위에 Starting Rebuild가 보인다. 이 사진은 예제의 RAID 1과 다른 RAID 5 장비에서 나온 것으로, 슬롯과 사건 순서를 읽는 실물 예다. [원본 · Hg6996](https://commons.wikimedia.org/wiki/File:RAID-Error.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).*
 
 예를 들어 오전 9시에 문서 내용이 v1이고, 오전 10시에 v2로 덮어썼다고 하자. 정상 미러의 두 디스크에는 모두 v2가 반영된다. 지금 디스크 한 개가 고장 나면 남은 디스크에서 v2를 읽지만, 두 장 중에서 v1을 고르는 방법은 생기지 않는다. v1로 돌아가려면 10시 전 별도로 보존한 복구 시점이 있어야 한다.
 

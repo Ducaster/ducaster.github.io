@@ -21,17 +21,17 @@ series_order: 1
 
 ![RJ-45로 부르는 이더넷 플러그 끝의 접점과 고정 걸쇠](./attachments/copper-plug.jpg)
 
-*흔히 RJ-45라고 부르는 이더넷 플러그. 끝의 금속 접점으로 신호가 지나가고 걸쇠가 플러그를 잡아 준다. [사진 · David Monniaux](https://commons.wikimedia.org/wiki/File:Ethernet_RJ45_connector_p1160054.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). 축소·압축했다.*
+*흔히 RJ-45라고 부르는 이더넷 플러그. 끝의 금속 접점으로 신호가 지나가고 걸쇠가 플러그를 잡아 준다. [사진 · David Monniaux](https://commons.wikimedia.org/wiki/File:Ethernet_RJ45_connector_p1160054.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).*
 
 ![스위치 앞면의 여러 RJ-45 포트와 연결된 케이블](./attachments/switch-port.jpg)
 
-*스위치의 여러 포트 중 어느 자리에 선을 꽂았는지가 중요하다. 서버 A의 케이블이 7번에 연결돼 있다면 A의 상대편 상태는 스위치 7번에서 본다. 번호는 설명용 예다. [사진 · Sinchen.Lin](https://commons.wikimedia.org/wiki/File:ZyXEL_ES1100-24_and_RJ45_cable_%2815055950576%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). 축소·압축했다.*
+*스위치의 여러 포트 중 어느 자리에 선을 꽂았는지가 중요하다. 서버 A의 케이블이 7번에 연결돼 있다면 A의 상대편 상태는 스위치 7번에서 본다. 번호는 설명용 예다. [사진 · Sinchen.Lin](https://commons.wikimedia.org/wiki/File:ZyXEL_ES1100-24_and_RJ45_cable_%2815055950576%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).*
 
 광케이블을 쓸 때는 포트와 케이블 사이에 **광모듈**이 들어가는 구성이 흔하다. 송신 쪽 모듈은 장비의 전기 신호를 빛으로 바꾸고, 수신 쪽은 빛을 전기 신호로 바꾼다. 모듈을 꽂을 수 있는 모양이 맞아도 양 끝의 통신 규격, 광섬유 종류, 송신과 수신의 연결이 맞아야 한다.
 
 ![같은 10Gbps급이지만 크기가 다른 XFP와 SFP+ 광모듈](./attachments/transceivers.jpg)
 
-*위는 XFP, 아래는 SFP+ 모듈이다. 둘 다 라벨에 10G가 보이지만 장비에 들어가는 크기는 다르다. 모듈의 형태와 신호 규격을 따로 확인하는 까닭이다. [사진 · DroidBishop](https://commons.wikimedia.org/wiki/File:10_Gbit_XFP_and_SFP_transceivers.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 축소·압축했다.*
+*위는 XFP, 아래는 SFP+ 모듈이다. 둘 다 라벨에 10G가 보이지만 장비에 들어가는 크기는 다르다. 모듈의 형태와 신호 규격을 따로 확인하는 까닭이다. [사진 · DroidBishop](https://commons.wikimedia.org/wiki/File:10_Gbit_XFP_and_SFP_transceivers.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
 
 ## 불이 켜졌을 때 알 수 있는 범위
 

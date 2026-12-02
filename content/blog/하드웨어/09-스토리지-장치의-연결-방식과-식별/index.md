@@ -21,7 +21,7 @@ series_order: 9
 
 ![왼쪽 M.2 SATA SSD와 오른쪽 M.2 NVMe SSD의 실제 비교](./attachments/m2-interface.jpg)
 
-*왼쪽은 M.2 SATA, 오른쪽은 M.2 NVMe의 예다. 두 카드의 아래쪽 접점과 홈을 비교할 수 있다. [사진 · ガラパリ, 2021](https://commons.wikimedia.org/wiki/File:M2_SATA_M2_NVMe_compare.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 축소·압축했다.*
+*왼쪽은 M.2 SATA, 오른쪽은 M.2 NVMe의 예다. 두 카드의 아래쪽 접점과 홈을 비교할 수 있다. [사진 · ガラパリ, 2021](https://commons.wikimedia.org/wiki/File:M2_SATA_M2_NVMe_compare.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
 
 **SATA**와 **SAS**는 저장 장치를 연결하는 서로 다른 계열의 인터페이스다. SAS 컨트롤러가 SATA 디스크를 지원하는 구성은 있지만 어느 방향으로든 호환되는 것은 아니다. 서버 앞에서 같은 크기의 운반틀에 들어가는 드라이브도 백플레인(베이 뒤쪽의 연결 기판), 컨트롤러, 케이블 구성이 맞아야 인식된다. **NVMe**는 저장 장치에 명령을 주고받는 규격이다. 서버 안에서는 주로 PCIe를 쓰며, M.2 카드뿐 아니라 U.2 형태의 드라이브도 있다.
 

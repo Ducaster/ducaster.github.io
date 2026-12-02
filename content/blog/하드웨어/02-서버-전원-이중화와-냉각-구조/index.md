@@ -19,11 +19,11 @@ series_order: 2
 
 ## 전원선의 양 끝에서 하는 일
 
-서버 안의 **전원 공급 장치(PSU)**는 입력 전원을 메인보드와 드라이브가 쓰는 직류 전원으로 바꾼다. 선을 랙 쪽으로 따라가면 여러 장비에 전원을 나누는 **배전 장치(PDU)**가 있다. 그 위쪽에는 차단기와 전원 회로가 있다. **무정전 전원 장치(UPS)**가 있는 구성이라면 외부 전원이 끊긴 동안 배터리 등으로 일정 시간 전력을 공급한다. PDU에 콘센트가 여러 개 있는 것과 배터리가 있는 것은 별개의 기능이다.
+서버 안의 **전원 공급 장치**(PSU)는 입력 전원을 메인보드와 드라이브가 쓰는 직류 전원으로 바꾼다. 선을 랙 쪽으로 따라가면 여러 장비에 전원을 나누는 **배전 장치**(PDU)가 있다. 그 위쪽에는 차단기와 전원 회로가 있다. **무정전 전원 장치**(UPS)가 있는 구성이라면 외부 전원이 끊긴 동안 배터리 등으로 일정 시간 전력을 공급한다. PDU에 콘센트가 여러 개 있는 것과 배터리가 있는 것은 별개의 기능이다.
 
 ![서버 랙 뒷면에서 각 장비에 연결된 선들](./attachments/rack-rear-cables.jpg)
 
-*랙 뒤의 배선 예. 사진으로는 어느 회로가 독립적인지 알 수 없다. 현장에서는 서버의 모듈 번호, 선의 양 끝 라벨, PDU의 상위 회로를 대조한다. [사진 · Abigor](https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). 축소·압축했다.*
+*랙 뒤의 배선 예. 사진으로는 어느 회로가 독립적인지 알 수 없다. 현장에서는 서버의 모듈 번호, 선의 양 끝 라벨, PDU의 상위 회로를 대조한다. [사진 · Abigor](https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).*
 
 ## 1+1 구성이 견디는 고장
 
@@ -45,11 +45,11 @@ Dell PowerEdge R730은 같은 PSU 두 개를 장착해도 1+1 이중화와 2+0 �
 
 ![PowerEdge 850 내부의 냉각 팬과 방열판](./attachments/server-inside.jpg)
 
-*[사진 · Rodzilla](https://commons.wikimedia.org/wiki/File:Inside_and_Rear_of_Webserver.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). 축소·압축했다. 아래 그림은 앞에서 공기를 들여보내 뒤로 내보내는 서버의 개념도다.*
+*[사진 · Rodzilla](https://commons.wikimedia.org/wiki/File:Inside_and_Rear_of_Webserver.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). 아래 그림은 앞에서 공기를 들여보내 뒤로 내보내는 서버의 개념도다.*
 
 ![흡기, 팬, 방열판, 배기 순서와 CPU 열이 공기로 전달되는 과정](./attachments/cooling-path.svg)
 
-바람은 통과하기 쉬운 빈틈으로도 흐른다. 그래서 서버에는 공기를 방열판으로 유도하는 **덮개(shroud)**가 있다. 선풍기만 켜 둔 경우와 바람길을 만들어 말리려는 곳으로 보낸 경우의 차이다. 덮개 위치가 틀어지거나 뜨거운 배기가 흡기로 되돌아오면 팬 회전수가 높아도 필요한 곳은 충분히 식지 않을 수 있다. [R730 매뉴얼의 공기 유도 덮개 설명](https://downloads.dell.com/topicspdf/poweredge-r730_Owners-Manual_en-us.pdf#page=71)
+바람은 통과하기 쉬운 빈틈으로도 흐른다. 그래서 서버에는 공기를 방열판으로 유도하는 **덮개**(shroud)가 있다. 선풍기만 켜 둔 경우와 바람길을 만들어 말리려는 곳으로 보낸 경우의 차이다. 덮개 위치가 틀어지거나 뜨거운 배기가 흡기로 되돌아오면 팬 회전수가 높아도 필요한 곳은 충분히 식지 않을 수 있다. [R730 매뉴얼의 공기 유도 덮개 설명](https://downloads.dell.com/topicspdf/poweredge-r730_Owners-Manual_en-us.pdf#page=71)
 
 ## 파일 전송이 느려졌을 때 읽을 기록
 

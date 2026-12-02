@@ -52,7 +52,7 @@ kubelet이 파드를 만들 때 이 파일을 넣어 준다. nameserver는 CoreD
 | 헤드리스 서비스 이름 | Ready인 파드 IP 전부 |
 | web-0.web.default.svc.cluster.local | 스테이트풀셋 파드 web-0의 IP(헤드리스 서비스와 함께일 때) |
 | 10-244-1-5.default.pod.cluster.local | 파드 IP를 이름처럼(점을 -로) |
-| _http._tcp.web.default.svc.cluster.local | 이름 붙은 포트의 SRV 레코드(포트 번호까지) |
+| `_http._tcp.web.default.svc.cluster.local` | 이름 붙은 포트의 SRV 레코드(포트 번호까지) |
 
 ## 2. 짧은 이름이 풀리는 순서
 

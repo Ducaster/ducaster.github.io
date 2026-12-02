@@ -38,7 +38,7 @@ GPU가 계산하는 동안 왜 다른 GPU와 통신까지 해야 할까. 학습�
 >
 > 귤 두 개를 저울에 올렸더니 200g이었다. 모델의 예상은 180g이니 20g 차이다. 여기서는 이 차이의 크기를 **손실**로 쓴다. 예상 무게를 한 개당 91g으로 올려 보면 예측은 182g, 손실은 18g이 된다.
 >
-> 이 자리에서는 가중치를 1g 높일 때 손실이 2g 줄어든다. 이 변화율 **−2**가 지금 가중치에서의 **기울기(gradient)**다. 20g은 지금 얼마나 틀렸는지를, −2는 숫자를 조금 올렸을 때 손실이 어느 쪽으로 얼마나 변하는지를 알려 준다. 이 예에서는 가중치를 조금 올리면 된다.
+> 이 자리에서는 가중치를 1g 높일 때 손실이 2g 줄어든다. 이 변화율 **−2**가 지금 가중치에서의 **기울기**(gradient)다. 20g은 지금 얼마나 틀렸는지를, −2는 숫자를 조금 올렸을 때 손실이 어느 쪽으로 얼마나 변하는지를 알려 준다. 이 예에서는 가중치를 조금 올리면 된다.
 
 실제 모델에는 고칠 가중치가 많아서 가중치마다 기울기를 계산한다. 데이터 병렬 학습에서는 같은 모델을 여러 GPU에 복사하고, 학습 자료를 작은 묶음(**미니배치**)으로 나눠 맡긴다. GPU마다 다른 자료를 봤으니 같은 가중치에 대해서도 기울기가 다를 수 있다. 각자 자기 값만 써서 고치면 다음 계산부터는 서로 다른 모델이 된다.
 
@@ -54,7 +54,7 @@ GPU가 계산하는 동안 왜 다른 GPU와 통신까지 해야 할까. 학습�
 | DGX | NVIDIA가 직접 만든 완제품 서버. 안에 HGX와 같은 GPU 보드가 들어 있다 |
 
 ![PCIe 카드와 HGX 보드](./attachments/ncp-aio-pcie-vs-hgx.jpg)
-_왼쪽 PCIe 카드는 아래쪽 금색 단자를 서버의 PCIe 슬롯에 꽂는다. 오른쪽 HGX B200 보드는 큰 방열판 여덟 개 아래에 GPU가 SXM 모듈로 하나씩 얹혀 있고, 보드째 서버에 들어간다. 사진: 왼쪽 [极客湾Geekerwan](https://commons.wikimedia.org/wiki/File:NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_014.png), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), 오른쪽 [Pokiiri](https://commons.wikimedia.org/wiki/File:Nvidia_DGX-B200-HGX.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 두 사진의 크기를 맞춰 나란히 붙이고 이름을 달았다_
+_왼쪽 PCIe 카드는 아래쪽 금색 단자를 서버의 PCIe 슬롯에 꽂는다. 오른쪽 HGX B200 보드는 큰 방열판 여덟 개 아래에 GPU가 SXM 모듈로 하나씩 얹혀 있고, 보드째 서버에 들어간다. 사진: 왼쪽 [极客湾Geekerwan](https://commons.wikimedia.org/wiki/File:NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_014.png), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), 오른쪽 [Pokiiri](https://commons.wikimedia.org/wiki/File:Nvidia_DGX-B200-HGX.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 편집본._
 
 ![DGX-1이 들어간 랙](./attachments/ncp-aio-dgx1-rack.jpg)
 _2018년 전시 장비. 아래쪽 금색 서버들이 DGX-1이고, 위에 NetApp 올플래시 스토리지와 100GbE 스위치가 같이 들어 있다. 사진: [Qdrddr](https://commons.wikimedia.org/wiki/File:NetApp_ONTAP_AI.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)_
@@ -84,7 +84,7 @@ nvidia-smi topo -m      # GPU, NIC 사이 연결 행렬과 CPU, NUMA 친화도
 | SYS | CPU 소켓 사이 연결(QPI, UPI)까지 지난다 |
 
 ![nvidia-smi topo -m 연결 표시 여섯 가지](./attachments/ncp-aio-topo-levels.png)
-_가상의 2소켓 서버 하나로 여섯 경로를 그렸다. HB는 PCIe 호스트 브리지, SW는 PCIe 스위치다. 아래 칸으로 갈수록 지나는 장치가 늘어난다. PXB 칸과 NV# 칸은 같은 GPU0과 GPU1 사이라서, 두 GPU가 NVLink로도 이어져 있으면 topo -m은 NV#로 보여 준다_
+_가상의 2소켓 서버에서 가능한 여섯 가지 연결 경로다. HB는 PCIe 호스트 브리지, SW는 PCIe 스위치다. 아래 칸으로 갈수록 지나는 장치가 늘어난다. PXB 칸과 NV# 칸은 같은 GPU0과 GPU1 사이라서, 두 GPU가 NVLink로도 이어져 있으면 topo -m은 NV#로 보여 준다_
 
 GPU 사이만 보는 게 아니다. 표에 NIC도 같이 나와서, 노드 사이 통신을 할 GPU와 NIC가 PIX처럼 가까이 붙어 있는지 확인할 때 쓴다. 다음 글의 GPUDirect RDMA가 이 거리에 크게 좌우된다.
 
@@ -130,7 +130,7 @@ flowchart TB
 HGX B200 8-GPU 보드에는 NVSwitch 칩 두 개가 올라간다. GB200 NVL72는 연결 범위를 랙으로 넓힌 구성이다. 별도의 NVLink 스위치 트레이를 거쳐 GPU 72개가 같은 NVLink 도메인에서 통신한다.
 
 ![GB200 NVL72 랙](./attachments/ncp-aio-gb200-nvl72.jpg)
-_사진: [Pokiiri](https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 크기를 줄이고 오른쪽에 설명을 덧붙였다_
+_사진: [Pokiiri](https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 편집본._
 
 ## 4. MIG: GPU 하나를 나눠 쓰기
 
@@ -164,7 +164,7 @@ _사진: [Pokiiri](https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg)
 | 7g.80gb | 전체 | 7/7 | 1 |
 
 ![H100 80GB MIG 슬라이스 배치 예](./attachments/ncp-aio-mig-slices.png)
-_H100 80GB를 3g.40gb, 2g.20gb, 1g.10gb 두 개로 나눈 예. 메모리 한 칸이 10GB라서 프로필 이름 뒤쪽 숫자가 메모리 크기다. 실제로 어느 칸을 쓰는지는 GPU의 배치 규칙(nvidia-smi mig -lgipp)이 정하고, 그림은 순서대로 붙여 그렸다_
+_H100 80GB를 3g.40gb, 2g.20gb, 1g.10gb 두 개로 나눈 예. 메모리 한 칸이 10GB라서 프로필 이름 뒤쪽 숫자가 메모리 크기다. 색은 프로필별 자원 수를 나타낸다. 허용되는 배치 위치는 `nvidia-smi mig -lgipp`로 확인할 수 있다_
 
 설정 순서는 가이드의 예를 따라 적었다.
 
