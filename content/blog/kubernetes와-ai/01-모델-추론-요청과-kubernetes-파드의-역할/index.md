@@ -1,6 +1,7 @@
 ---
 title: 모델 추론 요청과 Kubernetes 파드의 역할
-date: '2026-12-02T00:00:00+09:00'
+date: '2026-05-26T00:00:00+09:00'
+lastmod: '2026-12-02T14:37:50+09:00'
 categories:
 - Kubernetes와 AI
 tags:
