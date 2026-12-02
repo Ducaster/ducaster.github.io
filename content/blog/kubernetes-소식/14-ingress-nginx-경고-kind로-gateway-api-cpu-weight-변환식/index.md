@@ -1,6 +1,7 @@
 ---
 title: '[K8s 소식] Ingress NGINX 두 달 전 경고, kind로 Gateway API 띄우기, cgroup v2 CPU weight 새 변환식'
 date: '2026-02-07T15:00:00+09:00'
+lastmod: '2026-12-03T08:38:05+09:00'
 categories:
 - Kubernetes
 tags:
@@ -74,7 +75,7 @@ docker run -d --name cloud-provider-kind --rm --network host \
 kubectl get gatewayclass                           # cloud-provider-kind
 ```
 
-뒤에 둘 foo, bar 서비스는 기초 공부 때 인그레스 실습과 똑같이 agnhost serve-hostname으로 만들었다. Gateway는 공식 글처럼 gateway-infra 네임스페이스에 두고, HTTPRoute는 11월에 옮긴 것에 hostnames와 parentRefs의 네임스페이스만 더했다.
+뒤에 둘 `foo`와 `bar` 서비스는 `agnhost serve-hostname`으로 요청을 받은 파드의 이름을 돌려준다. Gateway는 공식 글처럼 gateway-infra 네임스페이스에 두고, HTTPRoute는 11월에 옮긴 것에 hostnames와 parentRefs의 네임스페이스만 더했다.
 
 ```yaml
 apiVersion: v1
@@ -134,6 +135,10 @@ docker run --rm --network kind curlimages/curl:8.11.1 -s \
   --resolve demo.exampledomain.example:80:$GW_ADDR http://demo.exampledomain.example/foo   # foo-xxxxxxxxxx-xxxxx
 ```
 
+> **쉬운 설명**
+>
+> 이 실습의 Gateway 주소는 두 서비스가 함께 쓰는 정문이다. 같은 주소로 들어온 요청도 `/foo`와 `/bar` 중 어느 경로인지에 따라 다른 서비스에 도착한다. 위에서 `/foo`를 호출해 `foo-…`라는 응답을 받았다면 주소 할당부터 서비스 연결까지 확인한 셈이다.
+
 맥에서는 도커 컨테이너의 172.18 대역 IP로 호스트에서 바로 닿지 않아서, curl을 kind 도커 네트워크 안의 컨테이너로 돌렸다. 리눅스라면 공식 글처럼 호스트에서 바로 curl을 쳐도 된다. allowedRoutes를 from: All로 둔 건 실습이라서다. 실제 클러스터에서는 Same이나 Selector로 붙을 수 있는 네임스페이스를 좁히라고 했다.
 
 안 될 때 볼 곳도 정리해 뒀다.
@@ -171,12 +176,14 @@ _runc 1.3.2가 쓰는 변환 함수를 그대로 계산했다. 예전 식에서�
 | 2000m | 2048 | 79 | 174 |
 | 4000m | 4096 | 157 | 303 |
 
+1 CPU를 요청한 행의 가중치는 예전 식에서 39, 새 식에서 100이다. 요청량은 같은데 CPU를 두고 경쟁할 때 적용되는 상대 가중치가 달라졌다. 다른 노드에서 같은 파드 설정으로 값이 다르게 나오면 노드의 컨테이너 런타임 버전부터 비교할 만하다.
+
 | 예전 식의 문제 | 내용 |
 |---|---|
 | 노드의 다른 프로세스보다 밀림 | v1에서 1 CPU 요청 컨테이너는 shares 1024로 기본값과 같았다. v2에서는 39라서 쿠버네티스 밖의 시스템 데몬(기본 100)보다 우선순위가 낮아졌다 |
 | 너무 거친 값 | 100m 요청이 weight 4라, 컨테이너 안에서 하위 cgroup으로 다시 나누기 어렵다 |
 
-공식 글에는 1 CPU가 102가 된다고 적혀 있는데, 위 식으로 계산하면 정확히 100이 나왔다. log2(1024)가 10이라 지수가 딱 2가 되기 때문이다. 어느 쪽이든 기본값 100 근처로 돌아왔다는 요지는 같다.
+공식 글이 제시한 값은 약 102다. 표는 runc 식에 `log2(1024) = 10`을 대입한 결과로, 지수가 2가 되어 100이 나온다.
 
 | 알아 둘 점 | 내용 |
 |---|---|
@@ -198,10 +205,6 @@ kubectl exec w -- cat /sys/fs/cgroup/cpu.weight          # 예전 식이면 4, �
 - 첫 줄에 파드가 나오면 3월 전에 옮길 계획이 있어야 한다.
 - runc가 1.3.2 이상(crun은 1.23 이상)인 노드와 아닌 노드가 섞여 있으면, 같은 requests라도 노드마다 cpu.weight가 다르게 나온다.
 - cpu.weight 값을 직접 보고 알림을 거는 대시보드가 있다면 기준값을 다시 잡는다.
-
-> **쉬운 설명**
->
-> cloud-provider-kind는 장난감 집(kind)에 붙이는 장난감 정문과 우편함이다. 진짜 건물(클라우드)이 아니어도 '정문 주소를 주세요'(LoadBalancer, Gateway)라고 하면 주소를 하나 붙여 줘서, Gateway API 연습을 집에서 할 수 있다. cgroup v2 CPU weight는 급식 줄의 우선권 점수다. 예전 계산법에서는 '밥 한 공기(1 CPU)'를 신청한 아이가 39점을 받아서, 아무것도 신청 안 한 선생님들(시스템 프로세스, 기본 100점)보다 뒤로 밀렸다. 새 계산법은 한 공기 신청이면 선생님과 같은 100점을 주고, 반 공기나 작은 공기도 너무 낮은 점수가 나오지 않게 곡선으로 고쳤다.
 
 ## 용어 정리
 

@@ -1,6 +1,7 @@
 ---
 title: '[SQLD] GROUP BY, HAVING 절: 집계 함수와 SELECT 문의 실행 순서'
 date: '2024-11-15T19:04:00+09:00'
+lastmod: '2026-12-03T08:38:05+09:00'
 categories:
 - SQLD
 tags:
@@ -17,14 +18,23 @@ series:
 series_order: 16
 ---
 
-WHERE와 HAVING의 차이, SELECT 문의 논리적 실행 순서, 집계 함수가 NULL과 빈 집합을 처리하는 방식이 자주 나온다. 결과는 예제 테이블로 직접 돌려 본 것.
+급여가 3000 이상인 사원을 부서별로 세면 10번 부서에도 한 명이 남는다. 그런데 아래 쿼리의 결과에는 20번과 30번 부서만 보인다. 10번 부서는 어디에서 빠졌을까?
 
-## 요약
+```sql
+SELECT DEPTNO, COUNT(*) AS 인원
+  FROM EMP
+ WHERE SAL >= 3000          -- ① 그룹을 만들기 전에 행을 거른다
+ GROUP BY DEPTNO
+HAVING COUNT(*) >= 2        -- ② 그룹을 만든 뒤 그룹을 거른다
+ ORDER BY DEPTNO;
+```
 
-- 집계 함수는 여러 행을 묶어 하나의 결과를 낸다. COUNT(*)를 빼면 NULL은 계산에서 빠진다.
-- GROUP BY는 행을 그룹으로 나누고, 집계 함수는 그룹마다 결과를 낸다.
-- WHERE는 그룹을 만들기 **전에** 행을 거르고, HAVING은 그룹을 만든 **뒤에** 그룹을 거른다.
-- SELECT 문은 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY 순서로 실행된다.
+| DEPTNO | 인원 |
+|---|---|
+| 20 | 4 |
+| 30 | 3 |
+
+`WHERE SAL >= 3000`에서 급여가 각각 2800인 장사원과 임사원이 빠진다. 남은 사원을 부서별로 묶으면 10번은 1명, 20번은 4명, 30번은 3명이다. 여기까지는 10번도 있다. 마지막에 `HAVING COUNT(*) >= 2`가 인원 1명인 그룹을 걸러 낸다.
 
 ## 1. 집계 함수
 
@@ -66,28 +76,11 @@ SELECT DEPTNO, COUNT(*) AS 인원, SUM(SAL) AS 합계, ROUND(AVG(SAL), 1) AS 평
 | (NULL) | 1 | 2800 | 2800 | 2800 | 2800 |
 
 - GROUP BY의 기준 열에 NULL이 있으면, NULL끼리 하나의 그룹이 된다(임사원).
-- SELECT 절에는 **GROUP BY에 쓴 열**과 **집계 함수**만 쓸 수 있다. 위 쿼리에 `ENAME`을 넣으면 그룹마다 이름이 여러 개라 오류가 난다.
-- GROUP BY 절에는 SELECT 절의 별칭을 쓸 수 없다.
+- 같은 부서에 사원이 여러 명일 수 있으므로, 위 쿼리의 SELECT 절에 `ENAME`을 그대로 넣으면 어느 이름을 반환할지 정할 수 없어 Oracle에서 오류가 난다.
 
-## 3. HAVING
+## 3. 인원수 대신 급여 합계로 그룹 고르기
 
-```sql
-SELECT DEPTNO, COUNT(*) AS 인원
-  FROM EMP
- WHERE SAL >= 3000          -- ① 그룹을 만들기 전에 행을 거른다
- GROUP BY DEPTNO
-HAVING COUNT(*) >= 2        -- ② 그룹을 만든 뒤 그룹을 거른다
- ORDER BY DEPTNO;
-```
-
-| DEPTNO | 인원 |
-|---|---|
-| 20 | 4 |
-| 30 | 3 |
-
-1. WHERE로 급여 3000 미만인 장사원과 임사원(각 2800)을 먼저 뺀다.
-2. 남은 행을 부서별로 묶는다. 10번은 1명, 20번은 4명, 30번은 3명이다.
-3. HAVING으로 2명 이상인 그룹만 남긴다.
+도입에서는 두 명 이상인 부서를 골랐다. 이번에는 직무별로 급여를 합산한 뒤 합계가 8000을 넘는 직무만 고른다.
 
 ```sql
 SELECT JOB, SUM(SAL) AS 합계 FROM EMP GROUP BY JOB HAVING SUM(SAL) > 8000 ORDER BY 합계 DESC;
@@ -107,7 +100,7 @@ SELECT JOB, SUM(SAL) AS 합계 FROM EMP GROUP BY JOB HAVING SUM(SAL) > 8000 ORDE
 
 집계 함수가 필요 없는 조건(예: `DEPTNO = 20`)은 HAVING보다 WHERE에 쓰는 것이 좋다. 미리 행을 줄여 두면 그룹을 만드는 작업이 가벼워지기 때문이다. GROUP BY 없이 HAVING만 써도 되는데, 이때는 테이블 전체가 하나의 그룹이 된다.
 
-## 4. 빈 집합과 집계
+## 4. 조건에 맞는 사원이 0명이면 결과는 몇 행일까?
 
 ```sql
 SELECT COUNT(*) AS CNT, SUM(SAL) AS S, MAX(SAL) AS M FROM EMP WHERE DEPTNO = 40;
@@ -130,29 +123,11 @@ flowchart TB
   S --> O["⑥ ORDER BY<br>정렬"]
 {{< /mermaid >}}
 
-이 순서 때문에 SELECT 절의 별칭은 ORDER BY에서만 쓸 수 있고, WHERE와 GROUP BY와 HAVING에서는 쓸 수 없다. WHERE 절에 집계 함수를 쓸 수 없는 이유도 그룹이 아직 만들어지지 않았기 때문이다.
+이 그림은 쿼리의 뜻을 읽는 순서다. 행을 검사하는 `WHERE` 시점에는 해당 쿼리 블록의 그룹별 집계값이 아직 없다. 한편 별칭을 어디서 허용하는지는 DB와 버전에 따라 다르다. 위 예제는 `ORDER BY 합계`에 별칭을 썼고, Oracle은 23부터 `GROUP BY`에서도 SELECT 목록의 별칭을 지원한다. [Oracle SELECT 문서](https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/SELECT.html)
 
 > **쉬운 설명**
 >
-> 반별 시험 평균을 구하는 과정과 같다. 결시생을 먼저 빼고(WHERE), 학생을 반별로 모으고(GROUP BY), 평균을 계산한 뒤 '평균 80점 이상인 반'만 남기고(HAVING), 보여 줄 칸을 정해(SELECT), 순서대로 정렬한다(ORDER BY). 결시생 빼기는 반을 나누기 전에, 반 평균으로 거르기는 반을 나눈 뒤에만 할 수 있다.
-
-## 헷갈렸던 것들
-
-- GROUP BY를 쓰면 SELECT 절에는 GROUP BY 열과 집계 함수만 쓸 수 있다.
-- WHERE 절에는 집계 함수를 쓸 수 없다. 집계 조건은 HAVING에 쓴다.
-- 실행 순서는 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY이다.
-- GROUP BY 열의 NULL은 하나의 그룹이 된다.
-- `COUNT(DISTINCT 열)`은 NULL을 세지 않는다.
-- 조건에 맞는 행이 없을 때 GROUP BY가 없으면 COUNT는 0을 돌려주지만, GROUP BY가 있으면 결과 행이 없다.
-
-## 용어 정리
-
-| 용어 | 뜻 |
-|---|---|
-| 집계 함수 | 여러 행을 묶어 하나의 값을 내는 함수 |
-| GROUP BY | 행을 그룹으로 나누는 절 |
-| HAVING | 그룹에 조건을 거는 절 |
-| 논리적 실행 순서 | FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY |
+> 반별 시험 평균을 구하는 과정과 같다. 결시생을 먼저 빼고(WHERE), 학생을 반별로 모으고(GROUP BY), 평균을 계산한 뒤 '평균 80점 이상인 반'만 남기고(HAVING), 보여 줄 칸을 정해(SELECT), 순서대로 정렬한다(ORDER BY).
 
 ## 복습 문제
 
