@@ -1,0 +1,148 @@
+{{ define "main" }}
+  {{ with .Resources.Get "project.css" | minify }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  <article class="rag-case">
+    <header>
+      <a class="rag-back" href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>
+      <h1>{{ .Title }}</h1>
+      <div class="rag-labels">
+        <time datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "2006년 1월" }}경</time>
+        <span class="rag-role">{{ .Params.role }}</span>
+      </div>
+      <p class="rag-lead">{{ .Params.intro }}</p>
+    </header>
+
+    <section aria-labelledby="rag-architecture">
+      {{ $overview := (.Resources.Get "architecture.svg").RelPermalink }}
+      <div class="rag-heading">
+        <h2 id="rag-architecture">전체 아키텍처</h2>
+        <a class="rag-back" href="{{ $overview }}" target="_blank" rel="noopener" aria-label="전체 아키텍처 크게 보기 (새 탭)">크게 보기 ↗</a>
+      </div>
+      <p class="rag-note">{{ .Params.architecture.caption }}</p>
+      <a class="rag-zoom rag-overview" href="{{ $overview }}" target="_blank" rel="noopener">
+        <img class="nozoom" src="{{ $overview }}" alt="{{ .Params.architecture.alt }}">
+      </a>
+    </section>
+
+    <details class="rag-detail">
+      <summary>Dify 시험 워크플로우와 문서 처리 상세도</summary>
+      <div class="rag-grid">
+        {{ range .Params.figures }}
+          {{ $src := ($.Resources.Get .src).RelPermalink }}
+          <figure>
+            <a class="rag-zoom" href="{{ $src }}" target="_blank" rel="noopener" aria-label="{{ .title }} 크게 보기 (새 탭)">
+              <img class="nozoom" src="{{ $src }}" width="800" height="440" alt="{{ .alt }}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>
+              </svg>
+            </a>
+            <figcaption><h3>{{ .title }}</h3>{{ .caption }}</figcaption>
+          </figure>
+        {{ end }}
+      </div>
+    </details>
+
+    <section class="rag-serving" aria-labelledby="rag-serving">
+      <h2 id="rag-serving">DGX Spark 모델 서빙 구조</h2>
+      <p class="rag-note">Ollama로 로컬 모델을 시험하고, vLLM은 모델별로 Docker Compose 설정을 분리했다. 문서 등록과 질의응답에 필요한 서비스를 각각 실행할 수 있게 구성했다.</p>
+      <div class="rag-map">
+        <div class="rag-hardware">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 4h16v16H4zM8 8h8v8H8zM8 1v3m4-3v3m4-3v3M8 20v3m4-3v3m4-3v3M1 8h3m-3 4h3m-3 4h3m16-8h3m-3 4h3m-3 4h3"/>
+          </svg>
+          <strong>NVIDIA DGX Spark</strong>
+          <span>GB10 · ARM64 · 통합 메모리 128GB</span>
+        </div>
+        {{ range .Params.serving }}
+          <div class="rag-path">
+            <h3>{{ .path }}</h3>
+            {{ range .stages }}
+              <div class="rag-stage">
+                <h4>{{ .name }}</h4>
+                <dl>
+                  {{ range .models }}
+                    <div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>
+                  {{ end }}
+                </dl>
+              </div>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </section>
+
+    <section class="rag-demo" aria-labelledby="rag-example">
+      <h2 id="rag-example">장비별 매뉴얼 검색 예시</h2>
+      <p class="rag-note">같은 오류 코드도 장비에 따라 뜻이 달라진다. 검사기를 바꿔 답변과 근거 페이지를 비교해 볼 수 있다.</p>
+      <div class="rag-question">
+        <h3>“E-17은 어느 센서의 오류인가요?”</h3>
+        <fieldset>
+          <legend>예시 장비 선택</legend>
+          {{ range $i, $example := .Params.examples }}
+            <label>
+              <input type="radio" name="equipment" value="{{ .model }}" {{ if not $i }}checked{{ end }}>
+              <span>{{ .model }} 검사기</span>
+            </label>
+          {{ end }}
+        </fieldset>
+      </div>
+      <p class="rag-disclosure">가상 매뉴얼로 만든 예시다. 초록색 원은 센서 위치를 설명하기 위해 덧붙였다.</p>
+      <div class="rag-status" role="status" aria-atomic="true">
+        {{ range .Params.examples }}
+          <span data-model="{{ .model }}">{{ .model }} 검사기, {{ .location }} 센서 {{ .sensor }}, 매뉴얼 {{ .page }}쪽</span>
+        {{ end }}
+      </div>
+      <div>
+        {{ range .Params.examples }}
+          <div class="rag-grid rag-pair" data-model="{{ .model }}">
+            <figure>
+              <div class="rag-screen rag-chat">
+                <div class="rag-toolbar">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+                    <path d="M3 4h18v13H9l-6 4zM7 9h10m-10 4h6"/>
+                  </svg>
+                  매뉴얼 챗봇 <span>{{ .model }} 검사기</span>
+                </div>
+                <div class="rag-response">
+                  <p>{{ .model }}의 E-17은 <strong>{{ .location }}의 {{ .sensor }} 센서</strong>가 제품을 감지하지 못했다는 뜻입니다.</p>
+                  <img src="{{ ($.Resources.Get "conveyor.svg").RelPermalink }}#{{ .diagram }}" alt="검사기 도면에서 {{ .location }}의 {{ .sensor }} 센서를 강조한 모습" class="nozoom" width="580" height="174">
+                  <p class="rag-reference">{{ .model }} 검사기 매뉴얼 · {{ .page }}쪽 · {{ .section }} 오류 코드</p>
+                </div>
+              </div>
+              <figcaption><h3>도면과 출처를 함께 보여 주는 답변</h3>센서가 표시된 도면과 매뉴얼 페이지를 함께 보여 줘 작업자가 원문을 대조할 수 있다.</figcaption>
+            </figure>
+            <figure class="rag-evidence">
+              <div class="rag-screen rag-db">
+                <div class="rag-toolbar">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+                    <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>
+                  </svg>
+                  Qdrant <span>equipment_manuals</span>
+                </div>
+                <div class="rag-payload">
+                  <div class="rag-filter">model = {{ .model }} <span>AND</span> code = E-17</div>
+                  <dl>
+                    <div><dt>document</dt><dd>{{ .model }} 검사기 매뉴얼</dd></div>
+                    <div><dt>section</dt><dd>{{ .section }} 오류 코드</dd></div>
+                    <div><dt>page</dt><dd>{{ .page }}</dd></div>
+                    <div><dt>text</dt><dd>{{ .fragment }}</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <figcaption><h3>Qdrant 검색 조건 예시</h3>장비명과 오류 코드가 일치하는 문단을 먼저 찾는다. 검색 조건과 필드명은 설명을 위해 단순화했다.</figcaption>
+            </figure>
+          </div>
+        {{ end }}
+      </div>
+    </section>
+
+    <section class="rag-work">{{ .Content }}</section>
+    <section class="rag-stack" aria-labelledby="rag-stack">
+      <h2 id="rag-stack">기술 스택</h2>
+      <ul class="rag-labels">
+        {{ range .Params.stack }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </section>
+  </article>
+{{ end }}

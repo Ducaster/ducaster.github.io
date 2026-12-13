@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 174" width="580" height="174" role="img" aria-label="검사기 양쪽의 투입구 센서 S1과 배출구 센서 S2">
+  <defs>
+    <pattern id="rollers" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="8" fill="#fff" stroke="#7995b0" stroke-width="3"/></pattern>
+    <g id="sensor">
+      <rect x="-14" y="-10" width="28" height="20" rx="4" fill="currentColor"/>
+      <circle r="4.5" fill="#fff"/>
+      <path d="M0 10v32" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/>
+    </g>
+    <style>
+      .tag{color:#546f89;font:600 23px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+      .tag:target{color:#007864}
+      .ring{display:none}
+      .tag:target .ring{display:block}
+    </style>
+  </defs>
+  <g fill="#dae7f4" stroke="#6886a5" stroke-width="3" stroke-linejoin="round">
+    <rect x="49" y="103" width="482" height="28" rx="14"/>
+    <rect x="51" y="104" width="478" height="26" rx="13" fill="url(#rollers)" stroke="none"/>
+    <path d="M80 131v22h14v-22m392 0v22h14v-22M219 153V30h142v123Z"/>
+    <path fill="#f3f8fd" d="M229 40h122v52H229zm0 64h122v38H229z"/>
+    <path d="M277 104v38m26 0v-38"/>
+    <path fill="#aac4e0" d="M251 40h78v14h-78Z"/>
+    <path d="M254 91V74h73v17m-95 65h22m72 0h22M35 154h160m190 0h160"/>
+  </g>
+  <path d="M54 88h56l-10-10m10 10-10 10m366-10h56l-10-10m10 10-10 10" fill="none" stroke="#7697b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="tag" id="inlet">
+    <path d="M96 42h42l26 21" stroke="currentColor" stroke-width="2.5" fill="none"/>
+    <text x="38" y="33" fill="currentColor">투입구 S1</text>
+    <circle class="ring" cx="164" cy="63" r="26" fill="#c5f5df" stroke="currentColor" stroke-width="3"/>
+    <use href="#sensor" x="164" y="63"/>
+  </g>
+  <g class="tag" id="outlet">
+    <path d="M484 42h-42l-26 21" stroke="currentColor" stroke-width="2.5" fill="none"/>
+    <text x="438" y="33" fill="currentColor">배출구 S2</text>
+    <circle class="ring" cx="416" cy="63" r="26" fill="#c5f5df" stroke="currentColor" stroke-width="3"/>
+    <use href="#sensor" x="416" y="63"/>
+  </g>
+</svg>

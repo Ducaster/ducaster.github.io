@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">제조 장비 매뉴얼 챗봇의 문서 처리와 질의응답 구조</title>
+  <desc id="desc">PDF를 OCR로 읽어 본문과 그림을 분리하고 문서 정보와 벡터를 저장한다. FastAPI에서 답변 근거를 고르고 vLLM으로 답변을 생성한다. 인용 목록은 선택한 근거에서 만든다.</desc>
+  <defs>
+    <marker id="end" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#6686a6"/></marker>
+    <style>
+      text{text-anchor:middle;fill:#17324d;font:600 25px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+      .band{fill:white;text-anchor:start;font-size:23px}
+      .small{fill:#456179;font-size:21px;font-weight:400}
+      .icon{stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    </style>
+  </defs>
+  <rect width="800" height="440" fill="#fff"/>
+  <rect x="20" y="18" width="760" height="163" rx="13" fill="#edf5ff"/>
+  <rect x="20" y="18" width="760" height="43" rx="10" fill="#155483"/>
+  <text class="band" x="40" y="48">문서 등록</text>
+  <rect x="20" y="259" width="760" height="163" rx="13" fill="#e8f7f4"/>
+  <rect x="20" y="259" width="760" height="43" rx="10" fill="#076c65"/>
+  <text class="band" x="40" y="289">질문과 답변</text>
+  <g class="icon" color="#155483">
+    <path d="M111 78h19l9 9v22h-28zM130 78v10h9m-22 6h16m-16 7h12"/>
+    <path d="M378 87V76h11m22 0h11v11m0 12v11h-11m-22 0h-11V99m8-15h14m-14 8h9m-9 10 12-5 6 4 5-9 6 10Z"/>
+    <ellipse cx="665" cy="82" rx="19" ry="6"/>
+    <path d="M646 82v21a19 6 0 0 0 38 0V82m-38 10a19 6 0 0 0 38 0"/>
+  </g>
+  <text x="126" y="139">장비 매뉴얼</text><text x="126" y="166" class="small">PDF · 표 · 도면</text>
+  <text x="400" y="139">Qianfan-OCR</text><text x="400" y="166" class="small">본문과 그림 분리</text>
+  <text x="664" y="139">검색 데이터</text><text x="664" y="166" class="small">문서 정보 · 벡터</text>
+  <g fill="none" stroke="#6686a6" stroke-width="3" marker-end="url(#end)">
+    <path d="M219 121h75"/><path d="M501 121h64"/>
+    <path d="M219 364h75"/><path d="M501 364h64"/>
+    <path d="M665 181v39H400v39"/>
+  </g>
+  <rect x="422" y="198" width="334" height="43" rx="20" fill="#fff" stroke="#95acc1" stroke-width="2"/>
+  <text x="589" y="227" fill="#365a77" style="font-size:22px">PostgreSQL　+　Qdrant</text>
+  <g class="icon" color="#007369">
+    <path d="M108 318h36v25h-24l-10 8v-8h-2zM116 327h19m-19 8h11"/>
+    <circle cx="396" cy="331" r="14"/><path d="m406 341 11 11"/>
+    <path d="M647 318h29v32h-29zM654 326h14m-14 8h10"/>
+    <circle cx="677" cy="343" r="11" fill="#e8f7f4"/><path d="m672 343 4 4 7-9"/>
+  </g>
+  <text x="126" y="381">사용자 질문</text><text class="small" x="126" y="408">장비명 · 오류 코드</text>
+  <text x="400" y="381">FastAPI</text><text class="small" x="400" y="408">검색 · 근거 선택</text>
+  <text x="664" y="381">vLLM</text><text class="small" x="664" y="408">근거 기반 답변</text>
+</svg>

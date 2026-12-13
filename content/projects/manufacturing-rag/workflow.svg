@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">Dify 시험 워크플로우의 검색과 답변 검증</title>
+  <desc id="desc">질문을 분류한 다음 지식 검색, 조건 검색, 이미지 검색 결과를 모은다. 근거를 선택한 뒤 답변을 생성하고 출처를 확인한다.</desc>
+  <defs>
+    <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#cbd8e8"/></pattern>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6z" fill="#6995ce"/></marker>
+    <g id="node">
+      <rect y="5" width="215" height="86" rx="15" fill="#dce6f3"/>
+      <rect width="215" height="86" rx="15" fill="#fff" stroke="#b9cce3" stroke-width="2"/>
+    </g>
+    <style>
+      text{font:600 25px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif;fill:#142e4c}
+      .sub{font-size:21px;font-weight:400;fill:#506885}
+      .line{fill:none;stroke:#6995ce;stroke-width:3;marker-end:url(#arrow)}
+      .icon{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <path fill="#f1f5fc" d="M0 0h800v440H0z"/>
+  <path fill="url(#dots)" d="M0 58h800v382H0z"/>
+  <path fill="#fff" d="M0 0h800v58H0z"/>
+  <path stroke="#d3deec" d="M0 58h800"/>
+  <path d="M25 19h24l-8 9H31l-6 8Zm11 13h8l-8 9Z" fill="#2362ea"/>
+  <text x="62" y="38">Dify</text>
+  <text x="127" y="38" class="sub">/　매뉴얼 검색 시험 워크플로우</text>
+  <g class="line">
+    <path d="M211 247C252 247 218 124 265 124"/>
+    <path d="M211 247H265"/>
+    <path d="M211 247C252 247 218 370 265 370"/>
+    <path d="M482 124H551"/>
+    <path d="M482 247C524 247 500 124 551 124"/>
+    <path d="M482 370C540 370 497 124 551 124"/>
+    <path d="M661 169V202"/>
+    <path d="M661 292V325"/>
+  </g>
+  <g transform="translate(22 195)">
+    <rect width="190" height="106" y="4" rx="15" fill="#d8e5fa"/>
+    <rect width="190" height="106" rx="15" fill="white" stroke="#3576e6" stroke-width="3"/>
+    <rect x="15" y="17" width="33" height="33" rx="8" fill="#2866e0"/>
+    <path class="icon" d="M23 34h6q5 0 5-6h6m-11 6q5 0 5 6h6"/>
+    <text x="58" y="43">질문 분류</text><text x="16" y="81" class="sub">장비명 · 코드</text>
+    <circle cx="190" cy="52" r="5" fill="#2866e0"/>
+  </g>
+  <g transform="translate(268 81)">
+    <use href="#node"/>
+    <rect x="14" y="13" width="31" height="31" rx="8" fill="#21896e"/>
+    <path class="icon" d="M21 21h8v16h-8zM29 21h8v16h-8"/>
+    <text x="57" y="38">지식 검색</text><text x="16" y="69" class="sub">Dify 지식베이스</text>
+  </g>
+  <g transform="translate(268 204)">
+    <use href="#node"/>
+    <rect x="14" y="13" width="31" height="31" rx="8" fill="#3178d6"/>
+    <path class="icon" d="M21 22h17l-7 8v6l-4 2v-8Z"/>
+    <text x="57" y="38">조건 검색</text><text x="16" y="69" class="sub">메타데이터 필터</text>
+  </g>
+  <g transform="translate(268 327)">
+    <use href="#node"/>
+    <rect x="14" y="13" width="31" height="31" rx="8" fill="#7253cf"/>
+    <path class="icon" d="M20 21h19v15H20zM21 34l6-6 4 4 3-3 5 5"/>
+    <text x="57" y="38">이미지 검색</text><text x="16" y="69" class="sub">도면 · 부품 사진</text>
+  </g>
+  <g transform="translate(554 81)">
+    <use href="#node"/>
+    <rect x="14" y="13" width="31" height="31" rx="8" fill="#cb731c"/>
+    <path class="icon" d="M21 21l9 6 9-6m-9 6v10m-4-4 4 4 4-4"/>
+    <text x="57" y="38">근거 선택</text><text x="16" y="69" class="sub">통합 · 중복 제거</text>
+  </g>
+  <g transform="translate(554 204)">
+    <use href="#node"/>
+    <rect x="14" y="13" width="31" height="31" rx="8" fill="#3163dd"/>
+    <path class="icon" d="m29 19 3 7 7 2-7 3-3 7-3-7-6-3 6-2Z"/>
+    <text x="57" y="38">답변 생성</text><text x="16" y="69" class="sub">본문 · 도면 인용</text>
+  </g>
+  <g transform="translate(554 327)">
+    <use href="#node"/>
+    <rect x="14" y="13" width="31" height="31" rx="8" fill="#078677"/>
+    <path class="icon" d="m21 29 6 6 11-12"/>
+    <text x="57" y="38">답변 검증</text><text x="16" y="69" class="sub">출처 대조</text>
+  </g>
+</svg>

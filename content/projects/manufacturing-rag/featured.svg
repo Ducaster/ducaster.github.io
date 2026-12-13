@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-label="장비 매뉴얼 도면에서 센서를 찾는 돋보기">
+  <defs>
+    <pattern id="blueprint" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 14V0H14" fill="none" stroke="#a4deed" stroke-opacity=".18" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="1" fill="#9deadd" fill-opacity=".45"/>
+    </pattern>
+    <pattern id="belt" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="8.5" cy="8.5" r="5" stroke="#316790" stroke-width="2" fill="white"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="#0e304b"/>
+  <rect width="100%" height="100%" fill="url(#blueprint)"/>
+  <svg width="100%" height="100%" viewBox="0 0 540 324">
+  <g stroke="#82d6e8" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M56 98V66h32m360 0h36v32m0 128v32h-36m-360 0H56v-32"/>
+    <path d="M46 162h47m355 0h46M270 19v20m0 246v20" opacity=".55"/>
+  </g>
+  <rect x="118" y="66" width="269" height="207" rx="11" fill="#4f8aa2"/>
+  <rect x="127" y="57" width="269" height="207" rx="11" fill="#a9ccda"/>
+  <rect x="136" y="48" width="269" height="207" rx="11" fill="#f5fbff"/>
+  <path d="M156 76h104" stroke="#164e78" stroke-width="9" stroke-linecap="round"/>
+  <path d="M156 94h144m-144 132h82m11 0h40" stroke="#aac6da" stroke-width="6" stroke-linecap="round"/>
+  <g stroke="#2c648e" stroke-width="3.5" stroke-linejoin="round" fill="#c4e5fa">
+    <rect x="154" y="168" width="220" height="21" rx="10" fill="url(#belt)"/>
+    <path d="M193 204v-89h91v89Zm-22-15v16m-10 0h21m10 0h97"/>
+    <rect x="202" y="124" width="73" height="42" rx="2" fill="#fff"/>
+    <path d="M218 124h42v12h-42Zm-5 41v-16h20v16m7 0v-16h20v16M203 176h71v17h-71Zm36 0v17"/>
+  </g>
+  <path d="m389 175 59 60" stroke="#092b43" stroke-width="32" stroke-linecap="round"/>
+  <path d="m399 186 49 49" stroke="#68e4ca" stroke-width="21" stroke-linecap="round"/>
+  <circle cx="354" cy="139" r="68" fill="#125970" stroke="#0a314a" stroke-width="6"/>
+  <circle cx="354" cy="139" r="57" fill="#d5f8f1" stroke="#7af1ce" stroke-width="6"/>
+  <path d="M314 155h80m-65 10h51m-32-49V99m12 17V99" fill="none" stroke="#22627b" stroke-width="4" stroke-linecap="round"/>
+  <rect x="333" y="110" width="42" height="30" rx="6" fill="#076960"/>
+  <circle cx="354" cy="125" r="8" fill="#a0ffdc"/>
+  <path d="M354 140v17" stroke="#14b897" stroke-width="5" stroke-dasharray="5 3"/>
+  </svg>
+</svg>
