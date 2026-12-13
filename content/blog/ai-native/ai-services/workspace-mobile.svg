@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="552" viewBox="0 0 336 276" role="img" aria-labelledby="title desc">
+<title id="title">원격 작업공간을 쓰는 순서</title>
+<desc id="desc">사내 계정으로 로그인 · Coder가 개인 작업공간을 준비 → 개발 도구에서 AI 구독 연결 · 서버에 코드와 작업 파일 저장 → 개인 기기 연결 · 암호화된 중계 경로로 작업을 계속</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">원격 작업공간을 쓰는 순서</text>
+<rect x="4" y="50" width="328" height="61" rx="6" fill="#e8f2ff" stroke="none"/>
+<g transform="translate(16 68)">
+<path d="M12 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8M4 21v-1a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v1" fill="none" stroke="#144d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="74" text-anchor="start" font-size="16.8" fill="#144d95" font-weight="710">사내 계정으로 로그인</text>
+<text x="52" y="97" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">Coder가 개인 작업공간을 준비</text>
+<path d="M168 114v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="130" width="328" height="61" rx="6" fill="#f3effd" stroke="none"/>
+<g transform="translate(16 148)">
+<path d="M2 4h20v16H2zM6 9l3 3-3 3M12 15h5" fill="none" stroke="#634099" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="154" text-anchor="start" font-size="16.8" fill="#634099" font-weight="710">개발 도구에서 AI 구독 연결</text>
+<text x="52" y="177" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">서버에 코드와 작업 파일 저장</text>
+<path d="M168 194v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="210" width="328" height="61" rx="6" fill="#e2f4ee" stroke="none"/>
+<g transform="translate(16 228)">
+<path d="M6 18a4.5 4.5 0 0 1-1-9 7 7 0 0 1 13-1 5 5 0 0 1 0 10z" fill="none" stroke="#006552" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="234" text-anchor="start" font-size="16.8" fill="#006552" font-weight="710">개인 기기 연결</text>
+<text x="52" y="257" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">암호화된 중계 경로로 작업을 계속</text>
+</g>
+</svg>

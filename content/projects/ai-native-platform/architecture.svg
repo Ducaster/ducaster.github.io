@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="560" viewBox="0 0 660 280" role="img" aria-labelledby="title desc">
+<title id="title">사내 인프라의 논리 구조</title>
+<desc id="desc">네 K3s 클러스터 중 Platform은 공용 서비스를 맡는다. 앱은 Worker에서 검사하고 Development에서 검증한다. 소유자가 공개를 요청한 버전이 Production으로 넘어간다. GitLab, RustFS, NAS와 관측 서버는 클러스터 밖의 사내 서비스다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<defs>
+<linearGradient id="g-admin" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#63379a"/><stop offset="1" stop-color="#a16aca"/></linearGradient>
+<linearGradient id="g-compute" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#c95b00"/><stop offset="1" stop-color="#f49723"/></linearGradient>
+<linearGradient id="g-dev" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#354b93"/><stop offset="1" stop-color="#647cce"/></linearGradient>
+<linearGradient id="g-neutral" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#374452"/><stop offset="1" stop-color="#617382"/></linearGradient>
+<linearGradient id="g-storage" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#386524"/><stop offset="1" stop-color="#689943"/></linearGradient>
+</defs>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<rect x="2" y="2" width="656" height="275" fill="#fff" stroke="#374452" stroke-width="1.4" />
+<g transform="translate(2 2)"><rect width="22" height="22" fill="url(#g-neutral)"/><g transform="translate(2.75 2.75) scale(0.515625)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="9"/><rect x="4" y="18" width="24" height="9"/><path d="M8 9.5h2m4 0h10M8 22.5h2m4 0h10"/></g></g>
+<text x="31" y="19" text-anchor="start" fill="#374452" font-size="15" font-weight="700">사내 인프라</text>
+<rect x="14" y="36" width="407" height="227" fill="#fff" stroke="#c95b00" stroke-width="1.4" />
+<g transform="translate(14 36)"><rect width="22" height="22" fill="url(#g-compute)"/><g transform="translate(2.75 2.75) scale(0.515625)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="3" width="8" height="7"/><rect x="3" y="22" width="8" height="7"/><rect x="21" y="22" width="8" height="7"/><path d="M16 10v6H7v6m9-6h9v6"/></g></g>
+<text x="43" y="53" text-anchor="start" fill="#c95b00" font-size="15" font-weight="700">K3s 클러스터 · Proxmox VE 가상 서버</text>
+<rect x="433" y="36" width="213" height="227" fill="#fff" stroke="#374452" stroke-width="1.4" />
+<g transform="translate(433 36)"><rect width="22" height="22" fill="url(#g-neutral)"/><g transform="translate(2.75 2.75) scale(0.515625)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="9"/><rect x="4" y="18" width="24" height="9"/><path d="M8 9.5h2m4 0h10M8 22.5h2m4 0h10"/></g></g>
+<text x="462" y="53" text-anchor="start" fill="#374452" font-size="15" font-weight="700">클러스터 밖 사내 서비스</text>
+<g transform="translate(30 72)"><rect width="38" height="38" fill="url(#g-admin)"/><g transform="translate(4.75 4.75) scale(0.890625)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="19"/><path d="M3 10h26M12 29h8m-4-5v5M7 14l4 3-4 3m7 0h6"/></g></g>
+<text x="80" y="88" text-anchor="start" fill="#232f3e" font-size="18" font-weight="700">Platform · 공용 서비스</text>
+<text x="80" y="108" text-anchor="start" fill="#232f3e" font-size="15" font-weight="400">계정·권한 확인, 공용 서비스와 배포 관리</text>
+<path d="M26 126h382" stroke="#c5cdd2" stroke-dasharray="4 4"/>
+<g transform="translate(58 153)"><rect width="44" height="44" fill="url(#g-compute)"/><g transform="translate(5.5 5.5) scale(1.03125)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 7 10 5.5v10L16 28 6 22.5v-10zM6 12.5 16 18l10-5.5M16 18v10M16 2v2M3 5l3 3m23-3-3 3"/></g></g>
+<text x="80" y="223" text-anchor="middle" fill="#232f3e" font-size="17" font-weight="700">Worker</text>
+<text x="80" y="245" text-anchor="middle" fill="#495663" font-size="15" font-weight="400">코드 검사·빌드</text>
+<g transform="translate(195 153)"><rect width="44" height="44" fill="url(#g-compute)"/><g transform="translate(5.5 5.5) scale(1.03125)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="21"/><path d="M3 11h26M7 8h2m2 0h2m-4 10 4 4 9-8"/></g></g>
+<text x="217" y="223" text-anchor="middle" fill="#232f3e" font-size="17" font-weight="700">Development</text>
+<text x="217" y="245" text-anchor="middle" fill="#495663" font-size="15" font-weight="400">개발 버전 검증</text>
+<g transform="translate(332 153)"><rect width="44" height="44" fill="url(#g-compute)"/><g transform="translate(5.5 5.5) scale(1.03125)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="26" height="20"/><path d="M3 10h26M8 15h5v5H8zm9 0h7m-7 4h5M16 24v5m-6 0h12"/></g></g>
+<text x="354" y="223" text-anchor="middle" fill="#232f3e" font-size="17" font-weight="700">Production</text>
+<text x="354" y="245" text-anchor="middle" fill="#495663" font-size="15" font-weight="400">공개 버전 운영</text>
+<polyline points="106,175 191,175" fill="none" stroke="#526471" stroke-width="1.65" />
+<path d="M191 175L184 178L184 172z" fill="#526471"/>
+<text x="148.5" y="162" text-anchor="middle" fill="#495663" font-size="14" font-weight="400">검사 통과</text>
+<polyline points="243,175 328,175" fill="none" stroke="#526471" stroke-width="1.65" />
+<path d="M328 175L321 178L321 172z" fill="#526471"/>
+<text x="285.5" y="162" text-anchor="middle" fill="#495663" font-size="14" font-weight="400">공개 요청</text>
+<g transform="translate(444 67)"><rect width="34" height="34" fill="url(#g-dev)"/><g transform="translate(4.25 4.25) scale(0.796875)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6" r="3"/><circle cx="8" cy="25" r="3"/><circle cx="25" cy="8" r="3"/><path d="M8 9v13m17-11c0 8-10 4-17 11"/></g></g>
+<text x="487" y="81" text-anchor="start" fill="#232f3e" font-size="16" font-weight="700">GitLab</text>
+<text x="487" y="100" text-anchor="start" fill="#495663" font-size="14" font-weight="400">코드·이미지 저장</text>
+<g transform="translate(444 115)"><rect width="34" height="34" fill="url(#g-storage)"/><g transform="translate(4.25 4.25) scale(0.796875)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 4 7 4-7 4-7-4zM4 8v8l7 4 7-4V8m-7 4v8m11-6 6 3.5-6 3.5-6-3.5m0 0v7l6 3.5 6-3.5v-7m-6 3.5v7"/></g></g>
+<text x="487" y="129" text-anchor="start" fill="#232f3e" font-size="16" font-weight="700">RustFS</text>
+<text x="487" y="148" text-anchor="start" fill="#495663" font-size="14" font-weight="400">파일·백업용 객체 저장</text>
+<g transform="translate(444 163)"><rect width="34" height="34" fill="url(#g-storage)"/><g transform="translate(4.25 4.25) scale(0.796875)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h20l3 8v8H3v-8zM3 16h26M8 20h9m5 0h3"/></g></g>
+<text x="487" y="177" text-anchor="start" fill="#232f3e" font-size="16" font-weight="700">NAS</text>
+<text x="487" y="196" text-anchor="start" fill="#495663" font-size="14" font-weight="400">선별한 데이터의 2차 사본</text>
+<g transform="translate(444 211)"><rect width="34" height="34" fill="url(#g-admin)"/><g transform="translate(4.25 4.25) scale(0.796875)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v23h25M8 20l6-7 5 3 8-10"/><path d="M22 6h5v5"/></g></g>
+<text x="487" y="225" text-anchor="start" fill="#232f3e" font-size="16" font-weight="700">관측 서버</text>
+<text x="487" y="244" text-anchor="start" fill="#495663" font-size="14" font-weight="400">지표·로그·경보</text>
+</g>
+</svg>

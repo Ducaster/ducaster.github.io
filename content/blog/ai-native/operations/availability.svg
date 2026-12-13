@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="420" viewBox="0 0 660 210" role="img" aria-labelledby="title desc">
+<title id="title">노드 장애 때 서비스가 이어지는 조건</title>
+<desc id="desc">다른 노드의 준비된 복제본은 요청을 이어받을 수 있다. 재배치 가능한 단일 앱은 기동 동안 중단된다. 로컬 볼륨에 의존하는 서비스는 노드 복귀나 데이터 복구를 기다린다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<rect x="160" y="3" width="340" height="56" rx="5" fill="#19394e" stroke="#19394e" stroke-width="1.4"/><text x="330.0" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">물리 서버 한 대가 멈추면</text><text x="330.0" y="51" text-anchor="middle" font-size="15" font-weight="400" fill="#ddeaf0">앱의 복제본과 데이터의 위치를 확인한다.</text>
+<path d="M330 59V76 M108 94V76H552V94 M330 76V94" fill="none" stroke="#708b96" stroke-width="1.8"/>
+<path d="M104 89l4 5 4-5" fill="none" stroke="#708b96" stroke-width="1.8"/>
+<path d="M326 89l4 5 4-5" fill="none" stroke="#708b96" stroke-width="1.8"/>
+<path d="M548 89l4 5 4-5" fill="none" stroke="#708b96" stroke-width="1.8"/>
+<rect x="4" y="97" width="209" height="104" rx="5" fill="#eaf4f2" stroke="#79a4a0" stroke-width="1.4"/>
+<text x="16" y="122" text-anchor="start" font-size="18" font-weight="700" fill="#266568">계속 응답 가능</text>
+<text x="16" y="146" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">다른 노드의 복제본이</text>
+<text x="16" y="168" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">준비됐고 데이터 연결도</text>
+<text x="16" y="190" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">정상일 때</text>
+<rect x="226" y="97" width="208" height="104" rx="5" fill="#f2f6f8" stroke="#a7bcc5" stroke-width="1.4"/>
+<text x="238" y="122" text-anchor="start" font-size="18" font-weight="700" fill="#19394e">재기동을 기다림</text>
+<text x="238" y="146" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">단일 앱을 옮길 노드와</text>
+<text x="238" y="168" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">저장소가 있으면 재배치.</text>
+<text x="238" y="190" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">기동 중에는 일시 중단</text>
+<rect x="447" y="97" width="209" height="104" rx="5" fill="#f9f1eb" stroke="#ba927c" stroke-width="1.4"/>
+<text x="459" y="122" text-anchor="start" font-size="18" font-weight="700" fill="#80523c">원본·백업 복구 필요</text>
+<text x="459" y="146" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">해당 노드의 저장 장치에</text>
+<text x="459" y="168" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">묶여 있으면 노드 복귀나</text>
+<text x="459" y="190" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">백업 복원까지 중단</text>
+</g>
+</svg>

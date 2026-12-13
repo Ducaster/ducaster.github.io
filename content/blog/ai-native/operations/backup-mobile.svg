@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="750" viewBox="0 0 336 375" role="img" aria-labelledby="title desc">
+<title id="title">백업 보관과 복구 범위</title>
+<desc id="desc">1차 백업 중 운영 데이터와 선별한 파일을 NAS에 암호화해 복사한다.</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">백업이 보관되는 경로</text>
+<rect x="4" y="52" width="328" height="61" rx="6" fill="#e8f2ff" stroke="none"/>
+<g transform="translate(16 70)">
+<path d="M3 6C3 1 21 1 21 6S3 11 3 6V18C3 23 21 23 21 18V6M3 12C3 17 21 17 21 12" fill="none" stroke="#144d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="76" text-anchor="start" font-size="16.8" fill="#144d95" font-weight="710">서비스별 백업</text>
+<text x="52" y="99" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">DB와 변경 기록 · 코드와 설정</text>
+<path d="M168 116v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="132" width="328" height="61" rx="6" fill="#f3effd" stroke="none"/>
+<g transform="translate(16 150)">
+<path d="M12 2L22 7V17L12 22L2 17V7Z M2 7L12 12L22 7M12 12V22M7 4.5L17 9.5" fill="none" stroke="#634099" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="156" text-anchor="start" font-size="16.8" fill="#634099" font-weight="710">객체 저장소에 1차 보관</text>
+<text x="52" y="179" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">원본 파일과 서비스별 백업</text>
+<path d="M168 196v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="212" width="328" height="61" rx="6" fill="#e2f4ee" stroke="none"/>
+<g transform="translate(16 230)">
+<path d="M4 10h16v11H4zM8 10V7a4 4 0 0 1 8 0v3M12 14v3" fill="none" stroke="#006552" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="236" text-anchor="start" font-size="16.8" fill="#006552" font-weight="710">NAS에 암호화 사본 보관</text>
+<text x="52" y="259" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">운영 DB · 프로젝트 파일 · 이미지</text>
+<rect x="4" y="286" width="328" height="83" rx="6" fill="#fff3dd" stroke="none"/>
+<text x="17" y="311" text-anchor="start" font-size="16" fill="#8b4805" font-weight="700">복원할 때</text>
+<text x="17" y="336" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">DB는 변경 기록으로 복구 시점을 맞춘다.</text>
+<text x="17" y="357" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">NAS는 복사해 둔 데이터만 복원한다.</text>
+</g>
+</svg>

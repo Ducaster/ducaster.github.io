@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="366" viewBox="0 0 660 183" role="img" aria-labelledby="title desc">
+<title id="title">플랫폼을 구성하는 네 클러스터</title>
+<desc id="desc">Platform은 공용 서비스, Worker는 빌드와 작업공간, Development는 개발 배포, Production은 운영 배포를 맡는다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<rect x="4" y="3" width="316" height="78" rx="5" fill="#f2f6f8" stroke="#a7bcc5" stroke-width="1.4"/>
+<text x="16" y="28" text-anchor="start" font-size="18" font-weight="700" fill="#19394e">Platform · 공용 서비스</text>
+<text x="16" y="52" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">로그인, 권한 판단, 배포 관리</text>
+<rect x="340" y="3" width="316" height="78" rx="5" fill="#f2f6f8" stroke="#a7bcc5" stroke-width="1.4"/>
+<text x="352" y="28" text-anchor="start" font-size="18" font-weight="700" fill="#19394e">Worker · 작업 실행</text>
+<text x="352" y="52" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">코드 빌드와 검사, AI 개발 작업공간</text>
+<rect x="4" y="98" width="316" height="78" rx="5" fill="#edf4f5" stroke="#a7bcc5" stroke-width="1.4"/>
+<text x="16" y="123" text-anchor="start" font-size="18" font-weight="700" fill="#19394e">Development · 개발 환경</text>
+<text x="16" y="147" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">개발자가 새 버전의 기능을 확인한다.</text>
+<rect x="340" y="98" width="316" height="78" rx="5" fill="#edf4f5" stroke="#a7bcc5" stroke-width="1.4"/>
+<text x="352" y="123" text-anchor="start" font-size="18" font-weight="700" fill="#19394e">Production · 운영 환경</text>
+<text x="352" y="147" text-anchor="start" font-size="15" font-weight="400" fill="#38596a">공개 요청을 거친 버전을 서비스한다.</text>
+</g>
+</svg>

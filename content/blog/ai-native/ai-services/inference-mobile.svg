@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="552" viewBox="0 0 336 276" role="img" aria-labelledby="title desc">
+<title id="title">프로젝트의 사내 모델 사용</title>
+<desc id="desc">운영자가 프로젝트 승인 · 개발과 운영에 별도 접근 키 발급 → 앱이 모델 기능 요청 · 게이트웨이가 매번 사용 권한 확인 → 승인된 요청 처리 · 음성 인식 · 문서 검색 · 요약</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">프로젝트의 사내 모델 사용</text>
+<rect x="4" y="50" width="328" height="61" rx="6" fill="#e8f2ff" stroke="none"/>
+<g transform="translate(16 68)">
+<path d="M11 13a5 5 0 1 1 2-2h9v4h-4v3h-4v-5zM6.5 9h.1" fill="none" stroke="#144d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="74" text-anchor="start" font-size="16.8" fill="#144d95" font-weight="710">운영자가 프로젝트 승인</text>
+<text x="52" y="97" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">개발과 운영에 별도 접근 키 발급</text>
+<path d="M168 114v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="130" width="328" height="61" rx="6" fill="#f3effd" stroke="none"/>
+<g transform="translate(16 148)">
+<path d="M9 6l-6 6 6 6M15 6l6 6-6 6M14 3l-4 18" fill="none" stroke="#634099" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="154" text-anchor="start" font-size="16.8" fill="#634099" font-weight="710">앱이 모델 기능 요청</text>
+<text x="52" y="177" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">게이트웨이가 매번 사용 권한 확인</text>
+<path d="M168 194v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="210" width="328" height="61" rx="6" fill="#e2f4ee" stroke="none"/>
+<g transform="translate(16 228)">
+<path d="M3 10v4M7 6v12M12 2v20M17 6v12M21 9v6" fill="none" stroke="#006552" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="234" text-anchor="start" font-size="16.8" fill="#006552" font-weight="710">승인된 요청 처리</text>
+<text x="52" y="257" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">음성 인식 · 문서 검색 · 요약</text>
+</g>
+</svg>

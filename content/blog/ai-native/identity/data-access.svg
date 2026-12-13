@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="334" viewBox="0 0 660 167" role="img" aria-labelledby="title desc">
+<title id="title">다른 팀의 데이터 열람 요청과 결과</title>
+<desc id="desc">개발자가 다른 팀의 업무 현황을 집계하려고 요청하고 플랫폼 운영자가 처리 상태 열만 승인한다. 키트를 통한 조회에서 처리 상태만 제공되고 이름과 연락처는 제외된다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<defs>
+<linearGradient id="g-data" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#225b9d"/><stop offset="1" stop-color="#4d91ce"/></linearGradient>
+<linearGradient id="g-neutral" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#374452"/><stop offset="1" stop-color="#617382"/></linearGradient>
+<linearGradient id="g-security" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9b2341"/><stop offset="1" stop-color="#d45268"/></linearGradient>
+</defs>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<rect x="4" y="2" width="651" height="158" fill="#fff" stroke="#9b2341" stroke-width="1.4" />
+<g transform="translate(4 2)"><rect width="22" height="22" fill="url(#g-security)"/><g transform="translate(2.75 2.75) scale(0.515625)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 10 4v8c0 7-6 11-10 14C10 26 5 22 5 15V7z"/><path d="m10 15 4 4 7-8"/></g></g>
+<text x="33" y="19" text-anchor="start" fill="#9b2341" font-size="15" font-weight="700">프로젝트 데이터 열람 · 개발 키트</text>
+<g transform="translate(67 39)"><rect width="48" height="48" fill="url(#g-neutral)"/><g transform="translate(6 6) scale(1.125)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="9" r="5"/><path d="M5 28v-4a11 8 0 0 1 22 0v4z"/></g></g>
+<g transform="translate(298 39)"><rect width="48" height="48" fill="url(#g-security)"/><g transform="translate(6 6) scale(1.125)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 10 4v8c0 7-6 11-10 14C10 26 5 22 5 15V7z"/><path d="m10 15 4 4 7-8"/></g></g>
+<g transform="translate(541 39)"><rect width="48" height="48" fill="url(#g-data)"/><g transform="translate(6 6) scale(1.125)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22"/><path d="M3 11h26M12 11v16M3 19h26"/></g></g>
+<polyline points="121,62 293,62" fill="none" stroke="#526471" stroke-width="1.65" />
+<path d="M293 62L286 65L286 59z" fill="#526471"/>
+<text x="207" y="52" text-anchor="middle" fill="#495663" font-size="15" font-weight="400">목적·열람 항목 지정</text>
+<polyline points="352,62 536,62" fill="none" stroke="#526471" stroke-width="1.65" />
+<path d="M536 62L529 65L529 59z" fill="#526471"/>
+<text x="444" y="52" text-anchor="middle" fill="#495663" font-size="15" font-weight="400">승인한 열만 조회</text>
+<circle cx="48" cy="103" r="10" fill="#232f3e"/>
+<text x="48" y="107" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1</text>
+<circle cx="277" cy="103" r="10" fill="#232f3e"/>
+<text x="277" y="107" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">2</text>
+<circle cx="521" cy="103" r="10" fill="#232f3e"/>
+<text x="521" y="107" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">3</text>
+<text x="64" y="109" text-anchor="start" fill="#232f3e" font-size="17" font-weight="700">다른 팀 개발자</text>
+<text x="293" y="109" text-anchor="start" fill="#232f3e" font-size="17" font-weight="700">플랫폼 운영자</text>
+<text x="537" y="109" text-anchor="start" fill="#232f3e" font-size="17" font-weight="700">조회 결과</text>
+<text x="91" y="137" text-anchor="middle" fill="#495663" font-size="15" font-weight="400">업무 현황 집계 요청</text>
+<text x="322" y="137" text-anchor="middle" fill="#495663" font-size="15" font-weight="400">‘처리 상태’ 열만 승인</text>
+<text x="565" y="132" text-anchor="middle" fill="#285b31" font-size="15" font-weight="700">제공  ·  처리 상태</text>
+<text x="565" y="153" text-anchor="middle" fill="#495663" font-size="14" font-weight="400">제외  ·  이름·연락처</text>
+</g>
+</svg>

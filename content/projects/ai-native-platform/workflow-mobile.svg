@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="712" viewBox="0 0 336 356" role="img" aria-labelledby="title desc">
+<title id="title">개발자 요청에서 운영 주소까지</title>
+<desc id="desc">개발 키트에서 프로젝트 생성 · 사내 계정으로 권한 확인 → Git에 코드를 올리면 자동 검사 · 테스트와 이미지 검사 진행 → 개발 주소에서 기능 시험 · 소유자와 협업자만 접속 → 공개 요청 후 운영에 배포 · 검증한 이미지로 실제 주소 확인</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">개발자 요청에서 운영 주소까지</text>
+<rect x="4" y="50" width="328" height="61" rx="6" fill="#e8f2ff" stroke="none"/>
+<g transform="translate(16 68)">
+<path d="M2 4h20v16H2zM6 9l3 3-3 3M12 15h5" fill="none" stroke="#144d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="74" text-anchor="start" font-size="16.8" fill="#144d95" font-weight="710">개발 키트에서 프로젝트 생성</text>
+<text x="52" y="97" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">사내 계정으로 권한 확인</text>
+<path d="M168 114v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="130" width="328" height="61" rx="6" fill="#f3effd" stroke="none"/>
+<g transform="translate(16 148)">
+<path d="M5 7v10M3 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M3 19a2 2 0 1 0 4 0 2 2 0 1 0-4 0M17 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M19 7v2c0 7-14 0-14 8" fill="none" stroke="#634099" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="154" text-anchor="start" font-size="16.8" fill="#634099" font-weight="710">Git에 코드를 올리면 자동 검사</text>
+<text x="52" y="177" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">테스트와 이미지 검사 진행</text>
+<path d="M168 194v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="210" width="328" height="61" rx="6" fill="#fff3dd" stroke="none"/>
+<g transform="translate(16 228)">
+<path d="M3 3h18v18H3zM3 8h18M7 13h10M7 17h6" fill="none" stroke="#8b4805" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="234" text-anchor="start" font-size="16.8" fill="#8b4805" font-weight="710">개발 주소에서 기능 시험</text>
+<text x="52" y="257" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">소유자와 협업자만 접속</text>
+<path d="M168 274v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="290" width="328" height="61" rx="6" fill="#e2f4ee" stroke="none"/>
+<g transform="translate(16 308)">
+<path d="M3 12l6 6 12-12" fill="none" stroke="#006552" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="314" text-anchor="start" font-size="16.8" fill="#006552" font-weight="710">공개 요청 후 운영에 배포</text>
+<text x="52" y="337" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">검증한 이미지로 실제 주소 확인</text>
+</g>
+</svg>

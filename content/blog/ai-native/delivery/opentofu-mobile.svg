@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="558" viewBox="0 0 336 279" role="img" aria-labelledby="title desc">
+<title id="title">주소 관리는 같은 모듈로</title>
+<desc id="desc">공용 서비스 · 운영자가 변경 계획을 검토. 개발 프로젝트 · 개발용 주소와 접근 정책 관리. 운영 프로젝트 · 기존 주소와 충돌 여부 확인</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">주소 관리는 같은 모듈로</text>
+<rect x="4" y="50" width="328" height="61" rx="6" fill="#edf3f7" stroke="none"/>
+<g transform="translate(16 68)">
+<path d="M9 6l-6 6 6 6M15 6l6 6-6 6M14 3l-4 18" fill="none" stroke="#18344a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="74" text-anchor="start" font-size="16.8" fill="#18344a" font-weight="710">공용 서비스</text>
+<text x="52" y="97" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">운영자가 변경 계획을 검토</text>
+<rect x="4" y="119" width="328" height="61" rx="6" fill="#fff3dd" stroke="none"/>
+<g transform="translate(16 137)">
+<path d="M2 4h20v16H2zM6 9l3 3-3 3M12 15h5" fill="none" stroke="#8b4805" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="143" text-anchor="start" font-size="16.8" fill="#8b4805" font-weight="710">개발 프로젝트</text>
+<text x="52" y="166" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">개발용 주소와 접근 정책 관리</text>
+<rect x="4" y="188" width="328" height="61" rx="6" fill="#e2f4ee" stroke="none"/>
+<g transform="translate(16 206)">
+<path d="M3 3h18v18H3zM3 8h18M7 13h10M7 17h6" fill="none" stroke="#006552" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="212" text-anchor="start" font-size="16.8" fill="#006552" font-weight="710">운영 프로젝트</text>
+<text x="52" y="235" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">기존 주소와 충돌 여부 확인</text>
+<text x="168" y="271" text-anchor="middle" font-size="15" fill="#415973" font-weight="600">적용 결과는 환경별로 나눠 보관한다.</text>
+</g>
+</svg>

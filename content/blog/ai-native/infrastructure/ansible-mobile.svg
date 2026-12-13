@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="552" viewBox="0 0 336 276" role="img" aria-labelledby="title desc">
+<title id="title">서버 구성을 다시 적용하는 순서</title>
+<desc id="desc">작업 대상 확인 · 서버와 가상 머신 목록에서 선택 → Ansible 실행 · 공통 설정과 서비스별 설정 반영 → 반영 확인 · 대상 서버에서 서비스 상태 확인</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">서버 구성을 다시 적용하는 순서</text>
+<rect x="4" y="50" width="328" height="61" rx="6" fill="#e8f2ff" stroke="none"/>
+<g transform="translate(16 68)">
+<path d="M2 4h20v6H2zM2 14h20v6H2zM6 7h2M6 17h2" fill="none" stroke="#144d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="74" text-anchor="start" font-size="16.8" fill="#144d95" font-weight="710">작업 대상 확인</text>
+<text x="52" y="97" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">서버와 가상 머신 목록에서 선택</text>
+<path d="M168 114v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="130" width="328" height="61" rx="6" fill="#f3effd" stroke="none"/>
+<g transform="translate(16 148)">
+<path d="M9 6l-6 6 6 6M15 6l6 6-6 6M14 3l-4 18" fill="none" stroke="#634099" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="154" text-anchor="start" font-size="16.8" fill="#634099" font-weight="710">Ansible 실행</text>
+<text x="52" y="177" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">공통 설정과 서비스별 설정 반영</text>
+<path d="M168 194v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="210" width="328" height="61" rx="6" fill="#e2f4ee" stroke="none"/>
+<g transform="translate(16 228)">
+<path d="M3 12l6 6 12-12" fill="none" stroke="#006552" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="234" text-anchor="start" font-size="16.8" fill="#006552" font-weight="710">반영 확인</text>
+<text x="52" y="257" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">대상 서버에서 서비스 상태 확인</text>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="552" viewBox="0 0 336 276" role="img" aria-labelledby="title desc">
+<title id="title">다른 팀에 처리 상태만 공유하는 예</title>
+<desc id="desc">개발자 요청 · 업무 처리 건수를 집계하려고 한다. → 운영자 승인 · 조회할 표와 처리 상태 열을 지정한다. → 조회 결과 · 처리 상태는 보이고 연락처는 숨긴다.</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">다른 팀에 처리 상태만 공유하는 예</text>
+<rect x="4" y="50" width="328" height="61" rx="6" fill="#e8f2ff" stroke="none"/>
+<g transform="translate(16 68)">
+<path d="M12 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8M4 21v-1a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v1" fill="none" stroke="#144d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="74" text-anchor="start" font-size="16.8" fill="#144d95" font-weight="710">개발자 요청</text>
+<text x="52" y="97" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">업무 처리 건수를 집계하려고 한다.</text>
+<path d="M168 114v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="130" width="328" height="61" rx="6" fill="#f3effd" stroke="none"/>
+<g transform="translate(16 148)">
+<path d="M11 13a5 5 0 1 1 2-2h9v4h-4v3h-4v-5zM6.5 9h.1" fill="none" stroke="#634099" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="154" text-anchor="start" font-size="16.8" fill="#634099" font-weight="710">운영자 승인</text>
+<text x="52" y="177" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">조회할 표와 처리 상태 열을 지정한다.</text>
+<path d="M168 194v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="210" width="328" height="61" rx="6" fill="#e2f4ee" stroke="none"/>
+<g transform="translate(16 228)">
+<path d="M3 6C3 1 21 1 21 6S3 11 3 6V18C3 23 21 23 21 18V6M3 12C3 17 21 17 21 12" fill="none" stroke="#006552" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="234" text-anchor="start" font-size="16.8" fill="#006552" font-weight="710">조회 결과</text>
+<text x="52" y="257" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">처리 상태는 보이고 연락처는 숨긴다.</text>
+</g>
+</svg>

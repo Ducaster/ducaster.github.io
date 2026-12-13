@@ -1,0 +1,31 @@
+{{- $diagram := .Page.Resources.Get (.Get "src") -}}
+{{- $name := path.BaseName $diagram.Name -}}
+{{- $mobile := .Page.Resources.Get (printf "%s-mobile.svg" $name) -}}
+{{- $preview := .Page.Resources.Get (printf "%s-summary.png" $name) | default $diagram -}}
+{{- $caption := .Get "caption" -}}
+{{- $label := cond (eq $preview.Name $diagram.Name) "크게 보기" "상세도 보기" -}}
+{{- /* SVG resources expose their aspect ratio through the authored viewBox. */ -}}
+{{- $dimensions := newScratch -}}
+{{- range slice $mobile $preview -}}
+  {{- if eq .MediaType.SubType "svg" -}}
+    {{- $box := index (findRESubmatch `viewBox="0 0 ([0-9]+) ([0-9]+)"` .Content 1) 0 -}}
+    {{- $dimensions.Set .Name (dict "width" (index $box 1) "height" (index $box 2)) -}}
+  {{- else -}}
+    {{- $dimensions.Set .Name (dict "width" .Width "height" .Height) -}}
+  {{- end -}}
+{{- end -}}
+<figure>
+  <a href="{{ $diagram.RelPermalink }}" class="block" target="_blank" rel="noopener" aria-label="{{ .Get "alt" }} · {{ $label }} (새 탭)">
+    <picture>
+      <source media="(max-width: 639px)" srcset="{{ $mobile.RelPermalink }}"
+        {{ with $dimensions.Get $mobile.Name }}width="{{ .width }}" height="{{ .height }}"{{ end }}>
+      <img src="{{ $preview.RelPermalink }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async"
+        {{ with $dimensions.Get $preview.Name }}width="{{ .width }}" height="{{ .height }}"{{ end }}
+        class="nozoom rounded-md" style="width:100%;height:auto;margin:0">
+    </picture>
+  </a>
+  <figcaption style="word-break:keep-all;line-height:1.6">
+    <strong>그림 {{ add .Ordinal 1 }}</strong> · {{ $caption }}
+    <a href="{{ $diagram.RelPermalink }}" target="_blank" rel="noopener" style="white-space:nowrap">{{ $label }} ↗</a>
+  </figcaption>
+</figure>

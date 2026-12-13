@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="508" viewBox="0 0 336 254" role="img" aria-labelledby="title desc">
+<title id="title">개발 플랫폼과 외부 서비스</title>
+<desc id="desc">사용자 · 개발자 · 운영자 · 앱 이용자. 사내에서 운영 · 코드 · 빌드 · 업무 앱 · 사내 모델. 외부 연동 · 개인 AI 구독 · 메신저 · 외부 감시</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">개발 플랫폼과 외부 서비스</text>
+<rect x="4" y="50" width="328" height="61" rx="6" fill="#e8f2ff" stroke="none"/>
+<g transform="translate(16 68)">
+<path d="M12 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8M4 21v-1a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v1" fill="none" stroke="#144d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="74" text-anchor="start" font-size="16.8" fill="#144d95" font-weight="710">사용자</text>
+<text x="52" y="97" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">개발자 · 운영자 · 앱 이용자</text>
+<rect x="4" y="119" width="328" height="61" rx="6" fill="#e2f4ee" stroke="none"/>
+<g transform="translate(16 137)">
+<path d="M2 4h20v6H2zM2 14h20v6H2zM6 7h2M6 17h2" fill="none" stroke="#006552" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="143" text-anchor="start" font-size="16.8" fill="#006552" font-weight="710">사내에서 운영</text>
+<text x="52" y="166" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">코드 · 빌드 · 업무 앱 · 사내 모델</text>
+<rect x="4" y="188" width="328" height="61" rx="6" fill="#f3effd" stroke="none"/>
+<g transform="translate(16 206)">
+<path d="M6 18a4.5 4.5 0 0 1-1-9 7 7 0 0 1 13-1 5 5 0 0 1 0 10z" fill="none" stroke="#634099" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="212" text-anchor="start" font-size="16.8" fill="#634099" font-weight="710">외부 연동</text>
+<text x="52" y="235" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">개인 AI 구독 · 메신저 · 외부 감시</text>
+</g>
+</svg>

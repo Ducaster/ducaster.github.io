@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="482" viewBox="0 0 660 241" role="img" aria-labelledby="title desc">
+<title id="title">Go 제어면 실행 파일의 역할</title>
+<desc id="desc">Go로 만든 실행 프로그램을 프로젝트 관리, 배포와 운영, AI와 협업으로 나눴다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<text x="4" y="19" font-size="17" font-weight="700" fill="#254554">Go로 만든 프로젝트 관리와 운영 도구</text>
+<rect x="2" y="28" width="656" height="68" rx="5" fill="#eaf1f5" stroke="#93abb6"/>
+<text x="14" y="58" font-size="17" font-weight="700" fill="#19394e">프로젝트·데이터</text>
+<text x="153" y="54" font-size="16" font-weight="400" fill="#254554">프로젝트 관리  ·  파일 접근 도구</text>
+<text x="153" y="80" font-size="16" font-weight="400" fill="#254554">데이터베이스 조회  ·  GitLab 저장소 생성</text>
+<rect x="2" y="99" width="656" height="68" rx="5" fill="#e8f3f0" stroke="#93abb6"/>
+<text x="14" y="129" font-size="17" font-weight="700" fill="#19394e">배포·운영</text>
+<text x="153" y="125" font-size="16" font-weight="400" fill="#254554">배포 컨트롤러  ·  계정 관리 콘솔</text>
+<text x="153" y="151" font-size="16" font-weight="400" fill="#254554">정기 작업  ·  관리 대시보드</text>
+<rect x="2" y="170" width="656" height="68" rx="5" fill="#f2f5f6" stroke="#93abb6"/>
+<text x="14" y="200" font-size="17" font-weight="700" fill="#19394e">AI·협업</text>
+<text x="153" y="196" font-size="16" font-weight="400" fill="#254554">모델 게이트웨이  ·  개인 비서 중계</text>
+<text x="153" y="222" font-size="16" font-weight="400" fill="#254554">프로젝트 알림  ·  화상회의 연동</text>
+</g>
+</svg>

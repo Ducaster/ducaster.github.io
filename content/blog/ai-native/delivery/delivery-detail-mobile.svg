@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="610" viewBox="0 0 336 305" role="img" aria-labelledby="title desc">
+<title id="title">코드와 배포 설정이 바뀌는 순서</title>
+<desc id="desc">1. 코드 검사와 빌드 GitLab → 검사 → 이미지. 2. 개발 환경에서 확인 개발 설정 → Flux → 시험. 3. 같은 버전을 운영에 공개 운영 설정 → Flux → 응답 확인</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">코드와 배포 설정이 바뀌는 순서</text>
+<rect x="4" y="50" width="328" height="78" rx="6" fill="#f3effd" stroke="none"/>
+<text x="16" y="74" text-anchor="start" font-size="16.5" fill="#634099" font-weight="720">1. 코드 검사와 빌드</text>
+<text x="56" y="107" text-anchor="middle" font-size="15" fill="#18344a" font-weight="600">GitLab</text>
+<path d="M102 101h19m-5-4l5 4-5 4" fill="none" stroke="#634099" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="168" y="107" text-anchor="middle" font-size="15" fill="#18344a" font-weight="600">검사</text>
+<path d="M214 101h19m-5-4l5 4-5 4" fill="none" stroke="#634099" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280" y="107" text-anchor="middle" font-size="15" fill="#18344a" font-weight="600">이미지</text>
+<rect x="4" y="136" width="328" height="78" rx="6" fill="#fff3dd" stroke="none"/>
+<text x="16" y="160" text-anchor="start" font-size="16.5" fill="#8b4805" font-weight="720">2. 개발 환경에서 확인</text>
+<text x="56" y="193" text-anchor="middle" font-size="15" fill="#18344a" font-weight="600">개발 설정</text>
+<path d="M102 187h19m-5-4l5 4-5 4" fill="none" stroke="#8b4805" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="168" y="193" text-anchor="middle" font-size="15" fill="#18344a" font-weight="600">Flux</text>
+<path d="M214 187h19m-5-4l5 4-5 4" fill="none" stroke="#8b4805" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280" y="193" text-anchor="middle" font-size="15" fill="#18344a" font-weight="600">시험</text>
+<rect x="4" y="222" width="328" height="78" rx="6" fill="#e2f4ee" stroke="none"/>
+<text x="16" y="246" text-anchor="start" font-size="16.5" fill="#006552" font-weight="720">3. 같은 버전을 운영에 공개</text>
+<text x="56" y="279" text-anchor="middle" font-size="15" fill="#18344a" font-weight="600">운영 설정</text>
+<path d="M102 273h19m-5-4l5 4-5 4" fill="none" stroke="#006552" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="168" y="279" text-anchor="middle" font-size="15" fill="#18344a" font-weight="600">Flux</text>
+<path d="M214 273h19m-5-4l5 4-5 4" fill="none" stroke="#006552" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280" y="279" text-anchor="middle" font-size="15" fill="#18344a" font-weight="600">응답 확인</text>
+</g>
+</svg>

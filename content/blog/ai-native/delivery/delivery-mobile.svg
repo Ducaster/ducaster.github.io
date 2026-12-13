@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="770" viewBox="0 0 336 385" role="img" aria-labelledby="title desc">
+<title id="title">실행 중인 앱과 새 커밋의 검사 결과</title>
+<desc id="desc">기존 앱이 응답하는 동안 새 커밋은 이미지 검사에서 실패해 배포 요청이 실행되지 않았다.</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="44" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="32" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">앱은 열리는데 새 문구가 보이지 않았다</text>
+<rect x="8" y="62" width="157" height="46" rx="6" fill="#e2f4ee" stroke="none"/>
+<text x="86.5" y="91" text-anchor="middle" font-size="17" fill="#006552" font-weight="710">기존 버전</text>
+<path d="M86.5 114v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8" y="132" width="157" height="50" rx="6" fill="#edf3f7" stroke="none"/>
+<text x="86.5" y="164" text-anchor="middle" font-size="15.5" fill="#18344a" font-weight="670">앞선 검사 통과</text>
+<path d="M86.5 192v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8" y="210" width="157" height="50" rx="6" fill="#edf3f7" stroke="none"/>
+<text x="86.5" y="242" text-anchor="middle" font-size="15.5" fill="#18344a" font-weight="670">배포 완료</text>
+<path d="M86.5 270v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8" y="288" width="157" height="50" rx="6" fill="#e2f4ee" stroke="none"/>
+<text x="86.5" y="320" text-anchor="middle" font-size="15.5" fill="#18344a" font-weight="670">기존 화면 응답</text>
+<rect x="171" y="62" width="157" height="46" rx="6" fill="#ffede8" stroke="none"/>
+<text x="249.5" y="91" text-anchor="middle" font-size="17" fill="#9a382e" font-weight="710">새 커밋</text>
+<path d="M249.5 114v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="171" y="132" width="157" height="50" rx="6" fill="#edf3f7" stroke="none"/>
+<text x="249.5" y="164" text-anchor="middle" font-size="15.5" fill="#18344a" font-weight="670">단위 테스트 통과</text>
+<path d="M249.5 192v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="171" y="210" width="157" height="50" rx="6" fill="#ffede8" stroke="none"/>
+<text x="249.5" y="242" text-anchor="middle" font-size="15.5" fill="#9a382e" font-weight="670">이미지 검사 실패</text>
+<path d="M249.5 270v12m-4-4l4 4 4-4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="171" y="288" width="157" height="50" rx="6" fill="#ffede8" stroke="none"/>
+<text x="249.5" y="320" text-anchor="middle" font-size="15.5" fill="#18344a" font-weight="670">배포 요청 생략</text>
+<text x="168" y="369" text-anchor="middle" font-size="14.6" fill="#415973" font-weight="620">현재 앱 상태와 새 코드의 검사 결과를 따로 확인</text>
+</g>
+</svg>

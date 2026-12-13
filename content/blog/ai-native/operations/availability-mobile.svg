@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="508" viewBox="0 0 336 254" role="img" aria-labelledby="title desc">
+<title id="title">장비 한 대가 멈췄을 때</title>
+<desc id="desc">정상 복제본이 남아 있다 · 데이터에 연결되면 요청을 이어받는다.. 다른 장비에서 시작할 수 있다 · 앱이 준비될 때까지 잠시 중단된다.. 원래 장비의 디스크가 필요하다 · 장비가 돌아오거나 복원이 필요하다.</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">장비 한 대가 멈췄을 때</text>
+<rect x="4" y="50" width="328" height="61" rx="6" fill="#e2f4ee" stroke="none"/>
+<g transform="translate(16 68)">
+<path d="M3 12l6 6 12-12" fill="none" stroke="#006552" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="74" text-anchor="start" font-size="16.8" fill="#006552" font-weight="710">정상 복제본이 남아 있다</text>
+<text x="52" y="97" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">데이터에 연결되면 요청을 이어받는다.</text>
+<rect x="4" y="119" width="328" height="61" rx="6" fill="#fff3dd" stroke="none"/>
+<g transform="translate(16 137)">
+<path d="M4 12a8 8 0 1 1 2 6M4 6v6h6M12 7v5l3 2" fill="none" stroke="#8b4805" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="143" text-anchor="start" font-size="16.8" fill="#8b4805" font-weight="710">다른 장비에서 시작할 수 있다</text>
+<text x="52" y="166" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">앱이 준비될 때까지 잠시 중단된다.</text>
+<rect x="4" y="188" width="328" height="61" rx="6" fill="#ffede8" stroke="none"/>
+<g transform="translate(16 206)">
+<path d="M3 6C3 1 21 1 21 6S3 11 3 6V18C3 23 21 23 21 18V6M3 12C3 17 21 17 21 12" fill="none" stroke="#9a382e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="212" text-anchor="start" font-size="16.8" fill="#9a382e" font-weight="710">원래 장비의 디스크가 필요하다</text>
+<text x="52" y="235" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">장비가 돌아오거나 복원이 필요하다.</text>
+</g>
+</svg>

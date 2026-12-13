@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="364" viewBox="0 0 660 182" role="img" aria-labelledby="title desc">
+<title id="title">Ansible 변경이 서버에 적용되는 경로</title>
+<desc id="desc">운영자가 영역별 스크립트를 호출하면 모드와 승인·잠금을 확인하고 플레이북이 역할을 실행한다. 호스트 설정, 클러스터와 DB, 공용 서비스 구성이 적용된다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<rect x="2" y="3" width="197" height="87" rx="5" fill="#eaf1f5" stroke="#93abb6"/><text x="14" y="28" font-size="19" font-weight="700" fill="#19394e">실행 스크립트</text><text x="14" y="55" font-size="16" font-weight="400" fill="#254554">운영자가 영역 선택</text><text x="14" y="78" font-size="16" font-weight="400" fill="#254554">모드·승인·잠금 확인</text>
+<path d="M201 46h20m-5-4 5 4-5 4" fill="none" stroke="#657f8e" stroke-width="2"/>
+<rect x="224" y="3" width="205" height="87" rx="5" fill="#e8f3f0" stroke="#93abb6"/><text x="236" y="28" font-size="19" font-weight="700" fill="#19394e">Playbook과 역할</text><text x="236" y="55" font-size="16" font-weight="400" fill="#254554">대상 호스트 선택</text><text x="236" y="78" font-size="16" font-weight="400" fill="#254554">설치·설정 작업 실행</text>
+<path d="M432 46h20m-5-4 5 4-5 4" fill="none" stroke="#657f8e" stroke-width="2"/>
+<rect x="456" y="3" width="201" height="87" rx="5" fill="#eaf1f5" stroke="#93abb6"/><text x="468" y="28" font-size="19" font-weight="700" fill="#19394e">서버·클러스터</text><text x="468" y="55" font-size="16" font-weight="400" fill="#254554">설정 반영</text><text x="468" y="78" font-size="16" font-weight="400" fill="#254554">대상 상태 점검</text>
+<text x="4" y="122" font-size="16" font-weight="700" fill="#254554">실제 구성 예</text>
+<text x="4" y="148" font-size="16" font-weight="400" fill="#254554">DB 설치와 서버 공통 설정을 별도 역할로 나눠 관리한다.</text>
+<text x="4" y="173" font-size="16" font-weight="400" fill="#254554">서버와 가상 머신, 네트워크 목록은 한 곳에서 관리한다.</text>
+</g>
+</svg>

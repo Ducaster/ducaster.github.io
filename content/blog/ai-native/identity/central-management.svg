@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="470" viewBox="0 0 660 235" role="img" aria-labelledby="title desc">
+<title id="title">직원 계정 정지와 연동 서비스 권한 회수</title>
+<desc id="desc">운영자가 콘솔에서 정지를 요청하면 중앙 계정과 세션을 비활성화한다. 이어 코드 저장소 접근, 개발 키트를 통한 플랫폼 사용, 프로젝트 데이터 열람 권한을 회수한다. 실패한 항목은 운영자가 다시 처리한다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<defs>
+<linearGradient id="g-admin" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#63379a"/><stop offset="1" stop-color="#a16aca"/></linearGradient>
+<linearGradient id="g-data" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#225b9d"/><stop offset="1" stop-color="#4d91ce"/></linearGradient>
+<linearGradient id="g-dev" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#354b93"/><stop offset="1" stop-color="#647cce"/></linearGradient>
+<linearGradient id="g-neutral" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#374452"/><stop offset="1" stop-color="#617382"/></linearGradient>
+<linearGradient id="g-security" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9b2341"/><stop offset="1" stop-color="#d45268"/></linearGradient>
+<linearGradient id="g-storage" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#386524"/><stop offset="1" stop-color="#689943"/></linearGradient>
+</defs>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<rect x="2" y="2" width="236" height="192" fill="#fff" stroke="#9b2341" stroke-width="1.4" />
+<g transform="translate(2 2)"><rect width="22" height="22" fill="url(#g-security)"/><g transform="translate(2.75 2.75) scale(0.515625)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="14" width="19" height="14"/><path d="M11 14V9a5.5 5.5 0 0 1 11 0v5"/><circle cx="16.5" cy="20" r="2"/><path d="M16.5 22v3"/></g></g>
+<text x="31" y="19" text-anchor="start" fill="#9b2341" font-size="15" font-weight="700">중앙 계정 관리</text>
+<rect x="269" y="2" width="389" height="192" fill="#fff" stroke="#63379a" stroke-width="1.4" />
+<g transform="translate(269 2)"><rect width="22" height="22" fill="url(#g-admin)"/><g transform="translate(2.75 2.75) scale(0.515625)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="3" width="8" height="7"/><rect x="3" y="22" width="8" height="7"/><rect x="21" y="22" width="8" height="7"/><path d="M16 10v6H7v6m9-6h9v6"/></g></g>
+<text x="298" y="19" text-anchor="start" fill="#63379a" font-size="15" font-weight="700">연동 서비스 · 접근 회수</text>
+<circle cx="23" cy="49" r="10" fill="#232f3e"/>
+<text x="23" y="53" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1</text>
+<g transform="translate(45 32)"><rect width="39" height="39" fill="url(#g-admin)"/><g transform="translate(4.875 4.875) scale(0.914062)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="19"/><path d="M3 10h26M12 29h8m-4-5v5M7 14l4 3-4 3m7 0h6"/></g></g>
+<text x="96" y="51" text-anchor="start" fill="#232f3e" font-size="17" font-weight="700">운영 콘솔</text>
+<text x="96" y="71" text-anchor="start" fill="#495663" font-size="15" font-weight="400">운영자가 정지 요청</text>
+<polyline points="64,74 64,117" fill="none" stroke="#526471" stroke-width="1.65" />
+<path d="M64 117L61 110L67 110z" fill="#526471"/>
+<circle cx="23" cy="137" r="10" fill="#232f3e"/>
+<text x="23" y="141" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">2</text>
+<g transform="translate(45 120)"><rect width="39" height="39" fill="url(#g-security)"/><g transform="translate(4.875 4.875) scale(0.914062)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="14" width="19" height="14"/><path d="M11 14V9a5.5 5.5 0 0 1 11 0v5"/><circle cx="16.5" cy="20" r="2"/><path d="M16.5 22v3"/></g></g>
+<text x="96" y="139" text-anchor="start" fill="#232f3e" font-size="17" font-weight="700">Keycloak</text>
+<text x="96" y="160" text-anchor="start" fill="#495663" font-size="15" font-weight="400">계정 정지·세션 폐기</text>
+<polyline points="238,110 300,110" fill="none" stroke="#526471" stroke-width="1.65" />
+<circle cx="253" cy="110" r="10" fill="#232f3e"/>
+<text x="253" y="114" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">3</text>
+<polyline points="300,56 300,162" fill="none" stroke="#526471" stroke-width="1.65" />
+<polyline points="300,56 324,56" fill="none" stroke="#526471" stroke-width="1.65" />
+<path d="M324 56L317 59L317 53z" fill="#526471"/>
+<g transform="translate(328 37)"><rect width="38" height="38" fill="url(#g-storage)"/><g transform="translate(4.75 4.75) scale(0.890625)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11l3 3h12v15H3zM5 9V5h12l3 3h7v4"/></g></g>
+<text x="378" y="53" text-anchor="start" fill="#232f3e" font-size="16" font-weight="700">GitLab 저장소</text>
+<text x="378" y="73" text-anchor="start" fill="#495663" font-size="15" font-weight="400">프로젝트 코드 접근 회수</text>
+<polyline points="300,109 324,109" fill="none" stroke="#526471" stroke-width="1.65" />
+<path d="M324 109L317 112L317 106z" fill="#526471"/>
+<g transform="translate(328 90)"><rect width="38" height="38" fill="url(#g-dev)"/><g transform="translate(4.75 4.75) scale(0.890625)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="26" height="20"/><path d="m12 11-4 3.5 4 3.5m8-7 4 3.5-4 3.5m-3.5-9-2 12M10 29h12m-6-5v5"/></g></g>
+<text x="378" y="106" text-anchor="start" fill="#232f3e" font-size="16" font-weight="700">개발 키트</text>
+<text x="378" y="126" text-anchor="start" fill="#495663" font-size="15" font-weight="400">키트를 통한 플랫폼 접근 차단</text>
+<polyline points="300,162 324,162" fill="none" stroke="#526471" stroke-width="1.65" />
+<path d="M324 162L317 165L317 159z" fill="#526471"/>
+<g transform="translate(328 143)"><rect width="38" height="38" fill="url(#g-data)"/><g transform="translate(4.75 4.75) scale(0.890625)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18c0 5.3 22 5.3 22 0V7M5 13c0 5.3 22 5.3 22 0M5 19c0 5.3 22 5.3 22 0"/></g></g>
+<text x="378" y="159" text-anchor="start" fill="#232f3e" font-size="16" font-weight="700">프로젝트 DB</text>
+<text x="378" y="179" text-anchor="start" fill="#495663" font-size="15" font-weight="400">이 계정에 부여한 열람 권한 회수</text>
+<g transform="translate(3 205)"><rect width="26" height="26" fill="url(#g-neutral)"/><g transform="translate(3.25 3.25) scale(0.609375)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12a10 10 0 1 1-1 8M6 5v7h7"/></g></g>
+<text x="39" y="224" text-anchor="start" fill="#232f3e" font-size="15" font-weight="400">회수 결과는 콘솔에 기록하고, 실패한 항목은 운영자가 다시 처리한다.</text>
+</g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="610" viewBox="0 0 336 305" role="img" aria-labelledby="title desc">
+<title id="title">클러스터 네 개와 별도 서버</title>
+<desc id="desc">공용 서비스가 권한과 배포를 관리하고 코드는 빌드, 개발, 운영 환경을 거친다.</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" letter-spacing="-.25">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="4" y="4" width="328" height="38" rx="6" fill="#143852" stroke="none"/>
+<text x="168" y="29" text-anchor="middle" font-size="17" fill="#fff" font-weight="720">역할에 따라 분리한 클러스터</text>
+<rect x="4" y="50" width="328" height="61" rx="6" fill="#e8f2ff" stroke="none"/>
+<g transform="translate(16 68)">
+<path d="M11 13a5 5 0 1 1 2-2h9v4h-4v3h-4v-5zM6.5 9h.1" fill="none" stroke="#144d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="74" text-anchor="start" font-size="16.8" fill="#144d95" font-weight="710">공용 서비스</text>
+<text x="52" y="97" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">계정 · 권한 · 배포 관리</text>
+<rect x="4" y="130" width="96" height="52" rx="6" fill="#f3effd" stroke="none"/>
+<text x="52" y="162" text-anchor="middle" font-size="17" fill="#634099" font-weight="650">빌드</text>
+<path d="M102 156h15m-5-4l5 4-5 4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="120" y="130" width="96" height="52" rx="6" fill="#fff3dd" stroke="none"/>
+<text x="168" y="162" text-anchor="middle" font-size="17" fill="#8b4805" font-weight="650">개발</text>
+<path d="M218 156h15m-5-4l5 4-5 4" fill="none" stroke="#415973" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="236" y="130" width="96" height="52" rx="6" fill="#e2f4ee" stroke="none"/>
+<text x="284" y="162" text-anchor="middle" font-size="17" fill="#006552" font-weight="650">운영</text>
+<text x="168" y="207" text-anchor="middle" font-size="15" fill="#415973" font-weight="650">검사 통과 후 개발 배포, 공개 요청 후 운영 배포</text>
+<path d="M6 224H330" fill="none" stroke="#bdcdd9" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="238" width="328" height="61" rx="6" fill="#edf3f7" stroke="none"/>
+<g transform="translate(16 256)">
+<path d="M2 4h20v6H2zM2 14h20v6H2zM6 7h2M6 17h2" fill="none" stroke="#18344a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="52" y="262" text-anchor="start" font-size="16.8" fill="#18344a" font-weight="710">클러스터 밖의 서비스</text>
+<text x="52" y="285" text-anchor="start" font-size="15" fill="#18344a" font-weight="520">코드 저장소 · 파일 · 관측 · 백업</text>
+</g>
+</svg>

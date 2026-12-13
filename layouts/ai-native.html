@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <header class="mt-5">
+    <h1 class="text-balance text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+    <p class="prose dark:prose-invert mt-4">
+      <a href="{{ relref . "/projects/ai-native-platform" }}">프로젝트 개요와 구축 기간 보기 →</a>
+    </p>
+  </header>
+  <ol class="mt-8 max-w-prose space-y-6" style="word-break: keep-all">
+    {{ range sort .RegularPages "Params.series_order" }}
+      <li>
+        <h2 class="text-balance text-xl font-bold text-neutral-800 dark:text-neutral">
+          <a class="hover:underline" style="word-break: inherit" href="{{ .RelPermalink }}">
+            <span class="text-primary-600 dark:text-primary-400">{{ .Params.series_order }}편</span> · {{ .Title }}
+          </a>
+        </h2>
+        <p class="mt-1 leading-relaxed text-neutral-600 dark:text-neutral-300">{{ .Summary | plainify }}</p>
+      </li>
+    {{ end }}
+  </ol>
+{{ end }}
