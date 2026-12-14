@@ -114,7 +114,7 @@ CoreDNS(CNCF graduated)가 클러스터 DNS를 맡는다. kube-system 네임스�
 
 Ingress는 호스트와 경로를 보고 서비스로 보내는 규칙이다. 규칙만으로는 아무 일도 안 일어나고, Ingress 컨트롤러가 있어야 동작한다. 컨트롤러는 쿠버네티스에 내장되어 있지 않다.
 
-2025년 11월에 쿠버네티스 SIG Network와 보안대응위원회가 Ingress NGINX 은퇴를 발표했고, 2026년 3월 24일에 실제로 은퇴했다. 저장소는 읽기 전용이 됐고 더 이상 릴리스나 보안 패치가 없다. 헷갈리기 쉬운데, 없어진 건 ingress-nginx라는 컨트롤러 프로젝트이고 Ingress API(networking.k8s.io/v1)는 그대로 있다. 옮겨 갈 곳은 다른 Ingress 컨트롤러나 Gateway API다.
+2025년 11월에 쿠버네티스 SIG Network와 보안대응위원회가 Ingress NGINX 은퇴를 발표했다. Ingress NGINX는 2026년 3월 24일에 실제로 은퇴했다. 저장소는 읽기 전용이 됐고 더 이상 릴리스나 보안 패치가 없다. 헷갈리기 쉬운데, 없어진 건 ingress-nginx라는 컨트롤러 프로젝트이고 Ingress API(networking.k8s.io/v1)는 그대로 있다. 옮겨 갈 곳은 다른 Ingress 컨트롤러나 Gateway API다.
 
 Gateway API는 역할에 따라 리소스를 나눈다.
 

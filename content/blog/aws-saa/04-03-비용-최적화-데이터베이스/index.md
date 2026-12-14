@@ -56,7 +56,7 @@ _예시 데이터로 그린 하루 부하. 일정하면 약정, 튀면 온디맨
 - Multi-AZ는 대기 인스턴스 요금이 그대로 붙는다. 운영에만 켜고 개발·테스트는 단일 AZ.
 - Aurora 스토리지 구성: 기본(Standard)은 I/O 요청마다 과금되고, I/O-Optimized는 I/O 요금이 없는 대신 인스턴스·스토리지 단가가 높다. I/O 요금이 청구서에서 큰 비중을 차지하는 클러스터면 I/O-Optimized가 유리하다.
 - 백업: 자동 백업 저장 공간은 리전의 프로비저닝 DB 스토리지 크기까지 추가 요금이 없다. 그 이상 쌓인 수동 스냅샷은 과금되니 정리한다. 분석이나 장기 보관용이면 스냅샷을 S3로 내보내기(Parquet)가 싸다.
-- 라이선스: Oracle, SQL Server 라이선스 비용이 크면 DMS로 Aurora PostgreSQL·MySQL로 옮기는 것 자체가 비용 최적화다.
+- 라이선스: Oracle, SQL Server 라이선스 비용이 크면 DMS를 써서 Aurora PostgreSQL·MySQL로 옮기는 것 자체가 비용 최적화다.
 
 ## 2. DynamoDB
 

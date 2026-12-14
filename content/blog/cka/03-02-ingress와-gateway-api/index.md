@@ -75,7 +75,7 @@ spec:
 | Exact | 정확히 같아야 한다 |
 | ImplementationSpecific | 컨트롤러가 정한 방식 |
 
-TLS Secret은 Ingress와 같은 네임스페이스에 있어야 하고, k create secret tls shop-tls --cert=tls.crt --key=tls.key로 만든다. 경로를 바꿔서 백엔드로 넘기는 rewrite 같은 기능은 표준 필드가 없어서 nginx.ingress.kubernetes.io/rewrite-target 같은 컨트롤러별 어노테이션으로 한다. 이게 Gateway API가 나온 이유 가운데 하나다.
+TLS Secret은 Ingress와 같은 네임스페이스에 있어야 하고, k create secret tls shop-tls --cert=tls.crt --key=tls.key로 만든다. 경로를 바꿔 백엔드로 넘기는 기능이 rewrite다. Ingress에는 이를 설정할 표준 필드가 없어 nginx.ingress.kubernetes.io/rewrite-target 같은 컨트롤러별 어노테이션을 쓴다. 이게 Gateway API가 나온 이유 가운데 하나다.
 
 ## 2. Gateway API
 

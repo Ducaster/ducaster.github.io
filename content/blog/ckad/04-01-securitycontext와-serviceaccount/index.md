@@ -116,7 +116,7 @@ readOnlyRootFilesystem을 켜면 앱이 쓰는 경로가 막힌다. nginx 이미
         add: ["NET_ADMIN", "SYS_TIME"]
 ```
 
-이름은 CAP_NET_ADMIN이 아니라 NET_ADMIN으로 쓴다. 문서 예제가 이 형태다. Pod Security baseline은 add할 수 있는 capability를 13개(CHOWN, KILL, NET_BIND_SERVICE, SETUID 등)로 제한해서 NET_ADMIN이나 SYS_ADMIN을 넣으면 거절하고, restricted는 drop: ["ALL"]을 요구하면서 add는 NET_BIND_SERVICE만 허용한다.
+이름은 CAP_NET_ADMIN이 아니라 NET_ADMIN으로 쓴다. 문서 예제가 이 형태다. Pod Security baseline은 add할 수 있는 capability를 13개(CHOWN, KILL, NET_BIND_SERVICE, SETUID 등)로 제한한다. 그래서 NET_ADMIN이나 SYS_ADMIN을 넣으면 거절한다. restricted는 drop: ["ALL"]을 요구하고 add는 NET_BIND_SERVICE만 허용한다.
 
 ## 3. restricted 네임스페이스를 통과하는 파드
 

@@ -134,7 +134,7 @@ spec:
           fieldPath: metadata.labels
 ```
 
-환경 변수로는 metadata.name, metadata.namespace, status.podIP, spec.nodeName 같은 단일 값을 넣고, 라벨·어노테이션 전체는 파일(downwardAPI 볼륨)로 넣는다. 파일로 넣은 라벨은 나중에 라벨을 바꾸면 갱신되지만, 환경 변수는 갱신되지 않는다.
+환경 변수로는 metadata.name, metadata.namespace, status.podIP, spec.nodeName 같은 단일 값을 넣고, 라벨·어노테이션 전체는 파일(downwardAPI 볼륨)로 넣는다. 나중에 라벨을 바꾸면 파일은 갱신되지만 환경 변수는 갱신되지 않는다.
 
 > **쉬운 설명**
 >

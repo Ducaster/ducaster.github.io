@@ -66,7 +66,7 @@ sudo systemctl status containerd
 | container runtime is down, failed to connect to containerd.sock | containerd가 멈췄다. systemctl restart containerd |
 | network plugin is not ready: cni config uninitialized | CNI가 설치되지 않았거나 /etc/cni/net.d가 비었다 |
 
-설정을 고쳤으면 systemctl daemon-reload(서비스 파일을 고친 경우)와 systemctl restart kubelet, 그리고 k get nodes로 Ready를 확인할 때까지가 한 문제다.
+설정을 고친 뒤에는 systemctl daemon-reload(서비스 파일을 고친 경우)와 systemctl restart kubelet을 차례로 실행한다. k get nodes로 Ready를 확인할 때까지가 한 문제다.
 
 ## 3. 컨트롤 플레인 구성 요소가 고장일 때
 

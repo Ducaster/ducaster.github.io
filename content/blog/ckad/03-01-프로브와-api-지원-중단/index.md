@@ -112,7 +112,7 @@ k explain cronjob --api-version=batch/v1      # 그 버전의 필드
 k apply -f old.yaml                           # 지원 중단 버전이면 'Warning: ... deprecated'가 나온다
 ```
 
-버전만 바꾸면 되는 경우도 있지만, 필드가 바뀐 경우도 있다. Ingress가 대표적이라 v1beta1의 serviceName·servicePort는 v1에서 service.name·service.port.number로, pathType은 필수가 됐다. kubectl convert 플러그인(kubectl-convert)으로 바꿀 수 있지만 기본 설치가 아니라서, 시험에서는 k explain을 보며 손으로 고치는 게 빠르다.
+버전만 바꾸면 되는 경우도 있지만 Ingress처럼 필드까지 바뀐 경우도 있다. v1beta1의 serviceName은 v1에서 service.name으로 바뀌었다. 포트 번호를 지정할 때는 servicePort 대신 service.port.number를 쓴다. pathType은 필수가 됐다. kubectl convert 플러그인(kubectl-convert)으로 바꿀 수 있지만 기본 설치가 아니라서, 시험에서는 k explain을 보며 손으로 고치는 게 빠르다.
 
 > **쉬운 설명**
 >

@@ -123,7 +123,7 @@ spec:
 | ttlSecondsAfterFinished | 끝난 뒤 이 시간이 지나면 잡과 파드를 지운다 | 없음 |
 | completionMode: Indexed | 파드마다 0부터 번호(JOB_COMPLETION_INDEX)를 준다 | NonIndexed |
 
-위 잡은 2개씩 3번에 나눠 6개를 성공시키고, 10분 안에 못 끝내면 실패한다. 잡의 restartPolicy는 Never나 OnFailure만 된다. Never면 실패할 때마다 새 파드가 생기고, OnFailure면 같은 파드 안에서 컨테이너만 다시 시작한다.
+위 잡은 파드를 한 번에 최대 2개씩 실행한다. 둘씩 3번 성공하는 식으로 총 6개가 성공하면 끝난다. 10분 안에 못 끝내면 실패한다. 잡의 restartPolicy는 Never나 OnFailure만 된다. Never면 실패할 때마다 새 파드가 생기고, OnFailure면 같은 파드 안에서 컨테이너만 다시 시작한다.
 
 ## 5. CronJob
 

@@ -31,7 +31,7 @@ series_order: 11
 - 관찰 가능성은 시스템이 밖으로 내보내는 신호로 안쪽 상태를 알아내는 능력이다. 기본 신호는 로그, 지표, 트레이스 세 가지다.
 - Prometheus(CNCF graduated)는 대상의 `/metrics`를 주기적으로 긁어 와서(pull) 시계열로 저장하고, PromQL로 묻고, Alertmanager로 알린다. 지표 타입은 counter, gauge, histogram, summary다.
 - metrics-server는 지금의 CPU와 메모리만 들고 있다가 `kubectl top`과 HPA에 준다. 저장은 하지 않는다. kube-state-metrics는 오브젝트 상태를 지표로 바꾼다.
-- 컨테이너 로그는 stdout, stderr로 내보내고, 노드마다 도는 에이전트(Fluent Bit 등)가 모아서 보낸다. `kubectl logs`는 노드에 남아 있는 것만 보인다.
+- 컨테이너는 로그를 stdout, stderr로 내보낸다. 노드마다 도는 에이전트(Fluent Bit 등)가 이 로그를 모아서 보낸다. `kubectl logs`는 노드에 남아 있는 것만 보인다.
 - 트레이스는 요청 하나가 여러 서비스를 거치는 경로와 단계별 시간이다. OpenTelemetry는 신호를 만들고 내보내는 벤더 중립 표준(API, SDK, Collector, OTLP)이고, Jaeger는 트레이스 백엔드다.
 - 목표는 SLI(측정값), SLO(목표치), SLA(약속과 보상)로 나눠 적는다.
 - 비용은 실제 사용량보다 requests가 잡아 둔 자리에서 생긴다. 적정 크기, 오토스케일링, 스팟 노드, 라벨별 비용 배분(OpenCost)으로 줄인다.

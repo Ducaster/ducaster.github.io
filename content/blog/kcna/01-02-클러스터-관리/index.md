@@ -21,7 +21,7 @@ series:
 series_order: 3
 ---
 
-Administration은 공개 목차에 세부 항목이 없어서 범위를 내가 잡았다. `kubectl get pods`에 엉뚱한 클러스터의 파드가 나올 때 먼저 보는 kubeconfig 컨텍스트에서 시작해, 클러스터 설치, 업그레이드, 노드 유지보수까지 정리했다.
+Administration은 공개 목차에 세부 항목이 없어서 범위를 내가 잡았다. `kubectl get pods`에 엉뚱한 클러스터의 파드가 나오면 먼저 kubeconfig 컨텍스트를 본다. 여기서 시작해 클러스터 설치, 업그레이드, 노드 유지보수까지 정리했다.
 
 ## 요약
 

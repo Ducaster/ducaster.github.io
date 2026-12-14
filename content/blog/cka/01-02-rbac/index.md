@@ -154,7 +154,7 @@ k create sa ci-bot -n dev
 k create token ci-bot -n dev            # 만료 시간이 있는 토큰을 발급
 ```
 
-v1.24부터는 ServiceAccount를 만들어도 만료 없는 토큰 Secret이 자동으로 생기지 않는다. 필요한 토큰은 create token이나 파드에 자동으로 마운트되는 짧은 수명의 토큰으로 받는다. API를 안 쓰는 파드는 spec.automountServiceAccountToken: false로 토큰 마운트를 끈다.
+v1.24부터는 ServiceAccount를 만들어도 만료 없는 토큰 Secret이 자동으로 생기지 않는다. 토큰이 필요하면 create token으로 받거나 파드에 자동으로 마운트되는 짧은 수명의 토큰을 쓴다. API를 안 쓰는 파드는 spec.automountServiceAccountToken: false로 토큰 마운트를 끈다.
 
 > **쉬운 설명**
 >

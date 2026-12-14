@@ -83,7 +83,7 @@ ibdev2netdev          # mlx5_0 같은 IB 장치와 네트워크 인터페이스 
 
 ## 3. Magnum IO
 
-GPU에서 계산한 배열을 다른 서버로 보내던 초기 방식은 GPU에서 호스트 버퍼로 복사한 뒤 통신 드라이버용 버퍼로 한 번 더 옮겼다. 2010년 CUDA 3.1 시기의 GPUDirect는 두 드라이버가 고정된 호스트 메모리 버퍼를 공유하게 해 두 번째 복사를 줄였다. CUDA 4.0에서는 같은 서버의 GPU끼리 직접 전송할 수 있게 됐다. Kepler와 CUDA 5.0에서 도입된 GPUDirect RDMA는 NIC가 PCIe를 통해 GPU 메모리에 직접 접근한다. 두 노드 사이에서 학습 데이터를 보낼 때 호스트 버퍼를 경유하는 단계까지 빠진다. [CUDA-aware MPI의 데이터 경로](https://developer.nvidia.com/blog/introduction-cuda-aware-mpi/) · [GPUDirect RDMA 문서](https://docs.nvidia.com/cuda/gpudirect-rdma/index.html)
+초기에는 GPU에서 계산한 배열을 다른 서버로 보낼 때 GPU에서 호스트 버퍼로 복사한 뒤 통신 드라이버용 버퍼로 한 번 더 옮겼다. 2010년 CUDA 3.1 시기의 GPUDirect는 두 드라이버가 고정된 호스트 메모리 버퍼를 공유하게 해 두 번째 복사를 줄였다. CUDA 4.0에서는 같은 서버의 GPU끼리 직접 전송할 수 있게 됐다. Kepler와 CUDA 5.0에서 도입된 GPUDirect RDMA는 NIC가 PCIe를 통해 GPU 메모리에 직접 접근한다. 두 노드 사이에서 학습 데이터를 보낼 때 호스트 버퍼를 경유하는 단계까지 빠진다. [CUDA-aware MPI의 데이터 경로](https://developer.nvidia.com/blog/introduction-cuda-aware-mpi/) · [GPUDirect RDMA 문서](https://docs.nvidia.com/cuda/gpudirect-rdma/index.html)
 
 2019년 NVIDIA는 네트워크와 스토리지의 데이터 이동 기술을 Magnum IO라는 이름으로 묶었다. 아래 표에서 NCCL은 어떤 데이터를 어떻게 모을지 다루는 라이브러리이고, GPUDirect RDMA는 그 데이터가 실제로 지나갈 수 있는 경로다. [Magnum IO 발표](https://nvidianews.nvidia.com/news/nvidia-launches-magnum-io-software-suite-to-help-eliminate-data-bottlenecks-for-data-scientists-and-ai-hpc-researchers)
 

@@ -71,7 +71,7 @@ spec:
       storage: 500Mi
 ```
 
-PVC가 500Mi를 요청해도 1Gi짜리 PV에 붙고, 용량은 1Gi로 보인다. 크기는 '이상', 접근 모드는 PV가 그 모드를 포함해야 하고, storageClassName은 정확히 같아야 한다. PVC에 storageClassName: ""(빈 문자열)을 쓰면 동적 프로비저닝 없이 클래스 없는 PV에만 붙는다.
+PVC가 500Mi를 요청해도 1Gi짜리 PV에 붙고, 용량은 1Gi로 보인다. PV의 크기는 PVC가 요청한 크기 '이상'이어야 하고 PV는 요청한 접근 모드를 포함해야 한다. storageClassName은 정확히 같아야 한다. PVC에 storageClassName: ""(빈 문자열)을 쓰면 동적 프로비저닝 없이 클래스 없는 PV에만 붙는다.
 
 ```yaml
 apiVersion: v1

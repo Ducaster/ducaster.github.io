@@ -101,7 +101,7 @@ cmsh
 
 노드가 같은 이미지로 부팅되고 나면 이번에는 누가 어느 노드를 언제까지 쓸지 정해야 한다. 네 노드가 함께 계산하는 분산 작업은 세 노드만 비어 있어서는 시작할 수 없다. Slurm은 작업이 요구한 자원을 큐에 기록하고 조건이 맞을 때 묶어서 할당한다. 그 안에서 `srun`으로 하나 이상의 작업 단계(step)를 실행할 수 있다.
 
-Slurm은 2002년 미국 로런스 리버모어 국립연구소에서 리눅스 클러스터의 자원 관리 도구로 개발을 시작했다. 이후 SchedMD가 개발과 지원을 맡았고, 2025년에는 NVIDIA가 SchedMD를 인수했다. Slurm은 오픈소스로 제공된다. [Slurm 개발 배경](https://slurm.schedmd.com/SC16/SlurmOverview.pdf) · [SchedMD 인수 발표](https://blogs.nvidia.com/blog/nvidia-acquires-schedmd/)
+2002년 미국 로런스 리버모어 국립연구소에서 리눅스 클러스터의 자원 관리 도구로 Slurm을 개발하기 시작했다. 이후 SchedMD가 개발과 지원을 맡았고, 2025년에는 NVIDIA가 SchedMD를 인수했다. Slurm은 오픈소스로 제공된다. [Slurm 개발 배경](https://slurm.schedmd.com/SC16/SlurmOverview.pdf) · [SchedMD 인수 발표](https://blogs.nvidia.com/blog/nvidia-acquires-schedmd/)
 
 | 구성 요소 | 위치 | 하는 일 |
 |---|---|---|

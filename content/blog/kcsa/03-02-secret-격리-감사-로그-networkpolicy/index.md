@@ -176,7 +176,7 @@ from이나 to 안에서 셀렉터를 어떻게 적느냐에 따라 뜻이 갈린
 - 감사 정책은 처음 맞는 규칙을 쓴다. 넓은 규칙은 맨 아래에 둔다.
 - 기본 거부 이그레스를 걸면 DNS가 끊긴다.
 - 한 항목 안의 namespaceSelector와 podSelector는 AND, 따로 적으면 OR다.
-- kubelet이 바꿀 수 없는 노드 라벨은 `node-restriction.kubernetes.io/` 접두어다.
+- NodeRestriction 어드미션을 쓰면 kubelet은 `node-restriction.kubernetes.io/` 접두어가 붙은 노드 라벨을 바꿀 수 없다.
 
 ## 복습 문제
 

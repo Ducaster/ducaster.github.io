@@ -39,7 +39,7 @@ flowchart LR
   RS2 --> P3["Pod"]
 {{< /mermaid >}}
 
-파드 하나가 죽거나 노드가 사라지면 레플리카셋이 개수를 맞추려고 새 파드를 만든다. 이게 '스스로 복구'의 기본이다. 여기에 컨테이너가 멈췄을 때 재시작해 주는 restartPolicy와 liveness probe, 준비되기 전엔 트래픽을 안 받게 하는 readiness probe, 노드 작업 중에도 최소 개수를 지키는 PodDisruptionBudget이 더해진다.
+파드 하나가 죽거나 노드가 사라지면 레플리카셋이 개수를 맞추려고 새 파드를 만든다. 이게 '스스로 복구'의 기본이다. 컨테이너 상태는 liveness probe로 확인하고 멈춘 컨테이너를 재시작할지는 restartPolicy에 따라 정한다. readiness probe는 파드가 준비되기 전엔 트래픽을 받지 않게 한다. 노드 작업 중에도 사용 가능한 파드 수가 정해 둔 최소 개수 아래로 떨어지지 않도록 PodDisruptionBudget을 둔다.
 
 ## 2. 롤링 업데이트와 롤백
 

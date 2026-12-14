@@ -137,7 +137,7 @@ CSI 위에서 쓸 수 있는 기능도 있다.
 - **볼륨 확장**: StorageClass에 `allowVolumeExpansion: true`가 있으면 PVC의 크기를 늘릴 수 있다. 줄일 수는 없다.
 - **볼륨 복제**: 기존 PVC를 원본으로 새 PVC를 만든다.
 
-클러스터 안에 스토리지를 직접 운영하는 CNCF 프로젝트로는 Ceph를 쿠버네티스에서 돌리는 Rook(graduated)이 있다.
+Rook(graduated)은 클러스터 안에서 스토리지를 직접 운영할 때 쓰는 CNCF 프로젝트다. 쿠버네티스에서 Ceph를 돌린다.
 
 ## 5. StatefulSet과 스토리지
 

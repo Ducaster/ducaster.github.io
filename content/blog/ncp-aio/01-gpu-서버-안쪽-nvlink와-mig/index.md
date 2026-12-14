@@ -59,7 +59,7 @@ _왼쪽 PCIe 카드는 아래쪽 금색 단자를 서버의 PCIe 슬롯에 꽂�
 ![DGX-1이 들어간 랙](./attachments/ncp-aio-dgx1-rack.jpg)
 _2018년 전시 장비. 아래쪽 금색 서버들이 DGX-1이고, 위에 NetApp 올플래시 스토리지와 100GbE 스위치가 같이 들어 있다. 사진: [Qdrddr](https://commons.wikimedia.org/wiki/File:NetApp_ONTAP_AI.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)_
 
-Fabric Manager 가이드에 나온 예를 보면, DGX A100과 HGX A100 8-GPU 보드는 A100 8개와 2세대 NVSwitch 6개로 이뤄져 있다. GPU마다 보드 위 NVSwitch 각각에 NVLink가 연결돼서, 어느 GPU 쌍이든 같은 대역폭으로 통신한다.
+Fabric Manager 가이드에 나온 예를 보면, DGX A100과 HGX A100 8-GPU 보드는 A100 8개와 2세대 NVSwitch 6개로 이뤄져 있다. 각 GPU가 보드 위의 모든 NVSwitch에 NVLink로 연결돼서 어느 GPU 쌍이든 같은 대역폭으로 통신한다.
 
 ![HGX A100 8-GPU 보드의 NVLink 연결](./attachments/ncp-aio-hgx-a100-nvswitch.png)
 _GPU마다 NVLink 12개를 NVSwitch 6개에 2개씩 나눠 잇는다. GPU끼리 직접 잇는 선은 없고 모두 스위치를 거쳐서, 어느 두 GPU를 골라도 거리가 같다(topo -m에서 NV12)_

@@ -23,7 +23,7 @@ CKA와 CKAD를 따고 1년 넘게 지났다. 실기 시험 두 개는 붙었는�
 - 온라인 감독 객관식 60문항, 90분이다. 75% 이상이면 합격이고, 재시험 1회가 포함돼 있다. 자격은 2년 유효하다.
 - 지금 범위는 4개 도메인이다. Kubernetes Fundamentals 44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12%.
 - 예전 범위(5개 도메인, 46/22/16/8/8)와 비교하면 Application Delivery가 8%에서 16%로, Container Orchestration이 22%에서 28%로 늘었다. Observability는 따로 있던 도메인에서 Cloud Native Architecture 안의 항목이 됐다.
-- 어느 범위로 출제되는지는 시험 보는 날이 정한다. 바우처를 산 날, 첫 응시인지 재시험인지는 상관없다.
+- 출제 범위는 시험 보는 날에 따라 정해진다. 바우처를 산 날, 첫 응시인지 재시험인지는 상관없다.
 
 ## 1. 시험 정보 (2026년 8월 확인, 11월에 다시 확인)
 

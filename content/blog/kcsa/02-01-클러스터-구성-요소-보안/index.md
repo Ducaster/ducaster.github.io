@@ -179,7 +179,7 @@ kube-proxy는 노드의 iptables, nftables 규칙을 바꿔야 해서 호스트 
 kubeconfig에 토큰이나 클라이언트 키가 들어 있다면, 파일을 얻은 사람이 그 자격 증명으로 인증할 수 있다. 파일이 자격 증명의 경로나 외부 인증 도구만 가리키는 경우에는 그 자격 증명이나 도구에 대한 접근도 필요하다.
 
 - 파일 권한을 좁히고, 공유 드라이브나 저장소에 올리지 않는다.
-- 쿠버네티스는 클라이언트 인증서 폐기 목록(CRL)을 지원하지 않는다. 인증서가 새면 만료되거나 CA를 바꿀 때까지 쓸 수 있다. 사람에게는 OIDC나 클라우드 IAM과 연결된 짧은 수명 토큰을 주고, client-go의 exec 자격 증명 플러그인으로 그때그때 받는다.
+- 쿠버네티스는 클라이언트 인증서 폐기 목록(CRL)을 지원하지 않는다. 인증서가 새면 만료되거나 CA를 바꿀 때까지 쓸 수 있다. 사람에게 주는 토큰은 OIDC나 클라우드 IAM과 연결돼 있고 수명이 짧다. 사용자는 client-go의 exec 자격 증명 플러그인으로 그때그때 토큰을 받는다.
 - `system:masters` 그룹은 RBAC를 건너뛴다. kubeadm은 v1.29부터 `admin.conf`를 RBAC가 적용되는 `kubeadm:cluster-admins` 그룹으로 만들고, RBAC를 우회하는 인증서는 `super-admin.conf`로 따로 둔다. super-admin.conf는 비상용으로만 보관한다.
 - `insecure-skip-tls-verify`를 쓰지 않는다. 중간자 공격에 열린다.
 - `kubectl auth whoami`로 지금 누구로 붙어 있는지 확인한다.

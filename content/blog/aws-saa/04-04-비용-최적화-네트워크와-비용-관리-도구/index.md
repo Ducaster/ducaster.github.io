@@ -28,7 +28,7 @@ series_order: 15
 - 들어오는 건 무료, 나가는 건 유료. 같은 AZ 안 사설 IP 통신은 무료, AZ를 넘으면 양방향 유료, 리전을 넘으면 유료.
 - 같은 리전의 S3·DynamoDB와 EC2 사이는 무료지만, NAT 게이트웨이를 거치면 처리 요금이 붙는다. 게이트웨이 엔드포인트로 돌린다.
 - 인터넷으로 많이 내보내면 CloudFront를 앞에 둔다. AWS 오리진에서 CloudFront로 가는 건 무료다.
-- 비용은 태그로 나누고(비용 할당 태그), Cost Explorer로 보고, Budgets로 경고·자동 조치하고, 자세한 분석은 CUR(Data Exports)로 S3에 받아 Athena로 본다.
+- 비용은 태그로 나누고(비용 할당 태그) Cost Explorer로 본다. 경고와 자동 조치에는 Budgets를 쓴다. 자세히 분석하려면 CUR(Data Exports)로 비용 데이터를 S3에 받아 Athena로 본다.
 
 ## 1. 데이터 전송 요금 지도
 

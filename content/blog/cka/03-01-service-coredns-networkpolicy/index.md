@@ -96,7 +96,7 @@ k exec <파드> -- cat /etc/resolv.conf            # search 도메인과 nameser
 규칙 세 가지만 기억하면 된다.
 
 - 정책이 하나도 없는 파드는 모두 허용이다.
-- 정책의 podSelector에 걸린 파드는 그 정책의 policyTypes(Ingress, Egress) 방향에서 적힌 것만 허용된다. 정책은 허용 목록이라 거부 규칙은 없다.
+- 정책은 podSelector로 파드를 고르고 policyTypes(Ingress, Egress)로 적용 방향을 정한다. 그 방향에서 이 정책은 규칙에 적힌 트래픽만 허용한다. 정책은 허용 목록이라 거부 규칙은 없다.
 - 여러 정책이 같은 파드를 고르면 허용이 합쳐진다.
 
 먼저 기본 차단을 깔고 필요한 것만 여는 게 정석이다.

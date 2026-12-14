@@ -144,7 +144,7 @@ Xid는 NVIDIA 드라이버가 커널 로그에 남기는 GPU 오류 번호다. G
 
 새벽에만 학습이 중단된다면 아침의 온도 한 번으로는 당시 GPU 상태를 알기 어렵다. DCGM과 Exporter로 노드별 온도와 오류 지표를 수집하고 Prometheus에 기록해 두면, 작업이 실패한 시각을 같은 시간대의 지표와 맞춰 볼 수 있다. 이상이 발견된 노드에서는 별도로 진단을 실행한다.
 
-DCGM(Data Center GPU Manager)은 nv-hostengine이라는 데몬(nvidia-dcgm 서비스)이 GPU를 계속 지켜보고, dcgmi CLI나 API로 그 정보를 꺼내 쓴다.
+DCGM(Data Center GPU Manager)에서는 nv-hostengine이라는 데몬(nvidia-dcgm 서비스)이 GPU를 계속 지켜본다. 그 정보는 dcgmi CLI나 API로 꺼내 쓴다.
 
 ```bash
 sudo systemctl --now enable nvidia-dcgm
