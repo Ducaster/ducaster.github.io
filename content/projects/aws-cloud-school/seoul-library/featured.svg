@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 304" width="480" height="304" role="img" aria-labelledby="title">
+  <title id="title">도서관과 자치구별 통계</title>
+  <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#87a5da" opacity=".36"/></pattern></defs>
+  <rect width="480" height="304" fill="#142c50"/>
+  <rect width="480" height="304" fill="url(#dots)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 238h384" stroke="#5b7daa" stroke-width="3"/>
+    <path d="M56 114l103-60 103 60z" fill="#adcaff" stroke="#adcaff" stroke-width="6"/>
+    <path d="M66 131h187M64 220h192M52 234h215" stroke="#84affc" stroke-width="9"/>
+    <path d="M86 149v55m47-55v55m48-55v55m47-55v55" stroke="#c7ddff" stroke-width="20"/>
+    <path d="M143 81q8-1 16 5 8-6 16-5v19q-8-1-16 5-8-6-16-5z" fill="#234875"/>
+    <path d="M159 86v18" stroke="#a9c9ff" stroke-width="2.5"/>
+    <rect x="242" y="103" width="182" height="127" rx="12" fill="#203d67" stroke="#9dbfff" stroke-width="5"/>
+    <path d="M263 208h141" stroke="#6897db" stroke-width="3"/>
+    <path d="M278 196v-20m36 20v-42m36 42v-32m36 32v-60" stroke="#97bbf7" stroke-width="17"/>
+    <path d="M278 150l36-25 36 12 43-46" stroke="#66ecd0" stroke-width="5"/>
+    <g fill="#66ecd0" stroke="#203d67" stroke-width="3">
+      <circle cx="278" cy="150" r="7"/><circle cx="314" cy="125" r="7"/><circle cx="350" cy="137" r="7"/><circle cx="393" cy="91" r="8"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="814" viewBox="0 0 600 407" role="img" aria-label="Kubernetes 노드 8대와 외부 etcd 3대">
+<title>Kubernetes 노드 8대와 외부 etcd 3대</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#486c95"/></marker></defs>
+<rect x="0" y="0" width="600" height="407" rx="10" fill="#f4f7fc" stroke="none" stroke-width="1.5"/>
+<g font-family="IBM Plex Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+<rect x="16" y="15" width="568" height="244" rx="10" fill="#e2ecfb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="50" fill="#255795" font-size="22" font-weight="700" text-anchor="start">Kubernetes 노드 8대</text>
+<text x="36" y="86" fill="#1a3b67" font-size="19" font-weight="600" text-anchor="start">워커 5대</text>
+<rect x="36" y="99" width="96" height="49" rx="8" fill="#fff" stroke="none" stroke-width="1.5"/><text x="84" y="131" fill="#1a3b67" font-size="19" font-weight="600" text-anchor="middle">worker1</text>
+<rect x="144" y="99" width="96" height="49" rx="8" fill="#fff" stroke="none" stroke-width="1.5"/><text x="192" y="131" fill="#1a3b67" font-size="19" font-weight="600" text-anchor="middle">worker2</text>
+<rect x="252" y="99" width="96" height="49" rx="8" fill="#fff" stroke="none" stroke-width="1.5"/><text x="300" y="131" fill="#1a3b67" font-size="19" font-weight="600" text-anchor="middle">worker3</text>
+<rect x="360" y="99" width="96" height="49" rx="8" fill="#fff" stroke="none" stroke-width="1.5"/><text x="408" y="131" fill="#1a3b67" font-size="19" font-weight="600" text-anchor="middle">worker4</text>
+<rect x="468" y="99" width="96" height="49" rx="8" fill="#fff" stroke="none" stroke-width="1.5"/><text x="516" y="131" fill="#1a3b67" font-size="19" font-weight="600" text-anchor="middle">worker5</text>
+<text x="36" y="183" fill="#1a3b67" font-size="19" font-weight="600" text-anchor="start">컨트롤 플레인 3대</text>
+<rect x="36" y="195" width="168" height="49" rx="8" fill="#1a3b67" stroke="none" stroke-width="1.5"/><text x="120" y="227" fill="#fff" font-size="19" font-weight="600" text-anchor="middle">cp1</text>
+<rect x="216" y="195" width="168" height="49" rx="8" fill="#1a3b67" stroke="none" stroke-width="1.5"/><text x="300" y="227" fill="#fff" font-size="19" font-weight="600" text-anchor="middle">cp2</text>
+<rect x="396" y="195" width="168" height="49" rx="8" fill="#1a3b67" stroke="none" stroke-width="1.5"/><text x="480" y="227" fill="#fff" font-size="19" font-weight="600" text-anchor="middle">cp3</text>
+<rect x="16" y="272" width="568" height="120" rx="10" fill="#cbf4ec" stroke="none" stroke-width="1.5"/>
+<text x="36" y="309" fill="#105b52" font-size="21" font-weight="650" text-anchor="start">외부 etcd 3대</text>
+<rect x="36" y="324" width="168" height="49" rx="8" fill="#105b52" stroke="none" stroke-width="1.5"/><text x="120" y="356" fill="#fff" font-size="19" font-weight="600" text-anchor="middle">etcd1</text>
+<rect x="216" y="324" width="168" height="49" rx="8" fill="#105b52" stroke="none" stroke-width="1.5"/><text x="300" y="356" fill="#fff" font-size="19" font-weight="600" text-anchor="middle">etcd2</text>
+<rect x="396" y="324" width="168" height="49" rx="8" fill="#105b52" stroke="none" stroke-width="1.5"/><text x="480" y="356" fill="#fff" font-size="19" font-weight="600" text-anchor="middle">etcd3</text>
+</g>
+</svg>

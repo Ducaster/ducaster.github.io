@@ -1,0 +1,38 @@
+{{ define "main" }}
+  <div class="acs-index">
+    <header>
+      {{ if .Params.showBreadcrumbs }}{{ partial "breadcrumbs.html" . }}{{ end }}
+      <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+      <div class="acs-intro">{{ .Content }}</div>
+      {{ with .GetPage "hama" }}
+        <nav class="acs-results" aria-label="HAMA 팀 테스트 결과">
+          <a href="{{ .RelPermalink }}#부하-테스트">k6 부하 테스트</a>
+          <a href="{{ .RelPermalink }}#node-scaling">노드 증설 비교</a>
+        </nav>
+      {{ end }}
+    </header>
+    {{ range .Params.projectGroups }}
+      <section>
+        <h2>{{ .title }}</h2>
+        <ul>
+          {{ range .pages }}
+            {{ with $.GetPage . }}
+              <li>
+                <a class="acs-entry" href="{{ .RelPermalink }}">
+                  {{ with .Resources.GetMatch "featured.*" }}
+                    <img src="{{ .RelPermalink }}" width="102" height="65" alt="" class="nozoom" decoding="async">
+                  {{ end }}
+                  <div>
+                    <h3>{{ .Title }}</h3>
+                    <p>{{ .Summary | plainify }}</p>
+                  </div>
+                  <span aria-hidden="true">›</span>
+                </a>
+              </li>
+            {{ end }}
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  </div>
+{{ end }}

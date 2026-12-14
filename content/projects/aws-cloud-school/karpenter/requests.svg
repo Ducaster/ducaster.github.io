@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="762" viewBox="0 0 600 381" role="img" aria-label="두 노드의 CPU 여유분과 파드별 요청량 비교">
+<title>두 노드의 CPU 여유분과 파드별 요청량 비교</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#486c95"/></marker></defs>
+<rect x="0" y="0" width="600" height="381" rx="10" fill="#f4f7fc" stroke="none" stroke-width="1.5"/>
+<g font-family="IBM Plex Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+<text x="22" y="39" fill="#1a3b67" font-size="22" font-weight="700" text-anchor="start">노드마다 요청 가능한 CPU가 600m씩 남은 경우</text>
+<rect x="18" y="61" width="564" height="137" rx="10" fill="#e2ecfb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="96" fill="#1a3b67" font-size="21" font-weight="650" text-anchor="start">1000m 파드 1개</text>
+<text x="560" y="96" fill="#255795" font-size="20" font-weight="650" text-anchor="end">배치 대기</text>
+<rect x="36" y="120" width="252" height="48" rx="7" fill="#fff" stroke="#8aa9cb" stroke-width="1.5"/><text x="162" y="151" fill="#1a3b67" font-size="20" font-weight="600" text-anchor="middle">노드 A  ·  600m</text>
+<rect x="312" y="120" width="252" height="48" rx="7" fill="#fff" stroke="#8aa9cb" stroke-width="1.5"/><text x="438" y="151" fill="#1a3b67" font-size="20" font-weight="600" text-anchor="middle">노드 B  ·  600m</text>
+<rect x="18" y="214" width="564" height="148" rx="10" fill="#cbf4ec" stroke="none" stroke-width="1.5"/>
+<text x="36" y="249" fill="#105b52" font-size="21" font-weight="650" text-anchor="start">500m 파드 2개</text>
+<text x="560" y="249" fill="#105b52" font-size="20" font-weight="650" text-anchor="end">한 대에 하나씩 배치</text>
+<rect x="36" y="276" width="252" height="48" rx="7" fill="#fff" stroke="#8aa9cb" stroke-width="1.5"/><text x="162" y="307" fill="#1a3b67" font-size="20" font-weight="600" text-anchor="middle"></text>
+<rect x="312" y="276" width="252" height="48" rx="7" fill="#fff" stroke="#8aa9cb" stroke-width="1.5"/><text x="438" y="307" fill="#1a3b67" font-size="20" font-weight="600" text-anchor="middle"></text>
+<rect x="36" y="276" width="210" height="48" rx="7" fill="#255795" stroke="#255795" stroke-width="1.5"/><text x="141" y="307" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">노드 A  ·  500m</text>
+<rect x="312" y="276" width="210" height="48" rx="7" fill="#255795" stroke="#255795" stroke-width="1.5"/><text x="417" y="307" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">노드 B  ·  500m</text>
+</g>
+</svg>

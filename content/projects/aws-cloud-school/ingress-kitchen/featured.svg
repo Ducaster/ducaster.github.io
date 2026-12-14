@@ -1,0 +1,9 @@
+<svg viewBox="0 0 480 304" width="480" height="304" xmlns="http://www.w3.org/2000/svg">
+ <defs><pattern id="g" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#87a5da" opacity=".36"/></pattern></defs>
+ <rect width="480" height="304" fill="#182b4c"/><rect width="480" height="304" fill="url(#g)"/>
+ <g stroke="#97baff" stroke-width="4" fill="#182b4c" stroke-linecap="round" stroke-linejoin="round"><path d="M84 78h320M142 78c69 0 25 144 101 144h161" stroke-width="5"/><circle cx="101" cy="78" r="13" fill="#263f68"/><circle cx="178" cy="78" r="15" stroke="#5bf1ce" fill="#5bf1ce"/><circle cx="365" cy="78" r="13"/>
+<path d="M242 222H105" fill="none"/><circle cx="104" cy="222" r="13" fill="#264675"/><path d="M221 222l-14-10v20z" fill="#6de4ca" stroke="none"/>
+<rect x="71" y="127" width="160" height="48" rx="8" stroke="none" fill="#b0cbff"/>
+<text x="151" y="159" fill="#162e55" font-family="Menlo,monospace" font-weight="bold" stroke="none" text-anchor="middle" font-size="26">CI / CD</text>
+<path d="M178 96v30M234 151h59" stroke-dasharray="3 7" stroke="#67efce"/>
+<path d="m311 148 42-21 42 21v49l-42 21-42-21z" fill="#233e70"/><path d="m311 148 42 21 42-21m-42 21v49" fill="#89b7fd"/><path d="m336 136 40 21v16" stroke-width="6" stroke="#68f4d1"/><circle cx="405" cy="220" r="24" fill="#60ebcd" stroke="#192d51"/><path d="m394 220 8 8 15-18" stroke="#192d51" fill="none" stroke-width="6"/></g></svg>

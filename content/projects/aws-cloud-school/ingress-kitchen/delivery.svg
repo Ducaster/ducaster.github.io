@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="990" viewBox="0 0 600 495" role="img" aria-label="프런트엔드와 백엔드의 독립 배포">
+<title>프런트엔드와 백엔드의 독립 배포</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#486c95"/></marker></defs>
+<rect x="0" y="0" width="600" height="495" rx="10" fill="#f4f7fc" stroke="none" stroke-width="1.5"/>
+<g font-family="IBM Plex Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+<rect x="14" y="14" width="572" height="160" rx="10" fill="#e2ecfb" stroke="none" stroke-width="1.5"/>
+<text x="300" y="50" fill="#255795" font-size="22" font-weight="700" text-anchor="middle">GitHub Actions</text>
+<rect x="31" y="69" width="254" height="56" rx="8" fill="#fff" stroke="none" stroke-width="1.5"/><text x="158" y="104" fill="#1a3b67" font-size="20" font-weight="600" text-anchor="middle">프런트엔드 빌드</text>
+<rect x="315" y="69" width="254" height="56" rx="8" fill="#fff" stroke="none" stroke-width="1.5"/><text x="442" y="104" fill="#1a3b67" font-size="20" font-weight="600" text-anchor="middle">백엔드 빌드</text>
+<text x="300" y="156" fill="#1a3b67" font-size="19" font-weight="600" text-anchor="middle">각 이미지를 Amazon ECR에 저장</text>
+<path d="M158 174V210" fill="none" stroke="#486c95" stroke-width="2.6" marker-end="url(#arr)"/>
+<path d="M442 174V210" fill="none" stroke="#486c95" stroke-width="2.6" marker-end="url(#arr)"/>
+<rect x="14" y="214" width="572" height="133" rx="10" fill="#cbf4ec" stroke="none" stroke-width="1.5"/>
+<text x="300" y="249" fill="#105b52" font-size="22" font-weight="700" text-anchor="middle">배포 설정 저장소</text>
+<rect x="31" y="270" width="254" height="56" rx="8" fill="#fff" stroke="none" stroke-width="1.5"/><text x="158" y="305" fill="#105b52" font-size="20" font-weight="600" text-anchor="middle">웹 이미지 태그 갱신</text>
+<rect x="315" y="270" width="254" height="56" rx="8" fill="#fff" stroke="none" stroke-width="1.5"/><text x="442" y="305" fill="#105b52" font-size="20" font-weight="600" text-anchor="middle">API 이미지 태그 갱신</text>
+<path d="M158 347v30H442v-30" fill="none" stroke="#486c95" stroke-width="2.6"/>
+<path d="M300 377V417" fill="none" stroke="#486c95" stroke-width="2.6" marker-end="url(#arr)"/>
+<rect x="211" y="359" width="178" height="36" rx="10" fill="#f4f7fc" stroke="none" stroke-width="1.5"/>
+<text x="300" y="384" fill="#1a3b67" font-size="21" font-weight="700" text-anchor="middle">Argo CD</text>
+<rect x="89" y="420" width="422" height="56" rx="8" fill="#1a3b67" stroke="none" stroke-width="1.5"/><text x="300" y="455" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">Kubernetes에 변경 사항 반영</text>
+</g>
+</svg>
