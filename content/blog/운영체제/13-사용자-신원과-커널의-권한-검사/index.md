@@ -33,6 +33,6 @@ series_order: 13
 | 0644 | 0600, 소유자 계정 | 탐색 단계에서 거부 |
 | 0644 | 0700으로 복원 | 성공 |
 
-테스트에서 이미 열린 FD로 계속 읽는 것과 경로를 다시 여는 것은 다르다. 이 표는 후자를 비교한다. 운영 서버에서는 `id`로 실행 계정을 확인하고 경로의 각 구성 요소를 따로 본다. ACL, Linux capabilities, SELinux·AppArmor 정책, 읽기 전용 마운트 같은 조건이 추가되면 이 표만으로 결과를 예측할 수 없다. 특히 권한 있는 계정으로 재현한 성공을 서비스 계정의 성공으로 대체해서는 안 된다. [리눅스 자격 증명](https://man7.org/linux/man-pages/man7/credentials.7.html)
+테스트에서 이미 열린 FD로 계속 읽는 것과 경로를 다시 여는 것은 다르다. 이 표는 후자를 비교한다. 운영 서버에서는 `id`로 실행 계정을 확인하고 경로의 각 구성 요소를 따로 본다. ACL, Linux capabilities, SELinux·AppArmor 정책, 읽기 전용 마운트 같은 조건이 추가되면 이 표만으로 결과를 예측할 수 없다. 특히 권한 있는 계정으로 파일을 열었다고 해서 서비스 계정으로도 열 수 있다고 단정해서는 안 된다. [리눅스 자격 증명](https://man7.org/linux/man-pages/man7/credentials.7.html)
 
 [『Operating System Concepts』 10판 16~17장·20장 · 저자 자료](https://www.os-book.com/OS10/slide-dir/index.html)

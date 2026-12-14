@@ -20,7 +20,7 @@ series_order: 8
 
 ![게스트의 작업 스레드에서 vCPU를 거쳐 호스트의 논리 CPU에 배정되는 두 단계](./attachments/h08-scheduling.svg)
 
-예를 들어 다른 일을 제외한 호스트 실행 자리 4개가 1초 동안 제공하는 시간은 합쳐서 4 CPU·초다. 게스트 두 대에 각각 vCPU 4개를 설정하고 여덟 vCPU가 모두 1초 내내 일을 원하면 요구량은 8 CPU·초다. vCPU 여덟 개를 표시하는 설정은 가능해도 그 1초 안에 모두에게 1초씩 줄 수는 없다. 실제 배분은 예약, 제한, 우선순위와 호스트의 다른 작업에 따라 달라진다. 두 VM이 서로 다른 시간에만 바쁘다면 같은 구성에서도 경합이 작을 수 있다.
+예를 들어 호스트의 실행 자리가 4개라고 하자. 다른 일을 제외하면 1초 동안 제공할 수 있는 시간은 합쳐서 4 CPU·초다. 게스트 두 대에 각각 vCPU 4개를 설정하고 여덟 vCPU가 모두 1초 내내 일을 원하면 요구량은 8 CPU·초다. vCPU 여덟 개를 표시하는 설정은 가능해도 그 1초 안에 모두에게 1초씩 줄 수는 없다. 실제 배분은 예약, 제한, 우선순위와 호스트의 다른 작업에 따라 달라진다. 두 VM이 서로 다른 시간에만 바쁘다면 같은 구성에서도 경합이 작을 수 있다.
 
 ## 기다림이 어디서 생겼는지
 
@@ -34,4 +34,4 @@ series_order: 8
 
 비교할 때는 vCPU 수와 파일 크기 외에도 압축 스레드 수, 입력 파일이 캐시에 올라왔는지, 프로그램의 경과 시간과 CPU 시간을 같이 남긴다. 게스트에서 허용된 CPU 범위나 컨테이너의 CPU 할당 제한도 별도로 확인한다. 제한 시간 소진으로 생긴 대기를 모두 호스트의 steal로 설명할 수는 없다.
 
-게스트에서 여러 스레드가 실행을 기다리고 steal도 오른 구간이라면, 관리할 수 있는 호스트에서는 같은 시각에 vCPU 실행 스레드가 어떤 CPU를 쓸 수 있었는지와 다른 VM의 부하를 본다. 관리형 클라우드라 호스트 기록이 없으면 ‘이 구간에서 게스트가 보고한 steal이 늘었다’까지 적는 것이 관찰한 범위다. [RHEL 8 가상 머신 성능 가이드](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/configuring_and_managing_virtualization/optimizing-virtual-machine-performance-in-rhel_configuring-and-managing-virtualization)
+게스트에서 여러 스레드가 실행을 기다리고 steal도 오른 구간이라면, 관리할 수 있는 호스트에서는 같은 시각에 vCPU 실행 스레드가 어떤 CPU를 쓸 수 있었는지와 다른 VM의 부하를 본다. 관리형 클라우드라 호스트 기록이 없으면 ‘이 구간에서 게스트가 보고한 steal이 늘었다’까지만 관찰한 사실로 적는다. [RHEL 8 가상 머신 성능 가이드](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/configuring_and_managing_virtualization/optimizing-virtual-machine-performance-in-rhel_configuring-and-managing-virtualization)
