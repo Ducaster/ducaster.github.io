@@ -1,9 +1,9 @@
 {{ if .Params.series }}
   <summary
-    class="py-1 text-lg font-semibold cursor-pointer bg-primary-200 text-neutral-800 -ms-5 ps-5 dark:bg-primary-800 dark:text-neutral-100">
+    class="py-1 {{ if .Params.projectType }}text-sm sm:text-lg{{ else }}text-lg{{ end }} font-semibold cursor-pointer bg-primary-200 text-neutral-800 -ms-5 ps-5 dark:bg-primary-800 dark:text-neutral-100">
     {{- if .Params.compactSeries -}}
       {{ $series := index .Site.Taxonomies.series (strings.ToLower (index .Params.series 0)) }}
-      {{ index .Params.series 0 }} · {{ .Params.series_order }}/{{ len $series }} · 목차
+      {{ with .Params.projectType }}{{ . }} · {{ end }}{{ index .Params.series 0 }} · {{ .Params.series_order }}/{{ len $series }} · 목차
     {{- else -}}
       {{ index .Params.series 0 }} - {{ i18n "article.part_of_series" }}
     {{- end -}}
