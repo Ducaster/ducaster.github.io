@@ -185,7 +185,7 @@ KRaft 쪽에서 만든 토픽이 ZooKeeper에도 있다.
 | 브로커 KRaft 모드 | 브로커를 ZooKeeper 모드 설정으로 롤링, 위와 같은 정리 후 한 번 더 롤링 |
 | 마무리(finalize) | 되돌릴 수 없음 |
 
-/controller를 지우기 전에 ZooKeeper의 controller_epoch와 /migration의 kraft_controller_epoch를 비교해서, ZooKeeper 쪽이 더 크게 맞춰 두라는 주의도 붙어 있었다. 이관 중에 파티션 상태에 KRaft 쪽 에포크가 기록되기 때문이다.
+/controller를 지우기 전에 ZooKeeper의 controller_epoch와 /migration의 kraft_controller_epoch를 비교해서 ZooKeeper 쪽 값이 더 크도록 맞춰 두라는 주의도 붙어 있었다. 이관 중에 파티션 상태에 KRaft 쪽 에포크가 기록되기 때문이다.
 
 | 이관 중 하지 말 것 | 이유 |
 |---|---|

@@ -118,7 +118,7 @@ bin/kafka-configs.sh --bootstrap-server $B --describe --entity-type brokers --en
 #   min.insync.replicas=1 sensitive=false synonyms={DYNAMIC_DEFAULT_BROKER_CONFIG:min.insync.replicas=1}
 ```
 
-갈림길은 ELR(Eligible Leader Replicas)을 켠 시점이다. 그때 클러스터 수준의 `min.insync.replicas`가 없으면 Kafka가 활성 컨트롤러의 정적 설정에서 값을 가져와 등록한다. 이 구성에서는 컨트롤러가 기본값 1을 쓴다. 기존 브로커별 설정은 ELR 활성화와 함께 효력을 잃고, `orders`에도 별도 설정이 없어 클러스터 값 1이 적용된다. [Kafka 4.2의 ELR 설정 규칙](https://kafka.apache.org/42/operations/eligible-leader-replicas/)
+ELR(Eligible Leader Replicas)을 켠 시점에 클러스터 수준의 `min.insync.replicas`가 없으면 Kafka가 활성 컨트롤러의 정적 설정에서 값을 가져와 등록한다. 이 구성에서는 컨트롤러가 기본값 1을 쓴다. 기존 브로커별 설정은 ELR 활성화와 함께 효력을 잃고, `orders`에도 별도 설정이 없어 클러스터 값 1이 적용된다. [Kafka 4.2의 ELR 설정 규칙](https://kafka.apache.org/42/operations/eligible-leader-replicas/)
 
 복제 계수가 3이어도 동기 복제본이 리더 하나만 남을 수 있다. 최소값이 1이면 그때도 `acks=all`인 쓰기가 성공할 수 있다. 리허설 예시에서 클러스터 기본값을 2로 복원하고 토픽에 적용된 값을 다시 읽는 절차는 다음과 같다.
 

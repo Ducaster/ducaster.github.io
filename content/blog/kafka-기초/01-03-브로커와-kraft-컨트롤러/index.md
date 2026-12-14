@@ -25,7 +25,7 @@ series_order: 4
 
 - 브로커는 파티션 데이터를 맡고, 컨트롤러는 클러스터 메타데이터(토픽, 파티션 배치, 리더, 설정)를 맡는다.
 - KRaft에서 컨트롤러들은 Raft 합의로 메타데이터를 __cluster_metadata라는 내부 로그에 쓴다. 과반이 살아 있어야 메타데이터를 바꿀 수 있다.
-- 한 프로세스가 브로커와 컨트롤러를 같이 맡는 결합(combined) 모드와, 따로 두는 분리 모드가 있다. 운영에서는 분리 모드를 권한다.
+- 한 프로세스가 브로커와 컨트롤러를 같이 맡으면 결합(combined) 모드다. 둘을 따로 두면 분리 모드다. 운영에서는 분리 모드를 권한다.
 - 컨트롤러 쿼럼을 정하는 방법은 정적(controller.quorum.voters)과 동적(controller.quorum.bootstrap.servers + --initial-controllers) 두 가지다.
 - 클러스터가 쓰는 메타데이터 형식은 metadata.version으로 관리한다. 4.1.0에서 새로 만든 클러스터는 4.1-IV1이었다.
 

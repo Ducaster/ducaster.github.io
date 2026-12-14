@@ -50,7 +50,7 @@ flowchart TB
 | 복제 부족 | kafka-topics --bootstrap-server $B --describe --under-replicated-partitions |
 | 끝 오프셋 | kafka-get-offsets --bootstrap-server $B --topic orders |
 
-파티션 늘리기는 줄일 수 없고, 키 순서가 바뀐다는 걸 토픽 편에서 직접 계산해 봤다. 키 기반 순서가 중요한 토픽은 늘리기 전에 컨슈머 쪽 영향을 먼저 봐야 한다.
+파티션 수는 늘릴 수 있지만 줄일 수는 없다. 토픽 편에서 직접 계산해 본 예에서는 파티션 수를 늘리면 같은 키의 이벤트가 두 파티션에 나뉘어 순서가 보장되지 않는다. 키 기반 순서가 중요한 토픽은 늘리기 전에 컨슈머 쪽 영향을 먼저 봐야 한다.
 
 ## 3. 설정
 
