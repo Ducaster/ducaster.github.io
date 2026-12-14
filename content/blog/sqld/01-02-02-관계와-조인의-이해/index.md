@@ -79,7 +79,7 @@ erDiagram
   }
 {{< /mermaid >}}
 
-EMP의 MGR은 같은 EMP 테이블의 EMPNO를 가리킨다. 사원과 그 관리자를 한 줄로 보려면 EMP를 두 번 써서 자기 자신과 조인하는 **셀프 조인(Self Join)** 을 한다. 같은 테이블을 두 번 쓰므로 반드시 별칭(E, M)으로 구분한다.
+EMP의 MGR은 같은 EMP 테이블의 EMPNO를 가리킨다. 사원과 그 관리자를 한 줄로 보려면 EMP를 두 번 써서 자기 자신과 조인한다. 이를 <strong>셀프 조인(Self Join)</strong>이라고 한다. 같은 테이블을 두 번 쓰므로 반드시 별칭(E, M)으로 구분한다.
 
 ```sql
 SELECT E.ENAME AS 사원, M.ENAME AS 관리자

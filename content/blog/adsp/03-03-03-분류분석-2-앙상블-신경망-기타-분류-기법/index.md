@@ -238,7 +238,7 @@ Predicted    setosa versicolor virginica
 
 ## 5. 서포트 벡터 머신
 
-**서포트 벡터 머신(SVM, Support Vector Machine)** 은 두 범주를 나누는 경계(초평면, hyperplane) 가운데, 가장 가까운 데이터까지의 거리인 **마진(margin)** 이 가장 넓은 경계를 찾는다. 경계에 가장 가까이 있어 경계를 결정하는 데이터를 **서포트 벡터(support vector)** 라고 한다.
+<strong>서포트 벡터 머신(SVM, Support Vector Machine)</strong>은 두 범주를 나누는 경계(초평면, hyperplane) 가운데 <strong>마진(margin)</strong>이 가장 넓은 경계를 찾는다. 마진은 경계에서 가장 가까운 데이터까지의 거리다. 경계에 가장 가까이 있어 경계를 결정하는 데이터를 **서포트 벡터(support vector)** 라고 한다.
 
 - 직선으로 나눌 수 없는 데이터는 **커널 트릭(kernel trick)** 으로 더 높은 차원에 옮겨 나눈다. 선형, 다항, 방사 기저 함수(RBF, radial), 시그모이드 커널이 있다.
 - 약간의 오분류를 허용하는 정도는 cost(C) 값으로 조절한다. C가 크면 오분류를 엄격히 막아 마진이 좁아지고 과적합되기 쉽다.

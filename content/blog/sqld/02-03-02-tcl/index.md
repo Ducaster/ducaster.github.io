@@ -128,7 +128,7 @@ Oracle과 SQL Server의 기본 격리 수준은 READ COMMITTED이다. 격리 수
 
 ## 헷갈렸던 것들
 
-- COMMIT 전의 변경은 변경한 사용자만 볼 수 있고, 다른 사용자는 볼 수 없다.
+- COMMIT 전에는 데이터를 변경한 사용자만 변경 내용을 볼 수 있다.
 - Oracle에서 DDL을 실행하면 앞선 DML까지 자동 COMMIT된다.
 - SQL Server는 기본이 자동 커밋이다. 명시적 트랜잭션 안에서는 TRUNCATE도 ROLLBACK할 수 있다.
 - ROLLBACK TO 저장점은 그 저장점 이후의 작업만 취소한다. 그냥 ROLLBACK은 마지막 COMMIT 이후 전체를 취소한다.

@@ -216,7 +216,7 @@ round(summary(sil)$avg.width, 3)
 
 ## 4. 혼합 분포 군집
 
-**혼합 분포 군집(mixture distribution clustering)** 은 데이터가 여러 개의 확률분포(주로 정규분포)가 섞여서 나왔다고 보고, 각 분포의 모수(평균, 분산, 섞인 비율)를 추정해 군집을 만든다. 모수는 **EM(Expectation-Maximization) 알고리즘**으로 추정한다.
+<strong>혼합 분포 군집(mixture distribution clustering)</strong>에서는 여러 개의 확률분포(주로 정규분포)가 섞인 분포에서 데이터가 나왔다고 본다. 각 분포의 모수(평균, 분산, 섞인 비율)를 추정해 군집을 만든다. 모수는 **EM(Expectation-Maximization) 알고리즘**으로 추정한다.
 
 | 단계 | 하는 일 |
 |---|---|

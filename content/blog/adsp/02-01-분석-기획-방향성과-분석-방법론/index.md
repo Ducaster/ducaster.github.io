@@ -87,7 +87,7 @@ series_order: 4
 | 도구와 기법(Tools & Techniques) | 무엇을 써서 하는가 |
 | 템플릿과 산출물(Templates & Outputs) | 무엇을 남기는가 |
 
-방법론이 생기는 과정은 개인의 암묵지가 형식화되고(형식지), 이것이 체계화되어 방법론이 되고, 다시 개인에게 내재화되는 순환으로 설명한다. 합리적 의사결정을 방해하는 요소로는 **고정관념(stereotype)**, **편향된 생각(bias)**, **프레이밍 효과(framing effect)** 가 있다. 프레이밍 효과는 같은 내용도 어떻게 표현하느냐에 따라 판단이 달라지는 현상이다.
+개인의 암묵지가 형식화되면 형식지가 되고 이 형식지가 체계화되면 방법론이 된다. 이 방법론이 다시 개인에게 내재화되면서 순환이 이어진다. 합리적 의사결정을 방해하는 요소로는 **고정관념(stereotype)**, **편향된 생각(bias)**, **프레이밍 효과(framing effect)** 가 있다. 프레이밍 효과는 같은 내용도 어떻게 표현하느냐에 따라 판단이 달라지는 현상이다.
 
 ### 방법론의 적용 모델
 
@@ -107,7 +107,7 @@ series_order: 4
 
 ### KDD 분석 방법론
 
-**KDD(Knowledge Discovery in Databases)** 는 1996년 패야드(Fayyad)가 정리한, 데이터에서 패턴을 찾는 데이터 마이닝 프로세스다.
+<strong>KDD(Knowledge Discovery in Databases)</strong>는 데이터에서 패턴을 찾는 데이터 마이닝 프로세스다. 1996년 패야드(Fayyad)가 정리했다.
 
 {{< mermaid >}}
 flowchart LR

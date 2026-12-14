@@ -155,7 +155,7 @@ GROUPING(JOB)이 1인 행은 JOB을 묶어 만든 소계 행이다. Oracle에서
 ## 헷갈렸던 것들
 
 - ROLLUP(A, B)는 (A, B), (A), 전체다. (B)만의 소계는 없다.
-- ROLLUP은 인수 순서에 따라 결과가 달라지고, CUBE와 GROUPING SETS는 결과 집합이 같다.
+- ROLLUP은 인수 순서에 따라 결과가 달라진다. CUBE와 GROUPING SETS는 각각 인수 순서를 바꿔도 결과 집합이 같다.
 - CUBE(A, B)는 (A, B), (A), (B), 전체를 모두 만든다.
 - GROUPING SETS(A, B)에는 전체 총계가 없다.
 - GROUPING 함수는 소계를 위해 묶인 열이면 1을 돌려준다.

@@ -56,7 +56,7 @@ SELECT *
 | SALESMAN | (NULL) | (NULL) | 10000 |
 
 - 인라인 뷰의 열 가운데 PIVOT 절에 나오지 않은 **JOB**이 자동으로 그룹 기준이 되었다(암묵적 GROUP BY).
-- IN 목록에 없는 부서(NULL인 임사원)는 열이 만들어지지 않아서, CLERK 행은 모두 NULL이다. CLERK 행 자체는 JOB 그룹으로 남는다.
+- 임사원의 부서번호는 NULL이다. 이 예제의 IN 목록에는 NULL이 없어 해당 열이 만들어지지 않는다. 그래서 CLERK 행의 부서별 급여 합계는 모두 NULL이다. CLERK 행 자체는 JOB 그룹으로 남는다.
 - IN 절에는 값을 직접 적어야 하고, 서브쿼리는 쓸 수 없다(XML 형식 출력인 PIVOT XML은 예외).
 
 ### 인라인 뷰를 쓰지 않으면

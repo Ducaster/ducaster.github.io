@@ -80,7 +80,7 @@ SELECT ENAME, SAL,
 | DENSE_RANK | 같은 순위 | 건너뛰지 않는다 | 1, 2, 2, 3 |
 | ROW_NUMBER | 서로 다른 순위 | 연속 | 1, 2, 3, 4 |
 
-예제에서는 동점이 맨 끝이라 RANK와 DENSE_RANK의 차이가 드러나지 않지만, 장사원과 임사원이 RANK로는 둘 다 9위, ROW_NUMBER로는 9위와 10위로 갈렸다. ROW_NUMBER는 동점일 때 순서가 정해지지 않으므로 `EMPNO`처럼 정렬 기준을 하나 더 주는 것이 좋다.
+예제에서는 동점이 맨 끝이라 RANK와 DENSE_RANK의 차이가 드러나지 않는다. 장사원과 임사원은 RANK로는 둘 다 9위지만 ROW_NUMBER로는 9위와 10위로 갈렸다. ROW_NUMBER는 동점일 때 순서가 정해지지 않으므로 `EMPNO`처럼 정렬 기준을 하나 더 주는 것이 좋다.
 
 ### PARTITION BY
 

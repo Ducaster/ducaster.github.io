@@ -113,7 +113,7 @@ Oracle의 `CONCAT`은 인수를 **두 개만** 받는다. 셋 이상을 이으�
 
 ## 6. DUAL 테이블
 
-Oracle에서 테이블 없이 계산만 하고 싶을 때는 `DUAL`이라는 가상 테이블을 쓴다. `SELECT 1 + 1 FROM DUAL;`처럼. DUAL은 SYS 사용자가 소유하고, 모든 사용자가 쓸 수 있으며, DUMMY라는 열 하나와 값 'X'인 행 하나만 있다. SQL Server와 Oracle 23ai부터는 FROM 절 없이 `SELECT 1 + 1;`도 쓸 수 있다.
+Oracle에서 테이블 없이 계산만 하고 싶을 때는 `DUAL`이라는 가상 테이블을 쓴다. `SELECT 1 + 1 FROM DUAL;`처럼. DUAL은 SYS 사용자가 소유하고 모든 사용자가 쓸 수 있다. DUAL에는 DUMMY라는 열 하나와 값이 'X'인 행 하나만 있다. SQL Server와 Oracle 23ai부터는 FROM 절 없이 `SELECT 1 + 1;`도 쓸 수 있다.
 
 > **쉬운 설명**
 >

@@ -161,7 +161,7 @@ SELECT D.DNAME, E.ENAME
 
 - NATURAL JOIN과 USING의 조인 열에는 별칭을 붙일 수 없다.
 - NATURAL JOIN은 이름이 같은 **모든** 열로 조인한다. 이름은 같은데 뜻이 다른 열이 있으면 의도와 다른 결과가 나온다.
-- ON 절로 조인하면 SELECT *에 조인 열이 양쪽에서 두 번 나오고, NATURAL JOIN과 USING은 한 번만 나온다.
+- ON 절로 조인하면 SELECT *에 양쪽 테이블의 조인 열이 한 번씩 총 두 번 나온다. NATURAL JOIN과 USING에서는 조인 열이 한 번만 나온다.
 - CROSS JOIN의 결과 행 수는 두 테이블 행 수의 곱이다.
 - 외부 조인에서 안쪽 테이블(NULL로 채워질 쪽)의 조건을 WHERE에 쓰면 내부 조인처럼 바뀐다.
 - FULL OUTER JOIN은 LEFT와 RIGHT 결과의 합집합(중복 제거)과 같다.

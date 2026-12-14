@@ -28,7 +28,7 @@ series_order: 12
 
 ## 1. 관계형 데이터베이스
 
-**데이터베이스(Database)** 는 여러 사람이 함께 쓰려고 체계적으로 모아 둔 데이터의 집합이고, 이를 관리하는 소프트웨어를 **DBMS(Database Management System)** 라고 한다. 1970년 영국의 수학자 코드(E. F. Codd)가 제안한 **관계형 데이터 모델**을 바탕으로 한 것이 관계형 데이터베이스(RDB)이고, 이를 관리하는 소프트웨어가 Oracle, SQL Server, MySQL, PostgreSQL 같은 **RDBMS**이다.
+**데이터베이스(Database)** 는 여러 사람이 함께 쓰려고 체계적으로 모아 둔 데이터의 집합이고, 이를 관리하는 소프트웨어를 **DBMS(Database Management System)** 라고 한다. 1970년 영국의 수학자 코드(E. F. Codd)가 **관계형 데이터 모델**을 제안했다. 이 모델을 바탕으로 한 데이터베이스가 관계형 데이터베이스(RDB)다. RDB를 관리하는 소프트웨어를 **RDBMS**라고 한다. Oracle, SQL Server, MySQL, PostgreSQL이 그 예다.
 
 관계형 데이터베이스의 장점은 다음과 같다.
 
