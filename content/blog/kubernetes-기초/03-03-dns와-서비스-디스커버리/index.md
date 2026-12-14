@@ -99,7 +99,7 @@ kubectl run q --image=busybox:1.36 --rm -it --restart=Never -- nslookup web.blog
 - 서비스 이름은 kube-dns인데 실제로 도는 건 CoreDNS다. 예전 이름을 그대로 둔 것이다.
 - 다른 네임스페이스 서비스는 이름만으로 안 된다. 서비스.네임스페이스까지 쓴다.
 - dnsPolicy: Default는 기본값이 아니다. 기본값은 ClusterFirst다.
-- busybox의 nslookup은 search 도메인 처리 결과가 헷갈리게 나올 때가 있어서, 확실히 보려면 전체 이름으로 한 번 더 확인했다.
+- busybox의 nslookup은 search 도메인 처리 결과가 헷갈리게 나올 때가 있다. 그래서 확실히 보려고 전체 이름으로 한 번 더 확인했다.
 - 서비스 ClusterIP는 ping이 안 되지만 DNS 조회는 된다. 조회가 되는데 접속이 안 되면 DNS가 아니라 서비스나 파드 쪽 문제다.
 
 ## 용어 정리

@@ -145,7 +145,7 @@ spec:
           claimName: mysql-pv-claim
 ```
 
-MySQL은 처음 뜰 때 데이터 디렉터리를 초기화하느라 시간이 걸려서, readiness가 성공하기까지 READY 0/1로 한동안 있었다. mysqladmin ping은 서버가 떠 있으면 비밀번호 없이도 성공으로 끝나서 프로브로 쓰기 좋았다.
+MySQL은 처음 뜰 때 데이터 디렉터리를 초기화하느라 시간이 걸렸다. readiness가 성공할 때까지 한동안 READY가 0/1로 표시됐다. mysqladmin ping은 서버가 떠 있으면 비밀번호 없이도 성공으로 끝나서 프로브로 쓰기 좋았다.
 
 ## 3. WordPress와 인그레스
 
@@ -252,7 +252,7 @@ kubectl -n wp rollout status deployment/wordpress
 curl -sI localhost/ | head -3          # 302 → /wp-admin/install.php
 ```
 
-브라우저로 localhost에 들어가니 WordPress 설치 화면이 나왔다. 사이트 이름과 관리자 계정을 정하고 글을 하나 썼다. WORDPRESS_DB_HOST에 서비스 이름만 적었는데도 붙은 건, 같은 네임스페이스라 DNS search 도메인이 뒤를 붙여 주기 때문이다.
+브라우저로 localhost에 들어가니 WordPress 설치 화면이 나왔다. 사이트 이름과 관리자 계정을 정하고 글을 하나 썼다. WORDPRESS_DB_HOST에 서비스 이름만 적었는데도 연결됐다. WordPress와 MySQL이 같은 네임스페이스에 있어서 DNS search 도메인이 붙은 이름으로 MySQL 서비스를 찾을 수 있었다.
 
 ## 4. 지워도 남는지
 

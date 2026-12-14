@@ -82,7 +82,7 @@ kubectl api-resources | grep -i deployment                    # 그룹·버전·
 | 한 파일에 여러 오브젝트 | 하나만 적용된 것처럼 보임 | 오브젝트 사이에 --- 를 넣는다 |
 | 들여쓰기 한 칸 차이 | 필드가 엉뚱한 부모 아래로 들어감 | kubectl apply --dry-run=server로 먼저 확인한다 |
 
-환경 변수가 제일 자주 틀렸다. 포트 번호처럼 생긴 값도 env의 value는 문자열이어야 한다.
+환경 변수를 적을 때 제일 자주 틀렸다. 포트 번호처럼 생긴 값도 env의 value는 문자열이어야 한다.
 
 ```yaml
     env:

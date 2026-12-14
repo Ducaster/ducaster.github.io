@@ -51,7 +51,7 @@ flowchart TB
   r1 -->|할당량에 들어가면| r2
 {{< /mermaid >}}
 
-글은 Workload부터 보라고 한다. Workload 목록에서 해당 Job의 것을 찾고, 상태와 조건 메시지를 읽고, 거기 연결된 LocalQueue와 ClusterQueue로 따라간다.
+글은 Workload부터 보라고 한다. 목록에서 해당 Job의 Workload를 찾아 상태와 조건 메시지를 읽는다. 그런 다음 링크를 따라 LocalQueue와 ClusterQueue를 확인한다.
 
 | 보이는 상태 | 뜻 | 다음에 볼 곳 |
 |---|---|---|

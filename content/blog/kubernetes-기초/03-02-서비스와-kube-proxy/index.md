@@ -24,7 +24,7 @@ series_order: 9
 
 - 서비스는 셀렉터로 고른 파드들 앞에 고정 가상 IP(ClusterIP)와 DNS 이름을 준다.
 - 서비스 뒤의 실제 파드 목록은 EndpointSlice에 있다. Ready인 파드만 들어간다.
-- 실제 전달은 노드마다 도는 kube-proxy가 만든 규칙(기본은 iptables)이 한다. ClusterIP는 어떤 인터페이스에도 붙어 있지 않은 가상 주소다.
+- 실제 트래픽은 노드마다 도는 kube-proxy가 만든 규칙에 따라 전달된다(기본은 iptables). ClusterIP는 어떤 인터페이스에도 붙어 있지 않은 가상 주소다.
 - 종류는 ClusterIP(안에서만), NodePort(노드 포트로 밖에서), LoadBalancer(클라우드 LB), ExternalName(외부 이름 별칭) 네 가지다.
 - port는 서비스가 받는 포트, targetPort는 파드 포트, nodePort는 노드에서 여는 포트다.
 

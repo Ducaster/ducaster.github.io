@@ -43,7 +43,7 @@ series_order: 6
 ![Bitnami 공개 카탈로그 변경 일정](./attachments/k8s-bitnami-timeline.png)
 _7월 16일 공지 때는 8월 28일 전환만 예고됐다. 이후 삭제를 9월 29일로 미루고, 그 전에 브라운아웃을 세 번 하기로 바뀌었다_
 
-브라운아웃은 미리 정한 이미지 몇 개를 일부러 잠깐 막아서, 의존하고 있던 사람이 미리 알아채게 하는 방법이다. 첫 번째는 8월 28일 08:00 UTC부터 24시간이었고, 대상은 external-dns, kafka, memcached, wordpress, grafana, cassandra, prometheus, openldap, thanos, python이었다. 끝난 뒤 태그는 다시 복구됐다. 다음은 9월 2일, 그다음은 9월 17일부터 19일까지다.
+브라운아웃은 미리 정한 이미지 몇 개를 일부러 잠깐 막아서 그 이미지에 의존하던 사람이 변경을 미리 알아채게 하는 방법이다. 첫 번째는 8월 28일 08:00 UTC부터 24시간이었고, 대상은 external-dns, kafka, memcached, wordpress, grafana, cassandra, prometheus, openldap, thanos, python이었다. 끝난 뒤 태그는 다시 복구됐다. 다음은 9월 2일, 그다음은 9월 17일부터 19일까지다.
 
 ## 2. 쿠버네티스에서 어떤 일이 생기나
 

@@ -21,7 +21,7 @@ series:
 series_order: 14
 ---
 
-1월 말에 사흘 연속으로 읽을 만한 글이 나왔다. 운영위원회와 보안대응위원회가 같이 낸 Ingress NGINX 성명이 있었고, kind에서 Gateway API를 띄워 보는 실습 글과 cgroup v1 CPU shares를 v2 CPU weight로 바꾸는 식이 바뀌었다는 글도 있었다. 11월에 Ingress를 Gateway API로 옮기면서 구현체가 없어 gatewayClassName을 example로 비워 뒀는데, 이번 실습 글 덕분에 그 매니페스트를 실제로 띄워 봤다.
+1월 말에 사흘 연속으로 읽을 만한 글이 나왔다. 운영위원회와 보안대응위원회가 같이 낸 Ingress NGINX 성명과 kind에서 Gateway API를 띄워 보는 실습 글이 있었다. 나머지 한 편은 cgroup v1 CPU shares를 v2 CPU weight로 변환하는 식이 바뀌었다는 내용이었다. 11월에 Ingress를 Gateway API로 옮기면서 구현체가 없어 gatewayClassName을 example로 비워 뒀는데, 이번 실습 글 덕분에 그 매니페스트를 실제로 띄워 봤다.
 
 ## 요약
 
@@ -139,7 +139,7 @@ docker run --rm --network kind curlimages/curl:8.11.1 -s \
 >
 > 이 실습의 Gateway 주소는 두 서비스가 함께 쓰는 정문이다. 같은 주소로 들어온 요청도 `/foo`와 `/bar` 중 어느 경로인지에 따라 다른 서비스에 도착한다. 위에서 `/foo`를 호출해 `foo-…`라는 응답을 받았다면 주소 할당부터 서비스 연결까지 확인한 셈이다.
 
-맥에서는 도커 컨테이너의 172.18 대역 IP로 호스트에서 바로 닿지 않아서, curl을 kind 도커 네트워크 안의 컨테이너로 돌렸다. 리눅스라면 공식 글처럼 호스트에서 바로 curl을 쳐도 된다. allowedRoutes를 from: All로 둔 건 실습이라서다. 실제 클러스터에서는 Same이나 Selector로 붙을 수 있는 네임스페이스를 좁히라고 했다.
+맥 호스트에서는 도커 컨테이너의 172.18 대역 IP에 바로 닿지 않아서 kind 도커 네트워크 안의 컨테이너에서 curl을 돌렸다. 리눅스라면 공식 글처럼 호스트에서 바로 curl을 쳐도 된다. allowedRoutes를 from: All로 둔 건 실습이라서다. 실제 클러스터에서는 Same이나 Selector로 붙을 수 있는 네임스페이스를 좁히라고 했다.
 
 안 될 때 볼 곳도 정리해 뒀다.
 

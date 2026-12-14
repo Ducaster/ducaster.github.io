@@ -57,7 +57,7 @@ series_order: 25
 | CPU weight 새 변환식 | 2월에 정리한 runc 1.3.2, crun 1.23의 식 |
 | 파드 단위 in-place 리사이즈 | 파드 cgroup과 컨테이너 cgroup 사이 순서를 맞춰 늘리고 줄인다. 정확한 합계 제한은 v2가 있어야 한다 |
 
-하나 오해하지 말라는 점도 있었다. kubelet이 active_file 페이지 캐시를 회수 못 하는 메모리로 보는 바람에 I/O가 많은 워크로드가 메모리 압박으로 축출되는 오래된 문제(kubernetes#43916)는 cgroup v2로 옮긴다고 저절로 풀리지 않는다. I/O가 많은 컨테이너는 실제로 재 본 값으로 requests와 limits를 같게 주라고 한다.
+하나 오해하지 말라는 점도 있었다. kubelet은 active_file 페이지 캐시를 회수 못 하는 메모리로 본다. 이 때문에 I/O가 많은 워크로드가 메모리 압박으로 축출되는 오래된 문제(kubernetes#43916)가 있다. cgroup v2로 옮긴다고 이 문제가 저절로 풀리지는 않는다. I/O가 많은 컨테이너는 실제로 재 본 값으로 requests와 limits를 같게 주라고 한다.
 
 {{< mermaid >}}
 flowchart TB
@@ -99,7 +99,7 @@ cat "$CGROUP/cpu.weight" "$CGROUP/cpu.max" "$CGROUP/memory.max"
 | systemd scope | CPUWeight, CPUQuotaPerSecUSec, MemoryMax |
 | cgroup 파일 | cpu.weight(requests에서), cpu.max(limits를 '쿼터 주기'로), memory.max |
 
-spec과 status를 따로 보는 이유는 in-place 리사이즈 때문이다. 원하는 값과 실제 값이 잠깐 다를 수 있다. 그리고 systemd 드라이버일 때 crictl inspect의 cgroupsPath는 파일 경로가 아니라 systemd 유닛 경로라서 그대로 cd하면 안 된다는 주의도 있었다.
+in-place 리사이즈 때는 원하는 값과 실제 값이 잠깐 다를 수 있다. 그래서 spec과 status를 따로 본다. 그리고 systemd 드라이버일 때 crictl inspect의 cgroupsPath는 파일 경로가 아니라 systemd 유닛 경로라서 그대로 cd하면 안 된다는 주의도 있었다.
 
 ## 2. 노드 swap으로 파드 밀도 늘리기
 

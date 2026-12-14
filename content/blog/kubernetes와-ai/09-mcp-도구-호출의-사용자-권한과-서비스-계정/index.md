@@ -31,7 +31,7 @@ MCP(Model Context Protocol)는 클라이언트가 서버에 있는 도구를 호
 
 ## 팀별 조회가 허용되는 경로
 
-결제 팀원이 `list_pods(namespace="payments")`를 호출했다고 하자. MCP 서버는 검증된 사용자에게 이 도구를 쓸 권한이 있고, 요청한 네임스페이스도 허용 범위에 있는지 본다. 두 조건을 통과하면 `payments` 범위로 API를 호출한다. API 서버는 서비스 계정에 그 네임스페이스에서 `pods`의 `list` 권한이 있는지 판정한다. 넓게 조회한 결과를 응답 직전에 걸러 내는 방법보다 요청 자체를 해당 네임스페이스로 한정하면 감사 기록도 해석하기 쉽다. [Kubernetes RBAC의 Role과 RoleBinding](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
+결제 팀원이 `list_pods(namespace="payments")`를 호출했다고 하자. MCP 서버는 검증된 사용자에게 이 도구를 쓸 권한이 있고, 요청한 네임스페이스도 허용 범위에 있는지 본다. 두 조건을 통과하면 `payments` 범위로 API를 호출한다. API 서버는 서비스 계정에 그 네임스페이스에서 `pods`의 `list` 권한이 있는지 판정한다. 넓게 조회한 뒤 응답 직전에 결과를 걸러 낼 때보다 처음부터 요청을 해당 네임스페이스로 한정할 때 감사 기록도 해석하기 쉽다. [Kubernetes RBAC의 Role과 RoleBinding](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
 
 | 설명용 요청 | MCP 서버의 판단 | 클러스터에서 일어나는 일 |
 |---|---|---|

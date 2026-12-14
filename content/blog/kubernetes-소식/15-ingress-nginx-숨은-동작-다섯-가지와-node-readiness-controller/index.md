@@ -55,7 +55,7 @@ flowchart LR
   host -.->|"그대로 HTTPRoute로 옮기면"| G["Exact /Header<br>→ /headers는 404"]
 {{< /mermaid >}}
 
-기초 공부 때 겪은 일도 생각났다. TLS를 건 호스트에 HTTP로 요청하니 ingress-nginx가 기본으로 HTTPS 주소로 308 리다이렉트를 돌려줘서 한참 헤맸다. 그것도 이 글에 나온 것과 같은 부류의, 설정에 안 적혀 있는 기본 동작이었다.
+기초 공부 때 겪은 일도 생각났다. TLS를 건 호스트에 HTTP로 요청하니 ingress-nginx가 기본으로 HTTPS 주소로 308 리다이렉트를 돌려줘서 한참 헤맸다. 그것도 이 글에 나온 사례들처럼 설정에 안 적혀 있는 기본 동작이었다.
 
 ### 끝 슬래시 리다이렉트를 HTTPRoute로
 

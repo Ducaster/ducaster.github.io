@@ -28,7 +28,7 @@ v1.37이 8월 26일에 나올 예정이라 미리보기 글이 올라왔다. 스
 - kubectl run의 --filename(-f)이 지원 중단된다. 어차피 파드는 이름과 --image 같은 CLI 인자로만 만들어졌다.
 - 스태틱 파드가 Secret이나 ConfigMap을 참조하던 버그가 막힌다. 예외를 허용하던 PreventStaticPodAPIReferences 기능 게이트도 없어졌다.
 - kube-proxy ipvs 모드는 v1.35부터 경고를 냈고, 빠르면 v1.40에 기본으로 꺼지고 v1.43에 제거된다. ipvs 모드도 결국 밑에서 iptables를 쓰기 때문이다.
-- cgroup v1은 v1.35부터 kubelet 설정 failCgroupV1 기본값이 true라 시작하지 않지만, failCgroupV1: false로 임시로 우회할 수는 있다.
+- v1.35부터는 failCgroupV1 설정의 기본값이 true라 cgroup v1 노드에서는 kubelet이 시작하지 않는다. 다만 failCgroupV1: false로 임시로 우회할 수는 있다.
 - metrics.k8s.io API가 9년 가까운 beta를 마치고 GA가 될 예정이다. Gateway API v1.6에서는 TCPRoute, UDPRoute가 v1으로 Standard가 됐고, 실험 리소스는 이제 X 접두사와 별도 API 그룹을 쓴다.
 
 ## 1. v1.37 미리보기

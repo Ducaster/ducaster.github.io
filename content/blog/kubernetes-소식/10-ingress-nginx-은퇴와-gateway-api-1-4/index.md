@@ -23,7 +23,7 @@ series_order: 10
 ## 요약
 
 - Ingress NGINX는 2026년 3월까지만 best-effort로 유지보수한다. 그 뒤로는 릴리스, 버그 수정, 보안 수정이 없고 GitHub 저장소는 읽기 전용이 된다.
-- 이미 깔린 ingress-nginx는 계속 동작하고, Helm 차트와 컨테이너 이미지도 남는다. 대체로 만들던 InGate도 같이 은퇴한다.
+- 이미 깔린 ingress-nginx는 계속 동작하고 Helm 차트와 컨테이너 이미지도 남는다. ingress-nginx를 대체하려고 만들던 InGate도 같이 은퇴한다.
 - 이유는 두 가지다. snippets 어노테이션처럼 예전엔 편의 기능이던 것이 지금은 보안 결함이 됐고, 몇 년 동안 유지보수자가 한두 명뿐이었다.
 - 공식 권고는 Gateway API로 옮기거나, 인그레스를 계속 써야 하면 다른 인그레스 컨트롤러로 바로 옮기기 시작하라는 것이다.
 - Gateway API v1.4.0(10월 6일 출시)에서 BackendTLSPolicy, GatewayClass의 supportedFeatures, 라우트 규칙 이름이 Standard 채널로 올라왔다. 쿠버네티스 1.26 이상이면 설치할 수 있다.

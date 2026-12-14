@@ -80,7 +80,7 @@ default via 172.18.0.1 dev eth0
 172.18.0.0/16 dev eth0 proto kernel scope link src 172.18.0.3
 ```
 
-경로 표가 그대로 답이었다. 자기 노드의 파드는 veth로 바로 가고, 다른 노드의 파드 대역은 그 노드의 IP로 보낸다.
+경로 표가 그대로 답이었다. 자기 노드의 파드로 가는 패킷은 veth로 바로 보내고 다른 노드의 파드 대역으로 가는 패킷은 그 노드의 IP로 보낸다.
 
 ![두 노드에 있는 파드끼리 통신하는 경로](./attachments/k8s-pod-network.png)
 _kindnet은 노드마다 다른 노드의 파드 대역을 그 노드 IP로 보내는 경로를 깔아 둔다. 다른 CNI는 이 부분을 VXLAN이나 BGP, eBPF로 구현한다_

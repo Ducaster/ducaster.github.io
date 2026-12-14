@@ -48,7 +48,7 @@ flowchart TB
 | 인가(Authorization) | 그 사람이 이 동사를 이 리소스에 해도 되나 | RBAC, Node 인가 |
 | 어드미션(Admission) | 요청 내용이 클러스터 규칙에 맞나, 고칠 건 없나 | LimitRanger, ResourceQuota, PodSecurity, 웹훅 |
 
-쿠버네티스에는 '사용자' 오브젝트가 없다는 게 의외였다. 사람은 인증서의 CN(이름)과 O(그룹)처럼 외부에서 확인한 이름일 뿐이고, 클러스터 안에 오브젝트로 있는 건 ServiceAccount뿐이다.
+쿠버네티스에는 '사용자' 오브젝트가 없다는 게 의외였다. 사람을 식별할 때는 인증서의 CN(이름)과 O(그룹)처럼 외부에서 확인한 사용자 정보를 쓴다. 클러스터 안에 오브젝트로 있는 건 ServiceAccount뿐이다.
 
 ```bash
 kubectl auth whoami

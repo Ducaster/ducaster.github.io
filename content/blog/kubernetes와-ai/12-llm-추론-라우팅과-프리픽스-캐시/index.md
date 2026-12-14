@@ -39,6 +39,6 @@ A에 1초를 기다려도 재계산에서 3초를 아낀다. 반면 예상 대�
 
 ## 라우터는 캐시 위치를 어떻게 알까
 
-기본 서비스 라우팅에서 두 파드가 모두 준비됐다는 정보만으로는 긴 공통 지침이 어디에 남았는지 알 수 없다. Gateway API Inference Extension의 엔드포인트 선택기(EPP)는 추론 요청을 받을 후보 중 하나를 고른다. llm-d에는 직전 요청을 어디로 보냈는지로 캐시를 추정하는 방식과, 엔진이 보낸 캐시 생성·퇴출 이벤트로 위치를 추적하는 방식이 있다. 이벤트를 받아도 그동안 캐시가 밀려나거나 앞선 요청이 몰릴 수 있으므로, 라우팅 시점의 예상과 실제 엔진의 적중 결과를 함께 본다. [llm-d의 프리픽스 라우팅](https://llm-d.ai/docs/architecture/kv-management/prefix-cache-aware-routing) · [Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/)
+기본 서비스 라우팅에서 두 파드가 모두 준비됐다는 정보만으로는 긴 공통 지침이 어디에 남았는지 알 수 없다. Gateway API Inference Extension의 엔드포인트 선택기(EPP)는 추론 요청을 받을 후보 중 하나를 고른다. llm-d에서는 직전 요청을 어디로 보냈는지 보고 캐시 위치를 추정할 수 있다. 엔진이 보낸 캐시 생성·퇴출 이벤트로 위치를 추적하는 방식도 있다. 이벤트를 받아도 그동안 캐시가 밀려나거나 앞선 요청이 몰릴 수 있으므로, 라우팅 시점의 예상과 실제 엔진의 적중 결과를 함께 본다. [llm-d의 프리픽스 라우팅](https://llm-d.ai/docs/architecture/kv-management/prefix-cache-aware-routing) · [Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/)
 
 비교할 때는 같은 긴 지침을 공유한 질문 묶음과 각기 다른 지침을 쓴 묶음을 만든다. 같은 요청 순서와 동시성으로 일반 부하 분산과 캐시 인식 라우팅을 각각 실행하고, 첫 토큰까지의 시간과 실제 재사용 입력 토큰 수를 기록한다. 캐시 재사용이 늘어도 길게 기다린 일부 요청 때문에 첫 토큰 지연의 상위 구간이 나빠질 수 있다. 이미 답변이 스트리밍되기 시작한 뒤의 출력 속도까지 개선됐는지는 따로 측정해야 한다. [llm-d의 vLLM 비교 실험](https://llm-d.ai/blog/kvcache-wins-you-can-see)

@@ -124,7 +124,7 @@ spec:
 
 ## 3. 선언적 검증 GA
 
-사용자 입장에서는 눈에 잘 안 띄는 변화지만 규모가 크다. 쿠버네티스 내장 타입(Pod, Service 같은)의 검증은 지금까지 Go로 손으로 짠 함수였고, 그게 약 18,000줄이었다고 한다. 이제는 types.go의 필드 위에 태그를 달면 validation-gen이 검증 코드를 만들어 준다.
+사용자 입장에서는 눈에 잘 안 띄는 변화지만 규모가 크다. 지금까지는 Pod, Service 같은 쿠버네티스 내장 타입을 검증할 때 Go로 직접 짠 함수를 썼다. 이 코드가 약 18,000줄이었다고 한다. 이제는 types.go의 필드 위에 태그를 달면 validation-gen이 검증 코드를 만들어 준다.
 
 ```go
 type ReplicationControllerSpec struct {

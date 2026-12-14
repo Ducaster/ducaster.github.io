@@ -13,11 +13,11 @@ series:
 series_order: 4
 ---
 
-모델이 “digest-01 파드의 이벤트를 읽겠다”고 답했다. 이 문장 자체에는 클러스터에 접근할 권한이 없다. 실제로 API 서버에 요청하는 주체는 도구를 실행하는 프로그램이고, API 서버가 판단하는 대상도 그 프로그램이 제시한 신원이다.
+모델이 “digest-01 파드의 이벤트를 읽겠다”고 답했다. 이 문장 자체에는 클러스터에 접근할 권한이 없다. 실제로 API 서버에 요청을 보내는 건 도구를 실행하는 프로그램이다. API 서버는 그 프로그램이 제시한 신원을 기준으로 요청을 허용할지 판단한다.
 
 ## 네임스페이스와 서비스 계정
 
-**ServiceAccount**는 파드 속 프로그램이 API에 접근할 때 사용할 수 있는 신원이다. **Role**은 한 네임스페이스에서 허용할 동작을 적고, **RoleBinding**은 그 권한과 주체를 연결한다. 모델 서버는 질문을 받아 결과를 생성하는 역할이므로, 조회 도구의 토큰을 모델 입력으로 보낼 이유가 없다. [Kubernetes 서비스 계정](https://kubernetes.io/docs/concepts/security/service-accounts/) · [RBAC 권한 부여](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
+**ServiceAccount**는 파드 속 프로그램이 API에 접근할 때 사용할 수 있는 신원이다. **Role**은 한 네임스페이스에서 허용할 동작을 적고, **RoleBinding**은 그 권한과 주체를 연결한다. 모델 서버는 질문을 받아 결과를 생성하므로 조회 도구의 토큰을 모델 입력으로 보낼 이유가 없다. [Kubernetes 서비스 계정](https://kubernetes.io/docs/concepts/security/service-accounts/) · [RBAC 권한 부여](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
 
 ![도구 인자 검사와 Kubernetes API 인가를 통과하는 두 경계](./attachments/a04.svg)
 

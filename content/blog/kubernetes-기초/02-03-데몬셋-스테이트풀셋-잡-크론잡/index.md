@@ -163,7 +163,7 @@ kubectl create job tick-now --from=cronjob/tick   # 일정을 기다리지 않�
 | successfulJobsHistoryLimit | 크론잡이 남기는 성공 잡 수 | 3 |
 | failedJobsHistoryLimit | 크론잡이 남기는 실패 잡 수 | 1 |
 
-크론잡 일정은 따로 정하지 않으면 컨트롤러 매니저의 시간대를 따르고, spec.timeZone으로 Asia/Seoul처럼 지정할 수 있다.
+크론잡 일정은 시간대를 따로 정하지 않으면 컨트롤러 매니저의 시간대를 따른다. 시간대는 spec.timeZone으로 Asia/Seoul처럼 지정할 수 있다.
 
 > **쉬운 설명**
 >

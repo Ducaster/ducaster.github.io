@@ -67,7 +67,7 @@ spec:
 
 percent 대신 fraction: {numerator: 5, denominator: 1000}처럼 1000건 중 5건 같은 식으로도 줄 수 있다.
 
-Standard와 Experimental 채널의 차이가 이번에 더 분명해졌다. Standard는 하위 호환을 보장하는 GA 채널이고, Experimental은 바뀌거나 빠질 수 있다. 실험 리소스를 쓰려면 Experimental 채널 YAML을 따로 설치해야 하고, X가 붙은 이름과 다른 API 그룹이라 Standard 리소스와 섞일 일은 없다.
+Standard와 Experimental 채널의 차이가 이번에 더 분명해졌다. Standard는 하위 호환을 보장하는 GA 채널이고, Experimental은 바뀌거나 빠질 수 있다. 실험 리소스를 쓰려면 Experimental 채널 YAML을 따로 설치해야 한다. 새 실험 리소스는 이름 앞에 X가 붙고 API 그룹도 달라서 Standard 리소스와 섞일 일은 없다.
 
 ## 2. Gateway API Inference Extension
 

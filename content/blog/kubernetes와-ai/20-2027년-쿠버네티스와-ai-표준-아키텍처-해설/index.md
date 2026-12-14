@@ -60,7 +60,7 @@ series_order: 20
 
 ### 칸별 선정과 이유
 
-표의 [추가], [변경]은 2026년판과 비교한 표시이고, [알림]은 그림에는 없지만 본문에서 소개한 도구다.
+표의 [추가]와 [변경]은 2026년판과 비교해 붙인 표시다. [알림]은 그림에는 없지만 본문에서 소개한 도구를 가리킨다.
 
 | 칸 | 도구 | 원문이 밝힌 이유와 주의할 점 |
 |---|---|---|
@@ -105,7 +105,7 @@ series_order: 20
 | Agent Substrate | 2026년 11월 5일 |
 | kagent | 2026년 11월 9일 |
 
-2025년 12월에는 리눅스 재단 아래 에이전틱 AI 재단(AAIF)이 출범했고, AI 장에 있는 MCP, A2A, agentgateway, Agent Router, OpenSandbox가 지금은 이 재단의 프로젝트다. KubeCon의 AI 트랙 이름도 바뀌었다. Europe 2026, India 2026, Japan 2026까지 “AI + ML”이던 이름이 9월 China 2026에서 “AI + ML + Agentic AI + Data Systems”, North America 2026에서 “AI Inference + Agentic”이 됐고, 2027년 3월 Europe 2027의 발표 모집에서는 “Agentic AI”와 “AI Inference and Infrastructure” 두 트랙으로 나뉘었다. 그래서 AI 장도 학습보다 추론과 에이전트를 중심으로 구성했다.
+2025년 12월에는 리눅스 재단 아래 에이전틱 AI 재단(AAIF)이 출범했고, AI 장에 있는 MCP, A2A, agentgateway, Agent Router, OpenSandbox가 지금은 이 재단의 프로젝트다. KubeCon의 AI 트랙 이름도 바뀌었다. Europe 2026, India 2026, Japan 2026까지는 트랙 이름이 “AI + ML”이었다. 9월 China 2026에서는 “AI + ML + Agentic AI + Data Systems”로, North America 2026에서는 “AI Inference + Agentic”으로 바뀌었다. 2027년 3월 Europe 2027의 발표 모집에서는 “Agentic AI”와 “AI Inference and Infrastructure” 두 트랙으로 나뉘었다. 그래서 AI 장도 학습보다 추론과 에이전트를 중심으로 구성했다.
 
 에이전트가 인프라 구성까지 만들어 주는데 이런 그림이 필요하냐는 질문에는 인포월드의 2026년 11월 17일 칼럼(매트 아세이)을 든다. 인프라를 직접 구성하기 싫은 것과 안정적인 인프라가 필요 없는 것은 다른 이야기이고, 에이전트에게는 권한이 제한되고 비용 한도가 있으며 잘못된 배포를 되돌릴 수 있는 플랫폼이 필요하다는 내용이다. 같은 칼럼에 초상은행이 쿠버네티스에 스케줄링, 모니터링, 자동 확장, 데이터 이동 도구를 함께 구성해 가속기 평균 사용률을 35%에서 60% 이상으로 높이고, 비슷한 모델의 100만 토큰당 추론 비용을 60% 넘게 줄인 사례도 나온다.
 

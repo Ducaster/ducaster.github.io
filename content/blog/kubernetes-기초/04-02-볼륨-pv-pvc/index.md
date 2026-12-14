@@ -62,7 +62,7 @@ kubectl get storageclass
 
 ## 3. 동적 프로비저닝 따라가기
 
-아래 YAML을 --- 앞뒤로 나눠 pvc.yaml과 writer.yaml로 저장했다. PVC만 먼저 만들어 보려고서다.
+PVC만 먼저 만들어 보려고 아래 YAML을 --- 앞뒤로 나눠 pvc.yaml과 writer.yaml로 저장했다.
 
 ```yaml
 apiVersion: v1

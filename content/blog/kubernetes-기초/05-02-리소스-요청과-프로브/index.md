@@ -26,7 +26,7 @@ series_order: 15
 - requests는 '최소 이만큼은 필요하다'는 예약이고, 스케줄러는 실제 사용량이 아니라 requests 합계로 노드에 자리가 있는지 본다.
 - limits는 상한이다. CPU는 넘으면 느려지고(스로틀링), 메모리는 넘으면 컨테이너가 죽는다(OOMKilled).
 - requests와 limits를 어떻게 줬는지에 따라 QoS 클래스(Guaranteed, Burstable, BestEffort)가 정해지고, 노드 메모리가 모자랄 때 BestEffort부터 쫓겨난다.
-- readinessProbe가 실패하면 서비스 엔드포인트에서 빠지고, livenessProbe가 실패하면 컨테이너가 재시작된다. startupProbe는 기동이 느린 앱을 기다려 준다.
+- readinessProbe가 실패하면 파드가 서비스 엔드포인트에서 빠지고 livenessProbe가 실패하면 컨테이너가 재시작된다. startupProbe는 기동이 느린 앱을 기다려 준다.
 - 프로브는 kubelet이 노드에서 실행한다.
 
 ## 1. requests와 limits
