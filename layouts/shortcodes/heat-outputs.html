@@ -1,0 +1,16 @@
+{{- with .Page.Resources.Get "outputs.css" | minify -}}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end -}}
+<figure class="heat-outputs not-prose" aria-label="예제 스택의 출력 목록과 개별 값 조회">
+  <div class="heat-command"><span aria-hidden="true">$</span> openstack stack output list demo<small>GET …/outputs</small></div>
+  {{ range .Page.Params.outputsDemo }}
+    <details name="heat-output">
+      <summary><strong>{{ .key }}</strong> {{ .description }}</summary>
+      <div>
+        <div class="heat-command"><span aria-hidden="true">$</span> openstack stack output show demo <b>{{ .key }}</b><small>GET …/outputs/{{ .key }}</small></div>
+        <div class="heat-value"><span>output_value</span> {{ .value }}</div>
+      </div>
+    </details>
+  {{ end }}
+  <figcaption>실제 서버에 연결하지 않고 예시 데이터를 표시한다.</figcaption>
+</figure>
