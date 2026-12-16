@@ -52,3 +52,23 @@
   .heat-outputs .heat-command { font-size: .8rem; }
   .heat-outputs .heat-command, .heat-outputs .heat-value, .heat-outputs summary, .heat-outputs figcaption { padding-inline: .9rem; }
 }
+
+.heat-source summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: rgb(var(--color-primary-700));
+}
+.dark .heat-source summary { color: rgb(var(--color-primary-300)); }
+.heat-references {
+  display: grid;
+  grid-template-columns: 39fr 61fr;
+  gap: 1rem;
+  align-items: start;
+  margin-block: 1.75rem;
+}
+.article-content .heat-references figure { margin: 0; min-width: 0; }
+.heat-references img { width: 100%; }
+.heat-references figcaption { word-break: keep-all; }
+@media (max-width: 540px) {
+  .heat-references { grid-template-columns: 1fr; gap: 1.5rem; }
+}
